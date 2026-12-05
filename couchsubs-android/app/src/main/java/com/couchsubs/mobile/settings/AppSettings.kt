@@ -289,7 +289,7 @@ class AppSettings(context: Context) : AreaStore {
      * altyazı alanı dışında hiçbir şey çevrilmez.
      */
     var gameAreaPresets: Boolean
-        get() = prefs.getBoolean("gameAreaPresets", false)
+        get() = prefs.getBoolean("gameAreaPresets", true) // Vays Siti: GTA 6 hazır alanları açık
         set(value) = prefs.edit().putBoolean("gameAreaPresets", value).apply()
 
     /**
@@ -298,7 +298,7 @@ class AppSettings(context: Context) : AreaStore {
      * plakaları da çeviriyordu). Kullanıcı Ayarlar'dan açar. Değiştirilince göç bilgisi kalkar.
      */
     var autoScreenText: Boolean
-        get() = prefs.getBoolean("autoScreenText", false)
+        get() = prefs.getBoolean("autoScreenText", true) // Vays Siti: ekran yazıları baştan açık
         set(value) {
             prefs.edit().putBoolean("autoScreenText", value).apply()
             autoScreenTextNotice = false
@@ -318,7 +318,7 @@ class AppSettings(context: Context) : AreaStore {
         get() = prefs.getBoolean("screenTextHelp", true)
         set(value) = prefs.edit().putBoolean("screenTextHelp", value).apply()
     var screenTextMenus: Boolean
-        get() = prefs.getBoolean("screenTextMenus", false)
+        get() = prefs.getBoolean("screenTextMenus", true) // Vays Siti: menüler de çevrilir
         set(value) = prefs.edit().putBoolean("screenTextMenus", value).apply()
     var screenTextOther: Boolean
         get() = prefs.getBoolean("screenTextOther", false)
@@ -390,8 +390,9 @@ class AppSettings(context: Context) : AreaStore {
         val stored = if (prefs.contains("autoScreenText")) prefs.getBoolean("autoScreenText", false) else null
         val step = AutoScreenTextMigration.apply(prefs.getBoolean("autoScreenTextReset", false), stored, prefs.all.isNotEmpty())
             ?: return
-        prefs.edit().putBoolean("autoScreenText", false).putBoolean("autoScreenTextReset", true).apply()
-        if (step.notice) autoScreenTextNotice = true
+        // Vays Siti: yeni uygulamada eski göç yok; ayar kapatılmaz, yalnız işaret konur.
+        if (step.notice) Unit
+        prefs.edit().putBoolean("autoScreenTextReset", true).apply()
     }
 
     /**

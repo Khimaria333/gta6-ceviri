@@ -3270,6 +3270,10 @@
     cover.style.height = Math.round(bottom - top) + 'px';
     // Örtü her koyulukta tam opaktır (ownBackground); koyuluğu göndermeyen eski sürümlerde style.css'teki opak siyah.
     cover.style.background = coverBackground;
+    // Vays Siti: örtünün kenarı yumuşak (aynı renkte bulanık gölge): İngilizce tamamen kapanır, sert kutu yerine sahneye
+    // karışan koyu bir şerit görünür. Katmanda HDMI görüntüsü bulanıklaştırılamaz; yumuşak kenar bunun yerini tutar.
+    cover.style.boxShadow = coverBackground === 'transparent' ? 'none' :
+      '0 0 ' + Math.round(height * 0.03) + 'px ' + Math.round(height * 0.012) + 'px ' + coverBackground;
     cover.className = '';
   }
 

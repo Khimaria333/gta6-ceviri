@@ -1127,6 +1127,8 @@ class TranslationService : Service() {
         val earlyTranslator = if (settings.engine == EngineChoice.FREE && packTitles == null) engineTranslator(free.separate()) else null
         regionWatcher = com.couchsubs.mobile.core.RegionWatcher({ crop -> areaReader.read(crop.pixels as RegionPixels) },
             areaTranslator, subtitleServer,
+            // Vays Siti: ek alanlar ve ekran yazısı saniyede ~2,5 kez okunur (CouchSubs'ta 1–2); yazılar daha çabuk gelir.
+            intervalMs = 400L,
             prefetchWork = regionPrefetch,
             prefetchTranslator = earlyTranslator ?: areaTranslator,
             readPhone = { flat -> areaReader.read(RegionPixels(flat.nv21, flat.width, flat.height, 0L)) }).apply {
