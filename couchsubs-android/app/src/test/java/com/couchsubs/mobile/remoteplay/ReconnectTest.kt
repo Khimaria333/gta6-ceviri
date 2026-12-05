@@ -281,7 +281,7 @@ class ReconnectTest {
     @Test
     fun closingLineNamesOurOwnConnectionAndTheReason() {
         assertEquals(
-            "PS5 oturumu: CouchSubs kendi PS5 bağlantısını kapatıyor (çeviri durdu)",
+            "PS5 oturumu: Vays Siti kendi PS5 bağlantısını kapatıyor (çeviri durdu)",
             StreamSession.closingLine("çeviri durdu"),
         )
     }

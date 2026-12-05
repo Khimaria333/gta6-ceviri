@@ -234,10 +234,10 @@ class TvSessionLauncherTest {
 
     @Test fun runningTvAppIsRecognised() {
         val installer = com.couchsubs.mobile.tv.android.AndroidTvInstaller
-        assertTrue(installer.isRunning("    * Hist #0: ActivityRecord{6c1b2f0 u0 com.couchsubs.tv/.MainActivity t42}"))
-        assertTrue(installer.isRunning("  * ServiceRecord{9f3e2a1 u0 com.couchsubs.tv/.OverlayService}"))
+        assertTrue(installer.isRunning("    * Hist #0: ActivityRecord{6c1b2f0 u0 com.vayssiti.tv/com.couchsubs.tv.MainActivity t42}"))
+        assertTrue(installer.isRunning("  * ServiceRecord{9f3e2a1 u0 com.vayssiti.tv/com.couchsubs.tv.OverlayService}"))
         assertFalse(installer.isRunning("    * Hist #0: ActivityRecord{2a1d9e1 u0 com.android.tv.launcher/.MainActivity t1}"))
-        assertFalse(installer.isRunning("  mLastPausedActivity: ActivityRecord{6c1b2f0 u0 com.couchsubs.tv/.MainActivity t42}"))
+        assertFalse(installer.isRunning("  mLastPausedActivity: ActivityRecord{6c1b2f0 u0 com.vayssiti.tv/com.couchsubs.tv.MainActivity t42}"))
         assertFalse(installer.isRunning("/system/bin/sh: grep: not found"))
         assertFalse(installer.isRunning(""))
     }

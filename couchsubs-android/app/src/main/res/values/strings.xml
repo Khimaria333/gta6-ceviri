@@ -436,7 +436,7 @@
     <string name="notify_disconnect">PS5 bağlantısı koptuğunda</string>
     <string name="notify_disconnect_xbox">Xbox bağlantısı koptuğunda</string>
     <string name="settings_background_pip">Arka planda sürdür (Resim içinde resim)</string>
-    <string name="settings_background_pip_short">Çeviri sürerken Vays Siti’tan çıkınca oyun görüntüsü ve canlı altyazı küçük bir pencerede kalır; okuma ve TV’ye gönderim sürer.</string>
+    <string name="settings_background_pip_short">Çeviri sürerken Vays Siti’den çıkınca oyun görüntüsü ve canlı altyazı küçük bir pencerede kalır; okuma ve TV’ye gönderim sürer.</string>
 
     <!-- TV uygulamasını bu telefondan kurmak ve güncellemek (Samsung, LG, Android TV). -->
     <string name="tvinstall_entry">TV uygulamasını bu telefondan kur</string>
