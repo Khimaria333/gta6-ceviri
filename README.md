@@ -1,3 +1,14 @@
+# Vays Siti
+
+GTA 6'yı PS5'te oynarken ekrandaki İngilizce yazıları (altyazı, telefon, görev, menü) Türkçeye çevirip TV'de oyunun
+üstünde gösteren kişisel uygulama. [CouchSubs](https://github.com/yorulmazsinan/couchsubs) (AGPL-3.0) tabanlıdır;
+GTA 6 Türkçe metinleri [gta6-tr-yama](https://github.com/emretascii/gta6-tr-yama) (MIT) projesinden gelir.
+
+**İndir:** [VaysSiti.apk](https://github.com/Khimaria333/gta6-ceviri/releases/latest/download/VaysSiti.apk) (telefon;
+TV uygulamasını telefon kendisi kurar)
+
+---
+
 <p align="center"><img src="design/logo-1024.png" width="120" alt="CouchSubs"></p>
 
 # CouchSubs

@@ -85,7 +85,7 @@ object SubtitleAccess {
      * TV uygulamalarımızın kimlikleri (webOS/Android TV `com.couchsubs.tv`, Tizen `CouchSubsT.CouchSubs`). Bazı webOS
      * sürümleri (5.x, GitHub #1058) Origin'i `file://com.couchsubs.tv` olarak gönderir: ana makine olarak yalnız bunlar kabul edilir.
      */
-    val fileOriginHosts = setOf("com.couchsubs.tv", "CouchSubsT.CouchSubs")
+    val fileOriginHosts = setOf("com.couchsubs.tv", "com.vayssiti.tv", "CouchSubsT.CouchSubs")
     /**
      * file: Origin'i: "file://", "file:///", "file:///yol" ya da ana makinesi tam olarak kendi uygulama kimliğimiz olan
      * "file://com.couchsubs.tv" / "file://com.couchsubs.tv/yol". Sorgu, parça, kullanıcı ve ters bölü yok.

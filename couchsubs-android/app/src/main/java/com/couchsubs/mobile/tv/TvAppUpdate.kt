@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Masaüstündeki refreshTVApp'in (mac/CouchSubs/AppModel.swift) telefon karşılığı: TV'deki CouchSubs sürümüne bakar.
+// Masaüstündeki refreshTVApp'in (mac/CouchSubs/AppModel.swift) telefon karşılığı: TV'deki Vays Siti sürümüne bakar.
 // Fark: telefon güncellemeyi kendiliğinden kurmaz, ana ekranda "TV uygulamasını güncelle" önerir.
 package com.couchsubs.mobile.tv
 
@@ -135,7 +135,7 @@ object TvAppUpdate {
 
     /**
      * LG, kurulumdan ya da kapat-aç'tan sonraki ilk sürüm bildirimi: çalışan uygulama kurulan sürümdeyse denetim biter;
-     * eskiyse bir kez daha kapatılıp açılır, yine eskiyse ana ekran "TV'de CouchSubs'ı kapatıp yeniden açın" der (fiş
+     * eskiyse bir kez daha kapatılıp açılır, yine eskiyse ana ekran "TV'de Vays Siti'yi kapatıp yeniden açın" der (fiş
      * çekmek gerekmez). true: bildirim burada ele alındı. Mac, iPhone ve Windows ile aynı.
      */
     internal fun lgRunningReported(
@@ -173,7 +173,7 @@ object TvAppUpdate {
         state.value = TvAppStatus.RunningStale(tv, running, installed)
     }
 
-    /** TV'deki CouchSubs'ı kapatıp açar (kayıtlı anahtar ve açık geliştirici modu gerekir); bloklayan. */
+    /** TV'deki Vays Siti'yi kapatıp açar (kayıtlı anahtar ve açık geliştirici modu gerekir); bloklayan. */
     private fun restartLg(context: Context, host: String): Boolean {
         val key = LgKeys(File(context.noBackupFilesDir, "lg")).load(host) ?: return false
         if (!LgInstaller.isDevModeOn(host)) return false
@@ -230,7 +230,7 @@ object TvAppUpdate {
     }
 
     /**
-     * Samsung TV'de CouchSubs yok (sessiz sürüm denetiminde `vd_applist` ya da bekçide TV'nin kurulu uygulama listesi):
+     * Samsung TV'de Vays Siti yok (sessiz sürüm denetiminde `vd_applist` ya da bekçide TV'nin kurulu uygulama listesi):
      * uygulama güncelleme sırasında ya da elle silinmiş (#1158). Önceden "kurulu" kaydı kalıyordu: Ayarlar sürümü
      * gösteriyor, bekçi listesiz açmayı deniyor, ana ekran kurulumu önermiyordu. Eşli TV korunur, yalnız sürümü ve
      * "uygulama bağlandı" kaydı silinir. Mac, iPhone ve Windows ile aynı.
@@ -238,7 +238,7 @@ object TvAppUpdate {
     fun samsungAppMissing(host: String, log: (String) -> Unit = {}, settings: AppSettings = Services.settings) {
         val (tv, seen) = TvSessionLauncher.samsungForgetMissing(settings.installedTv, settings.samsungAppSeenHost, host)
         if (tv != settings.installedTv) {
-            log("Samsung $host: TV'de CouchSubs yok; telefondaki \"kurulu\" kaydı (${settings.installedTv?.version}) silindi.")
+            log("Samsung $host: TV'de Vays Siti yok; telefondaki \"kurulu\" kaydı (${settings.installedTv?.version}) silindi.")
             settings.installedTv = tv
         }
         if (seen != settings.samsungAppSeenHost) settings.samsungAppSeenHost = seen

@@ -14,7 +14,7 @@ import java.net.InetSocketAddress
 import java.net.Socket
 
 /**
- * CouchSubs'ın Android TV uygulamasını (com.couchsubs.tv) ağ üzerinden kurar. TV'de geliştirici seçenekleri ve
+ * Vays Siti'nin Android TV uygulamasını (com.couchsubs.tv) ağ üzerinden kurar. TV'de geliştirici seçenekleri ve
  * USB/ağ hata ayıklaması açık olmalıdır (çoğu Android TV 5555 portunda ADB bekler); Android 11 ve sonrasında
  * kablosuz hata ayıklama da olur: önce eşleme kodu ile eşlenir, sonra ekranda yazan portla bağlanılır.
  *
@@ -95,7 +95,9 @@ class AndroidTvInstaller(
     }
 
     companion object {
-        const val PACKAGE_NAME = "com.couchsubs.tv"
+        const val PACKAGE_NAME = "com.vayssiti.tv"
+        /** Vays Siti: TV uygulamasının sınıfları ve eylemi eski ad alanında kaldı (applicationId değişti, namespace değişmedi). */
+        const val CLASS_PREFIX = "com.couchsubs.tv"
 
         /** Çalışan uygulamayı kapatan komut (Windows/Mac ForceStopCommand, iPhone forceStopCommand ile aynı). */
         const val FORCE_STOP_COMMAND = "shell:am force-stop $PACKAGE_NAME"
@@ -105,7 +107,7 @@ class AndroidTvInstaller(
          * ve katman kapanır). Eski TV uygulaması bunu sıradan açılış sayar; o zaman [FORCE_STOP_COMMAND] gönderilir.
          * Windows/Mac ExitCommand ve iPhone exitCommand ile aynı.
          */
-        const val EXIT_COMMAND = "shell:am start -n $PACKAGE_NAME/.MainActivity --ez exit true"
+        const val EXIT_COMMAND = "shell:am start -n $PACKAGE_NAME/$CLASS_PREFIX.MainActivity --ez exit true"
 
         /** Kapanma isteğinden sonra `am force-stop`'a kadar beklenen süre. */
         const val EXIT_WAIT_MS = 1_500L
@@ -136,7 +138,7 @@ class AndroidTvInstaller(
          * Android Signature.hashCode() (sertifikanın DER baytları üzerinde Arrays.hashCode) Integer.toHexString ile. Play'in
          * uygulama imza anahtarı da aynı anahtardır (tv-android/app/build.gradle).
          */
-        const val SIGNATURE_HASH = "32d37cf9"
+        const val SIGNATURE_HASH = "4f4e0b21" // Vays Siti imza anahtarı (signing/vayssiti.jks)
 
         /**
          * dumpsys'teki imza özetleri: `signatures=PackageSignatures{…` satırındaki ilk `[...]`. Yeni biçim
@@ -242,19 +244,19 @@ class AndroidTvInstaller(
 
         /** Uygulamayı açan ADB komutu; [launchParams] varsa `--es params '…'` ile (Windows'taki StartCommand ile aynı kural). */
         fun startCommand(launchParams: String?): String {
-            val command = "shell:am start -n $PACKAGE_NAME/.MainActivity"
+            val command = "shell:am start -n $PACKAGE_NAME/$CLASS_PREFIX.MainActivity"
             // TV'de sh çalıştırır: değer tek tırnak içinde gider; tek tırnak ve satır sonu içeren değer hiç gönderilmez.
             if (launchParams.isNullOrEmpty() || launchParams.any { it == '\'' || it == '\n' || it == '\r' || it == '\u0000' }) return command
             return "$command --es params '$launchParams'"
         }
 
         /**
-         * TV'de çalışan CouchSubs'a adresi bildiren yayın (TV uygulamasındaki AddressReceiver): ekranı öne çekmez, görüntü
+         * TV'de çalışan Vays Siti'ye adresi bildiren yayın (TV uygulamasındaki AddressReceiver): ekranı öne çekmez, görüntü
          * modunu değiştirmez. Parametre yoksa ya da kabukta güvenle gönderilemiyorsa null (Windows'taki AddressCommand ile aynı).
          */
         fun addressCommand(launchParams: String?): String? {
             if (launchParams.isNullOrEmpty() || launchParams.any { it == '\'' || it == '\n' || it == '\r' || it == '\u0000' }) return null
-            return "shell:am broadcast -a $PACKAGE_NAME.action.ADDRESS -n $PACKAGE_NAME/.AddressReceiver --es params '$launchParams'"
+            return "shell:am broadcast -a $CLASS_PREFIX.action.ADDRESS -n $PACKAGE_NAME/$CLASS_PREFIX.AddressReceiver --es params '$launchParams'"
         }
 
         /**
@@ -344,7 +346,7 @@ class AndroidTvInstaller(
     }
 
     /**
-     * Yalnız TV'deki CouchSubs sürümünü okur (kurmaz, açmaz); uygulama yoksa null. Güncelleme denetimi için: TV bu
+     * Yalnız TV'deki Vays Siti sürümünü okur (kurmaz, açmaz); uygulama yoksa null. Güncelleme denetimi için: TV bu
      * telefonu onaylamamışsa onay beklenmez, NOT_APPROVED ile vazgeçilir.
      */
     fun installedVersion(): String? = lane.run(host, "sürüm denetimi", log::write) {
@@ -408,7 +410,7 @@ class AndroidTvInstaller(
             var dumpsys = adb.run("shell:dumpsys package $PACKAGE_NAME")
             // Bu kimlikle başka imzalı bir uygulama: sürüme bakılmadan, Play'e ve kalıntı temizliğine geçilmeden önce sorulur.
             if (isForeign(dumpsys)) {
-                log.write("TV'de CouchSubs kimliğiyle başka bir uygulama kurulu (sürüm ${versionFromDumpsys(dumpsys)}, imza ${signatureHashes(dumpsys).joinToString()}).")
+                log.write("TV'de Vays Siti kimliğiyle başka bir uygulama kurulu (sürüm ${versionFromDumpsys(dumpsys)}, imza ${signatureHashes(dumpsys).joinToString()}).")
                 if (!allowReplace) throw AndroidInstallException(AndroidInstallError.FOREIGN_APP, "imza ${signatureHashes(dumpsys).joinToString()}")
                 step(InstallStep.UNINSTALLING)
                 log.write("Diğer uygulama kaldırılıyor (kullanıcı onayladı): ${adb.run("shell:pm uninstall $PACKAGE_NAME").trim()}")
@@ -423,8 +425,8 @@ class AndroidTvInstaller(
             val installed = installedVersionFromDumpsys(dumpsys)
             val fromPlay = installedFromPlay(dumpsys)
             val ours = isOurs(dumpsys)
-            if (isLeftover(dumpsys)) log.write("TV'de CouchSubs'ın kaydı kalmış ama uygulama kurulu değil; yeniden kuruluyor.")
-            log.write("TV'deki CouchSubs: ${installed ?: "yok"}${if (fromPlay) " (Google Play'den)" else ""}")
+            if (isLeftover(dumpsys)) log.write("TV'de Vays Siti'nin kaydı kalmış ama uygulama kurulu değil; yeniden kuruluyor.")
+            log.write("TV'deki Vays Siti: ${installed ?: "yok"}${if (fromPlay) " (Google Play'den)" else ""}")
             // Unknown signatures must not make another app with this package name appear up to date.
             if (installed != null && ours && version != null && !SamsungDiagnostics.isNewer(version, installed)) {
                 grantOverlay(adb, log)

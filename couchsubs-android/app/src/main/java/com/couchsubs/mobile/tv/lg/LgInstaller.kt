@@ -331,12 +331,12 @@ class LgInstaller(
     }
 
     /** TV'deki sürüm; uygulama kurulu değilse null. */
-    /** TV'deki CouchSubs sürümü; uygulama kurulu değilse ya da bu kimlikle başka bir uygulama kuruluysa null. */
+    /** TV'deki Vays Siti sürümü; uygulama kurulu değilse ya da bu kimlikle başka bir uygulama kuruluysa null. */
     fun installedVersion(): String? =
         shell.run("cat $APP_INFO", null).output.let { if (isForeignAppInfo(it)) null else versionFromAppInfo(it) }
 
     /**
-     * TV'deki CouchSubs [version]'dan eskiyse ya da yoksa [ipk]'yı kurar, sonra uygulamayı açar.
+     * TV'deki Vays Siti [version]'dan eskiyse ya da yoksa [ipk]'yı kurar, sonra uygulamayı açar.
      * @param replaceForeign Bu kimlikle başka bir uygulama kuruluysa kaldırılıp kurulsun mu (yalnız kullanıcı onayıyla).
      */
     fun ensureInstalled(
@@ -350,13 +350,13 @@ class LgInstaller(
             val appInfo = shell.run("cat $APP_INFO", null).output
             var onTv = versionFromAppInfo(appInfo)
             if (isForeignAppInfo(appInfo)) {
-                log.write("TV'de CouchSubs kimliğiyle başka bir uygulama kurulu (sürüm ${onTv ?: "?"}).")
+                log.write("TV'de Vays Siti kimliğiyle başka bir uygulama kurulu (sürüm ${onTv ?: "?"}).")
                 if (!replaceForeign) throw LgInstallException(LgInstallError.FOREIGN_APP, "appinfo.json başka bir uygulamanın")
                 progress(InstallStep.UNINSTALLING)
                 log.write("Diğer uygulama kaldırılıyor (kullanıcı onayladı): ${shell.run(REMOVE_COMMAND, null).output.trim()}")
                 onTv = null
             }
-            log.write("TV'deki CouchSubs: ${onTv ?: "yok"}")
+            log.write("TV'deki Vays Siti: ${onTv ?: "yok"}")
             if (onTv != null && !SamsungDiagnostics.isNewer(version, onTv)) {
                 if (runningVersion != null && TvAppRunningCheck.isStale(runningVersion, onTv)) {
                     log.write("TV'deki paket $onTv, çalışan CouchSubs ${runningVersion.ifEmpty { TvAppRunningCheck.UNREPORTED }}; uygulama kapatılıp yeniden açılıyor.")
@@ -441,9 +441,9 @@ class LgInstaller(
     /** Açık uygulamayı kapatır; açık değilse ya da TV reddederse kurulum yine başarılıdır. */
     fun close() {
         try {
-            log.write("TV'deki CouchSubs kapatıldı: ${shell.run(CLOSE_COMMAND, null).output.trim()}")
+            log.write("TV'deki Vays Siti kapatıldı: ${shell.run(CLOSE_COMMAND, null).output.trim()}")
         } catch (error: IOException) {
-            log.write("TV'deki CouchSubs kapatılamadı: ${error.message}")
+            log.write("TV'deki Vays Siti kapatılamadı: ${error.message}")
         }
     }
 

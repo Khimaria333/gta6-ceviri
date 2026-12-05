@@ -2,7 +2,7 @@
 package com.couchsubs.mobile.core
 
 /**
- * #1303: telefon uygulaması arka plandayken TV ile bağlantı koptu mu; koptuysa kullanıcıya "CouchSubs'ı açık tutun" denir
+ * #1303: telefon uygulaması arka plandayken TV ile bağlantı koptu mu; koptuysa kullanıcıya "Vays Siti'yi açık tutun" denir
  * (arka plandayken bildirim, dönüşte ana ekranda not). Kullanıcı "altyazı bir süre TV'ye geliyor, sonra yalnız telefonda
  * kalıyor" diyordu; neden hiç söylenmiyordu.
  *

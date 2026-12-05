@@ -806,7 +806,7 @@ private fun ObsAddress() {
         }
         Row(horizontalArrangement = Arrangement.spacedBy(Tokens.Space.gap)) {
             SecondaryButton(stringResource(if (addressCopied) R.string.history_copied else R.string.history_copy), Modifier.weight(1f)) {
-                context.getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText("CouchSubs", shown))
+                context.getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText("Vays Siti", shown))
                 addressCopied = true
             }
             SecondaryButton(stringResource(R.string.share), Modifier.weight(1f)) {
@@ -919,7 +919,7 @@ private fun DevicesPage(actions: SettingsActions) {
 
 /**
  * Eşli TV kartı (eski Çıkış Ekranları): ad, TV uygulamasının durumu, "Eşli" rozeti; Deneme Altyazısı Gönder ve TV'yi Eşleştir /
- * TV'de CouchSubs'ı Aç; TV'yi değiştir, eşleşmeyi kaldır; TV uygulamasını kur.
+ * TV'de Vays Siti'yi Aç; TV'yi değiştir, eşleşmeyi kaldır; TV uygulamasını kur.
  */
 @Composable
 private fun TvCard(actions: SettingsActions) {
@@ -980,7 +980,7 @@ private fun TvCard(actions: SettingsActions) {
                 else null
                 sent = testNote == null
             } }
-            // TV yoksa "TV'yi Bağla", eşli ama TV uygulaması bağlı değilse "TV'de CouchSubs'ı Aç" (eşleşme onayı açılır,
+            // TV yoksa "TV'yi Bağla", eşli ama TV uygulaması bağlı değilse "TV'de Vays Siti'yi Aç" (eşleşme onayı açılır,
             // bağlanana dek düğme yükleniyor), bağlıyken eşleştirme düğmesi yok (önceden eşli ve bağlı TV'de de "TV'yi
             // Eşleştir" duruyordu; Mac, Windows ve iPhone ile aynı).
             if (!hasTv) SecondaryButton(stringResource(R.string.set_pair_the_tv), Modifier.weight(1f), onClick = onTarget)

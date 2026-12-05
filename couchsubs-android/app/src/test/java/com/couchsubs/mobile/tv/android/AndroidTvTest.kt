@@ -28,8 +28,8 @@ class AndroidTvTest {
         installer: String = "null",
         signatureHash: String? = AndroidTvInstaller.SIGNATURE_HASH
     ) =
-        if (version == null) "Unable to find package: com.couchsubs.tv\n"
-        else "Packages:\n  Package [com.couchsubs.tv] (abc):\n    versionCode=21 minSdk=21 targetSdk=34\n    versionName=$version\n    installerPackageName=$installer\n" +
+        if (version == null) "Unable to find package: com.vayssiti.tv\n"
+        else "Packages:\n  Package [com.vayssiti.tv] (abc):\n    versionCode=21 minSdk=21 targetSdk=34\n    versionName=$version\n    installerPackageName=$installer\n" +
             signatureHash?.let { "    signatures=PackageSignatures{a1b2c3 version:2, signatures:[$it], past signatures:[]}\n" }.orEmpty()
 
     private fun installer(adbd: FakeAdbd, key: AdbKey, steps: MutableList<InstallStep> = mutableListOf(), pairing: AndroidTvInstaller.Pairing? = null,
@@ -92,7 +92,7 @@ class AndroidTvTest {
         assertNull(AndroidTvInstaller.versionFromDumpsys(dumpsys(null)))
         assertTrue(AndroidTvInstaller.installedFromPlay(dumpsys("0.9.18", "com.android.vending")))
         assertFalse(AndroidTvInstaller.installedFromPlay(dumpsys("0.9.18")))
-        assertTrue(AndroidTvInstaller.needsReplace("Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE: Package com.couchsubs.tv signatures do not match]"))
+        assertTrue(AndroidTvInstaller.needsReplace("Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE: Package com.vayssiti.tv signatures do not match]"))
         assertTrue(AndroidTvInstaller.isStorageProblem("Failure [INSTALL_FAILED_INSUFFICIENT_STORAGE]"))
         assertTrue(AndroidTvInstaller.streamInstallUnsupported("/system/bin/sh: cmd: not found"))
         assertFalse(AndroidTvInstaller.streamInstallUnsupported("Success"))
@@ -116,12 +116,12 @@ class AndroidTvTest {
     // #528: TV uygulamayı yalnız ana kullanıcıdan (User 0) kaldırmış, çocuk/ikincil profilde kurulu kalmış.
     private val multiProfile = """
         Packages:
-          Package [com.couchsubs.tv] (5d1c2a7):
+          Package [com.vayssiti.tv] (5d1c2a7):
             userId=10123
             versionCode=918 minSdk=24 targetSdk=34
             versionName=0.9.18
             installerPackageName=null
-            signatures=PackageSignatures{a1b2c3 version:2, signatures:[32d37cf9], past signatures:[]}
+            signatures=PackageSignatures{a1b2c3 version:2, signatures:[4f4e0b21], past signatures:[]}
             User 0: ceDataInode=0 installed=false hidden=false suspended=false distractionFlags=0 stopped=true notLaunched=true enabled=0 instant=false virtual=false
             User 10: ceDataInode=48213 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false
     """.trimIndent()
@@ -131,7 +131,7 @@ class AndroidTvTest {
         assertTrue(AndroidTvInstaller.isLeftover(multiProfile))
         assertNull(AndroidTvInstaller.installedVersionFromDumpsys(multiProfile))
         assertTrue(AndroidTvInstaller.canInstallExisting(multiProfile))
-        assertTrue(AndroidTvInstaller.installExistingSucceeded("Package com.couchsubs.tv installed for user: 0\n"))
+        assertTrue(AndroidTvInstaller.installExistingSucceeded("Package com.vayssiti.tv installed for user: 0\n"))
         assertFalse(AndroidTvInstaller.installExistingSucceeded("Failure [NameNotFoundException]"))
     }
 
@@ -170,12 +170,12 @@ class AndroidTvTest {
     @Test
     fun restartAsksTheAppToExitThenForceStopsThenStarts() {
         val key = tempKey()
-        val adbd = FakeAdbd(authorized = mutableListOf(key.publicKey), services = { _, _ -> "Starting: Intent { cmp=com.couchsubs.tv/.MainActivity }\n" }).start()
+        val adbd = FakeAdbd(authorized = mutableListOf(key.publicKey), services = { _, _ -> "Starting: Intent { cmp=com.vayssiti.tv/com.couchsubs.tv.MainActivity }\n" }).start()
         val output = AndroidTvInstaller("127.0.0.1", adbd.port, { key }).apply { lane = com.couchsubs.mobile.tv.TvLane(); exitWaitMs = 0 }
             .open(null, restart = true)
         assertTrue(output.startsWith("Starting"))
         assertEquals(listOf(AndroidTvInstaller.EXIT_COMMAND, AndroidTvInstaller.RUNNING_COMMAND, AndroidTvInstaller.FORCE_STOP_COMMAND,
-            "shell:am start -n com.couchsubs.tv/.MainActivity"), adbd.opened)
+            "shell:am start -n com.vayssiti.tv/com.couchsubs.tv.MainActivity"), adbd.opened)
         adbd.join()
     }
 
@@ -188,25 +188,25 @@ class AndroidTvTest {
         val key = tempKey()
         val adbd = FakeAdbd(authorized = mutableListOf(key.publicKey), services = { service, _ ->
             if (service == AndroidTvInstaller.RUNNING_COMMAND) "    * Hist #0: ActivityRecord{2a1d9e1 u0 com.google.android.tvlauncher/.MainActivity t1}\n"
-            else "Starting: Intent { cmp=com.couchsubs.tv/.MainActivity }\n"
+            else "Starting: Intent { cmp=com.vayssiti.tv/com.couchsubs.tv.MainActivity }\n"
         }).start()
         AndroidTvInstaller("127.0.0.1", adbd.port, { key }).apply { lane = com.couchsubs.mobile.tv.TvLane(); exitWaitMs = 0 }
             .open(null, restart = true)
         assertEquals(listOf(AndroidTvInstaller.EXIT_COMMAND, AndroidTvInstaller.RUNNING_COMMAND,
-            "shell:am start -n com.couchsubs.tv/.MainActivity"), adbd.opened)
+            "shell:am start -n com.vayssiti.tv/com.couchsubs.tv.MainActivity"), adbd.opened)
         adbd.join()
     }
 
     @Test
     fun forceStopIsNeededOnlyWhileTheAppStillShowsOrTheListCannotBeRead() {
         val launcher = "    * Hist #0: ActivityRecord{2a1d9e1 u0 com.google.android.tvlauncher/.MainActivity t1}"
-        val ours = "    * Hist #1: ActivityRecord{6c1b2f0 u0 com.couchsubs.tv/.MainActivity t42}"
+        val ours = "    * Hist #1: ActivityRecord{6c1b2f0 u0 com.vayssiti.tv/com.couchsubs.tv.MainActivity t42}"
         assertFalse(AndroidTvInstaller.needsForceStop(launcher))
         assertTrue(AndroidTvInstaller.needsForceStop("$ours\n$launcher"))
-        assertTrue(AndroidTvInstaller.needsForceStop("$launcher\n    ServiceRecord{1f2e u0 com.couchsubs.tv/.OverlayService}"))
+        assertTrue(AndroidTvInstaller.needsForceStop("$launcher\n    ServiceRecord{1f2e u0 com.vayssiti.tv/com.couchsubs.tv.OverlayService}"))
         assertTrue(AndroidTvInstaller.needsForceStop(""))
         assertTrue(AndroidTvInstaller.needsForceStop("/system/bin/sh: grep: not found"))
-        assertEquals("shell:am start -n com.couchsubs.tv/.MainActivity --ez exit true", AndroidTvInstaller.EXIT_COMMAND)
+        assertEquals("shell:am start -n com.vayssiti.tv/com.couchsubs.tv.MainActivity --ez exit true", AndroidTvInstaller.EXIT_COMMAND)
     }
 
     /** Güncel uygulamayı açarken TV "zaten çalışıyor, öne getirildi" derse eski ekran kapatılıp temiz açılır. */
@@ -217,12 +217,12 @@ class AndroidTvTest {
             when {
                 service.startsWith("shell:dumpsys") -> dumpsys("0.9.104")
                 service.startsWith("shell:am start") ->
-                    "Starting: Intent { cmp=com.couchsubs.tv/.MainActivity }\nWarning: Activity not started, its current task has been brought to the front\n"
+                    "Starting: Intent { cmp=com.vayssiti.tv/com.couchsubs.tv.MainActivity }\nWarning: Activity not started, its current task has been brought to the front\n"
                 else -> ""
             }
         }).start()
         assertEquals(AndroidTvInstaller.Result("0.9.104", false), installer(adbd, key).ensureInstalled({ apk }, "0.9.104"))
-        val start = "shell:am start -n com.couchsubs.tv/.MainActivity"
+        val start = "shell:am start -n com.vayssiti.tv/com.couchsubs.tv.MainActivity"
         assertEquals(listOf(start, AndroidTvInstaller.EXIT_COMMAND, AndroidTvInstaller.FORCE_STOP_COMMAND, start),
             adbd.opened.filter { it.startsWith("shell:am ") })
         adbd.join()
@@ -322,7 +322,7 @@ class AndroidTvTest {
                 service.startsWith("shell:dumpsys") ->
                     if (restored) multiProfile.replace("User 0: ceDataInode=0 installed=false", "User 0: ceDataInode=0 installed=true")
                     else multiProfile
-                service == AndroidTvInstaller.INSTALL_EXISTING_COMMAND -> { restored = true; "Package com.couchsubs.tv installed for user: 0\n" }
+                service == AndroidTvInstaller.INSTALL_EXISTING_COMMAND -> { restored = true; "Package com.vayssiti.tv installed for user: 0\n" }
                 else -> ""
             }
         }).start()
@@ -380,7 +380,7 @@ class AndroidTvTest {
             when {
                 service.startsWith("shell:dumpsys") -> dumpsys(installed)
                 service.startsWith("exec:cmd package install") -> { assertArrayEquals(apk, data); installed = "0.9.18"; "Success\n" }
-                service.startsWith("shell:am start") -> "Starting: Intent { cmp=com.couchsubs.tv/.MainActivity }\n"
+                service.startsWith("shell:am start") -> "Starting: Intent { cmp=com.vayssiti.tv/com.couchsubs.tv.MainActivity }\n"
                 else -> ""
             }
         }).start(connections = 2)
@@ -389,9 +389,9 @@ class AndroidTvTest {
         assertEquals(AndroidTvInstaller.Result("0.9.18", true), result)
         assertTrue(adbd.approvalAsked)
         assertTrue(InstallStep.APPROVE_ON_TV in steps)
-        assertEquals(listOf("shell:dumpsys package com.couchsubs.tv", "exec:cmd package install -r -S ${apk.size}",
-            "shell:appops set com.couchsubs.tv SYSTEM_ALERT_WINDOW allow", "shell:dumpsys package com.couchsubs.tv",
-            "shell:am start -n com.couchsubs.tv/.MainActivity"), adbd.opened)
+        assertEquals(listOf("shell:dumpsys package com.vayssiti.tv", "exec:cmd package install -r -S ${apk.size}",
+            "shell:appops set com.vayssiti.tv SYSTEM_ALERT_WINDOW allow", "shell:dumpsys package com.vayssiti.tv",
+            "shell:am start -n com.vayssiti.tv/com.couchsubs.tv.MainActivity"), adbd.opened)
 
         // İkinci kez: anahtar tanınıyor, onay sorulmuyor; sürüm güncel, yalnız açılıyor.
         adbd.approvalAsked = false
@@ -423,13 +423,13 @@ class AndroidTvTest {
 
     @Test
     fun recognisesOurSignatureAndOtherApps() {
-        val newFormat = "    signatures=PackageSignatures{a1b2c3 version:2, signatures:[32d37cf9], past signatures:[]}\n"
-        val oldFormat = "    signatures=PackageSignatures{41ab21 [32d37cf9]}\n"
+        val newFormat = "    signatures=PackageSignatures{a1b2c3 version:2, signatures:[4f4e0b21], past signatures:[]}\n"
+        val oldFormat = "    signatures=PackageSignatures{41ab21 [4f4e0b21]}\n"
         val other = "    signatures=PackageSignatures{a1b2c3 version:3, signatures:[1f2e3d4c], past signatures:[]}\n"
-        assertEquals(listOf("32d37cf9"), AndroidTvInstaller.signatureHashes(newFormat))
-        assertEquals(listOf("32d37cf9"), AndroidTvInstaller.signatureHashes(oldFormat))
+        assertEquals(listOf("4f4e0b21"), AndroidTvInstaller.signatureHashes(newFormat))
+        assertEquals(listOf("4f4e0b21"), AndroidTvInstaller.signatureHashes(oldFormat))
         assertFalse(AndroidTvInstaller.isForeign(dumpsys("0.9.74") + newFormat))
-        assertFalse(AndroidTvInstaller.isForeign(dumpsys("0.9.74") + oldFormat.replace("32d37cf9", "32D37CF9")))
+        assertFalse(AndroidTvInstaller.isForeign(dumpsys("0.9.74") + oldFormat.replace("4f4e0b21", "4F4E0B21")))
         assertTrue(AndroidTvInstaller.isOurs(dumpsys("0.9.74") + newFormat))
         assertTrue(AndroidTvInstaller.isForeign(dumpsys("2.0.0", signatureHash = null) + other))
         // İmza satırı yok ya da uygulama yok: bilinmiyor, başka uygulama sayılmaz.
@@ -447,7 +447,7 @@ class AndroidTvTest {
                 // Sürümü bizimkinden yeni: eskiden "güncel" sayılıp o uygulama açılıyordu.
                 service.startsWith("shell:dumpsys") -> if (removed) dumpsys(null) else dumpsys("9.9.9", signatureHash = null) + other
                 service.startsWith("exec:cmd package install") -> "Success\n"
-                service == "shell:pm uninstall com.couchsubs.tv" -> { removed = true; "Success\n" }
+                service == "shell:pm uninstall com.vayssiti.tv" -> { removed = true; "Success\n" }
                 else -> ""
             }
         }).start(connections = 2)
@@ -471,7 +471,7 @@ class AndroidTvTest {
                 service.startsWith("shell:dumpsys") -> dumpsys(if (removed) null else "0.9.10", "com.android.vending")
                 service.startsWith("exec:cmd package install") ->
                     if (removed) "Success\n" else "Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE: signatures do not match]\n"
-                service == "shell:pm uninstall com.couchsubs.tv" -> { removed = true; "Success\n" }
+                service == "shell:pm uninstall com.vayssiti.tv" -> { removed = true; "Success\n" }
                 else -> ""
             }
         }).start(connections = 2)
@@ -668,7 +668,7 @@ class AndroidTvTest {
 
     @Test
     fun startCommandCarriesOnlySafeLaunchParams() {
-        val plain = "shell:am start -n com.couchsubs.tv/.MainActivity"
+        val plain = "shell:am start -n com.vayssiti.tv/com.couchsubs.tv.MainActivity"
         val params = AndroidTvInstaller.launchParams("http://192.168.1.124:8787")
         assertEquals("""{"server":"http://192.168.1.124:8787"}""", params)
         assertEquals("""$plain --es params '{"server":"http://192.168.1.124:8787"}'""", AndroidTvInstaller.startCommand(params))
@@ -684,7 +684,7 @@ class AndroidTvTest {
     fun addressCommandCarriesOnlySafeLaunchParams() {
         val params = AndroidTvInstaller.launchParams("http://192.168.1.124:8787")
         assertEquals(
-            """shell:am broadcast -a com.couchsubs.tv.action.ADDRESS -n com.couchsubs.tv/.AddressReceiver --es params '{"server":"http://192.168.1.124:8787"}'""",
+            """shell:am broadcast -a com.couchsubs.tv.action.ADDRESS -n com.vayssiti.tv/com.couchsubs.tv.AddressReceiver --es params '{"server":"http://192.168.1.124:8787"}'""",
             AndroidTvInstaller.addressCommand(params))
         assertEquals(null, AndroidTvInstaller.addressCommand(null))
         assertEquals(null, AndroidTvInstaller.addressCommand("""{"server":"x'; reboot; '"}"""))

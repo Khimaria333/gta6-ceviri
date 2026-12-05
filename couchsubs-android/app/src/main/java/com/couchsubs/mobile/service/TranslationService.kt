@@ -836,7 +836,7 @@ class TranslationService : Service() {
         Telemetry.event(Telemetry.SESSION_START, "target" to settings.target.name.lowercase(), "engine" to settings.engine.name.lowercase(),
             "packs" to settings.packsEnabled)
         // Paketlerin açılması, çeviri modeli ve sunucu kurulumu ana iş parçacığında yapılırsa zayıf telefonda
-        // "CouchSubs yanıt vermiyor" uyarısı çıkar; kurulum kendi iş parçacığında yapılır.
+        // "Vays Siti yanıt vermiyor" uyarısı çıkar; kurulum kendi iş parçacığında yapılır.
         Thread({
             try {
                 setup(console, accountId, replacement)
@@ -905,7 +905,7 @@ class TranslationService : Service() {
             Backend.breadcrumb("TV alındı göndermedi: bağlantı kopmuş sayıldı, yeniden bağlanılıyor")
             com.couchsubs.mobile.tv.TvOpenRetry.request()
             markTvReconnecting()
-            // #1303: uygulama arka plandaysa "CouchSubs'ı açık tutun" (iPhone ile aynı).
+            // #1303: uygulama arka plandaysa "Vays Siti'yi açık tutun" (iPhone ile aynı).
             TvAwayAlert.lost(this, "alındı gelmedi")
         }
         subtitleServer.onClientsChanged = { count ->
@@ -958,7 +958,7 @@ class TranslationService : Service() {
 
         // Klipten okunan satırlar ortak havuza gönderilmez (oyun yazısı değildir).
         val linePool = LinePool(File(filesDir, "line-pool.json"), "CouchSubs Android ${BuildConfig.VERSION_NAME}",
-            enabled = settings.sharePool && replacement == null)
+            enabled = false) // Vays Siti: ortak havuza veri gönderilmez
         pool = linePool
         // Paketler burada açılır (ilk altyazı beklemesin); kapalıysa hiç açılmaz. Bellek yetmezse paketsiz sürülür:
         // çeviri motoru çalışır, uygulama kapanmaz ve PS5 bağlantısı kopmaz.
@@ -2097,7 +2097,7 @@ internal fun wifiLockModes(sdk: Int): List<Int> =
 
 /**
  * Bu kurulumun kalıcı kimliği (`/hello` yanıtında; Mac ve Windows'taki gibi): ilk istekte rastgele üretilir ve saklanır.
- * TV uygulaması aynı ağdaki iki CouchSubs'tan kendisininkini bununla seçer (GitHub #425).
+ * TV uygulaması aynı ağdaki iki Vays Siti'den kendisininkini bununla seçer (GitHub #425).
  */
 private fun installationId(context: Context): String {
     val prefs = context.getSharedPreferences("server", Context.MODE_PRIVATE)

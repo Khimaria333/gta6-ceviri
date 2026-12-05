@@ -504,7 +504,7 @@ private fun RunningScreen(status: LiveStatus, topBar: @Composable () -> Unit, on
 }
 
 /**
- * Çeviri sürüyor ama TV uygulaması bağlı değil: kullanıcı CouchSubs'ı TV'de kendisinin açması gerektiğini bilmiyordu
+ * Çeviri sürüyor ama TV uygulaması bağlı değil: kullanıcı Vays Siti'yi TV'de kendisinin açması gerektiğini bilmiyordu
  * ("ilk başta olmadı, TV'den de uygulamayı açmak lazımmış", 21 Kas). Düğme açma döngüsünü beklemeden yeniden denetir.
  */
 @Composable

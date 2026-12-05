@@ -15,7 +15,7 @@ import com.couchsubs.mobile.ui.MainActivity
 
 /**
  * #1303: uygulama arka plandayken TV bağlantısı koptu ("altyazı bir süre TV'ye geliyor, sonra yalnız telefonda kalıyor";
- * nedeni söylenmiyordu). Ana ekranda "CouchSubs'ı açık tutun" notu çıkar, uygulama ekranda değilse bildirim gösterilir
+ * nedeni söylenmiyordu). Ana ekranda "Vays Siti'yi açık tutun" notu çıkar, uygulama ekranda değilse bildirim gösterilir
  * (tercih "Bağlantı koptuğunda bildir"). Ne zaman uyarılacağı [TvAway]'dedir; iPhone'daki ConnectionAlert.postTVLostWhileAway
  * ile aynı metin.
  */
@@ -56,7 +56,7 @@ object TvAwayAlert {
     private fun note(context: Context, why: String) {
         val status = LiveState.status.value
         if (!status.running || status.demo || !Services.settings.target.showsOnTv) return
-        Log.i(TAG, "TV bağlantısı uygulama arka plandayken koptu ($why); \"CouchSubs'ı açık tutun\" uyarısı gösterildi")
+        Log.i(TAG, "TV bağlantısı uygulama arka plandayken koptu ($why); \"Vays Siti'yi açık tutun\" uyarısı gösterildi")
         LiveState.update { it.copy(tvLostWhileAway = true) }
         if (!Services.settings.notifyDisconnect || ConnectionAlert.appVisible()) return
         val manager = context.getSystemService(NotificationManager::class.java) ?: return

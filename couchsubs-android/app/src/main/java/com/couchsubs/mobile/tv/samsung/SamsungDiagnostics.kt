@@ -19,7 +19,7 @@ enum class SamsungInstallError {
     PACKAGE_BLOCKED,
     CONNECTION_LOST,
     /**
-     * TV'de CouchSubs'ın kimliğiyle (CouchSubsT) başka bir uygulama kurulu (adı CouchSubs değil). Kullanıcı onaylamadan
+     * TV'de Vays Siti'nin kimliğiyle (CouchSubsT) başka bir uygulama kurulu (adı CouchSubs değil). Kullanıcı onaylamadan
      * kaldırılmaz; onaylarsa kaldırılıp CouchSubs kurulur.
      */
     FOREIGN_APP,
@@ -99,7 +99,7 @@ object SamsungDiagnostics {
 
     private val fieldLine = Regex("""^[\s-]*([A-Za-z_]+)\s*=\s*(.*?)[\s-]*$""")
 
-    /** `0 vd_applist` çıktısında CouchSubs'ın sürümü; satırlar `---- anahtar = değer ----` biçimindedir. */
+    /** `0 vd_applist` çıktısında Vays Siti'nin sürümü; satırlar `---- anahtar = değer ----` biçimindedir. */
     fun installedVersion(listing: String?): String? = couchSubsBlock(listing)?.get("app_version")?.takeIf { it.isNotEmpty() }
 
     /** Bizim config.xml'deki uygulama adı (tv-tizen/config.xml). */

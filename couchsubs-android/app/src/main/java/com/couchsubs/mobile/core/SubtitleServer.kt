@@ -265,7 +265,7 @@ class SubtitleServer(
         /**
          * `/hello` yanıtı: uygulama, kurulum kimliği, bağlı TV sayısı ve `live` (Mac ve Windows ile aynı biçim). `live`: bu
          * telefon çeviriyor ve altyazıyı TV'ye gönderiyor (1) ya da boşta (0). Aynı ağda iki CouchSubs varken TV kayıtlı ama
-         * boştaki CouchSubs'a bağlı kalıyor, "bağlı" görünüp altyazı hiç gelmiyordu; TV çevireni bununla seçer.
+         * boştaki Vays Siti'ye bağlı kalıyor, "bağlı" görünüp altyazı hiç gelmiyordu; TV çevireni bununla seçer.
          */
         fun helloBody(id: String, tvs: Int, live: Boolean = false): String =
             "{\"app\":\"couchsubs\",\"auth\":1,\"id\":\"${id.filter { it.isLetterOrDigit() && it.code < 128 || it == '-' }}\",\"tvs\":${maxOf(0, tvs)},\"live\":${if (live) 1 else 0}}"
@@ -564,7 +564,7 @@ class SubtitleServer(
      * TV'nin alındısı (bağlantı denetimi; Mac/iPhone ve Windows ile aynı). Ping yalnız telefondan TV'ye gidiyordu; TV'nin
      * onu gerçekten aldığı bilinmiyordu. LG uygulaması arka plana düşüp askıya alınınca (ya da Android TV uygulamayı
      * dondurunca) TV'nin ağ katmanı soketi açık tutuyor, gönderim hatası hiç gelmiyordu: telefon saatlerce "Bağlı"
-     * gösteriyor, altyazı TV'ye ulaşmıyordu; ancak CouchSubs'tan çıkıp girince düzeliyordu. Akış açılınca `link` olayı
+     * gösteriyor, altyazı TV'ye ulaşmıyordu; ancak Vays Siti'den çıkıp girince düzeliyordu. Akış açılınca `link` olayı
      * bağlantının kimliğini (`id`) taşır; 0.9.76+ TV her ping'de (ve `link`'te) `GET /ack?c=<id>` gönderir. Bir kez alındı
      * gönderen bağlantıdan [ACK_MISS_LIMIT] ping turu alındı gelmezse bağlantı kopmuş sayılıp kapatılır (TV sayısı düşer);
      * TV'den başka bağlantı kalmadıysa bu çağrılır (ping iş parçacığında): çağıran "Yeniden bağlanılıyor" gösterip TV
@@ -982,7 +982,7 @@ class SubtitleServer(
                     }
                     openStream(socket, obs, cors, checkedKey, unreported)
                 }
-                // TV uygulaması ağdaki CouchSubs'ı bu yanıtla tanır.
+                // TV uygulaması ağdaki Vays Siti'yi bu yanıtla tanır.
                 method == "GET" && path == "/obs" && obsOverlay.isNotEmpty() -> respondAndClose(socket, "200 OK", obsOverlay, cors, "text/html; charset=utf-8")
                 // Anahtar authorize'da denetlendi (anahtarsız istek 401 aldı).
                 method == "GET" && path == SecondScreen.PATH && secondScreenPage.isNotEmpty() ->

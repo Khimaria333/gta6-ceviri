@@ -7,7 +7,7 @@ import com.couchsubs.mobile.tv.samsung.SamsungDiagnostics
  * LG: kurulumdan (ya da kapat-aç ile yeniden başlatmadan) sonra TV'de ÇALIŞAN uygulamanın sürümü kurulan sürüm mü?
  * beta.89 (Mac, LG): TV'ye 0.9.84 kurulmuştu, açık uygulama ise 0.9.81'di. TV uygulaması altyazı akışına bağlanırken
  * sürümünü bildirir (`/events?v=`); kurulan sürümden eskiyse uygulama bir kez daha kapatılıp açılır, yine eskiyse
- * kullanıcıya "TV'de CouchSubs'ı kapatıp yeniden açın" denir. Mac/iPhone (TVAppRunningCheck.swift) ve Windows ile aynı.
+ * kullanıcıya "TV'de Vays Siti'yi kapatıp yeniden açın" denir. Mac/iPhone (TVAppRunningCheck.swift) ve Windows ile aynı.
  */
 class TvAppRunningCheck(val expected: String) {
     enum class Verdict {

@@ -28,7 +28,7 @@ data class LiveStatus(
      */
     val tvReconnecting: Boolean = false,
     /**
-     * #1303: uygulama arka plandayken TV bağlantısı koptu (TvAwayAlert): ana ekranda "CouchSubs'ı açık tutun" notu,
+     * #1303: uygulama arka plandayken TV bağlantısı koptu (TvAwayAlert): ana ekranda "Vays Siti'yi açık tutun" notu,
      * kullanıcı kapatana ya da çeviri durana kadar (iPhone ile aynı).
      */
     val tvLostWhileAway: Boolean = false,

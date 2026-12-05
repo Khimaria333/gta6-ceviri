@@ -920,9 +920,9 @@ fun LogoMark(height: Dp = 24.dp) {
 /** Logo + "CouchSubs" (ana ekranın üst satırı). */
 @Composable
 fun Brand() {
-    Row(Modifier.semantics(mergeDescendants = true) { contentDescription = "CouchSubs" }, verticalAlignment = Alignment.CenterVertically,
+    Row(Modifier.semantics(mergeDescendants = true) { contentDescription = "Vays Siti" }, verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Tokens.Space.gap)) {
         LogoMark(24.dp)
-        Text("CouchSubs", style = Tokens.Type.headline.copy(fontWeight = FontWeight.Bold), color = Tokens.Color.text)
+        Text("Vays Siti", style = Tokens.Type.headline.copy(fontWeight = FontWeight.Bold), color = Tokens.Color.text)
     }
 }

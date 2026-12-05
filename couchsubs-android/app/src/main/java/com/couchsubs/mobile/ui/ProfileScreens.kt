@@ -112,7 +112,7 @@ fun SettingsScreen(onBack: (() -> Unit)?, actions: SettingsActions, initialPage:
             modifier = Modifier.padding(top = Tokens.Space.inline)) {
             LogoMark(28.dp)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Tokens.Space.micro)) {
-                Text("CouchSubs", style = Tokens.Type.headline, color = Tokens.Color.text)
+                Text("Vays Siti", style = Tokens.Type.headline, color = Tokens.Color.text)
                 Text("${BuildConfig.VERSION_NAME} · " + stringResource(R.string.settings_copyright), style = Tokens.Type.small, color = Tokens.Color.secondary)
                 Text(stringResource(R.string.perde_free_no_account), style = Tokens.Type.small, color = Tokens.Color.tertiary)
             }
@@ -219,7 +219,7 @@ internal fun AboutDialog(onDismiss: () -> Unit) {
     if (sendingLog) LogSendDialog { sendingLog = false }
     androidx.compose.material3.AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("CouchSubs ${BuildConfig.VERSION_NAME}") },
+        title = { Text("Vays Siti ${BuildConfig.VERSION_NAME}") },
         text = {
             Column(verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(Tokens.Space.inline)) {
                 Text("© 2026 Enmera", style = Tokens.Type.caption, color = Tokens.Color.secondary)
@@ -266,7 +266,7 @@ internal fun LogSendDialog(onDismiss: () -> Unit) {
                         Text(stringResource(R.string.log_sent, done.code), style = Tokens.Type.headline, color = Tokens.Color.text)
                         androidx.compose.material3.OutlinedButton({
                             context.getSystemService(android.content.ClipboardManager::class.java)
-                                ?.setPrimaryClip(android.content.ClipData.newPlainText("CouchSubs", done.code))
+                                ?.setPrimaryClip(android.content.ClipData.newPlainText("Vays Siti", done.code))
                             copied = true
                         }) { Text(stringResource(if (copied) R.string.history_copied else R.string.history_copy)) }
                         Text(stringResource(R.string.log_sent_note), style = Tokens.Type.caption, color = Tokens.Color.secondary)
@@ -285,7 +285,7 @@ internal fun LogSendDialog(onDismiss: () -> Unit) {
                 val app = context.applicationContext
                 scope.launch {
                     val result = withContext(Dispatchers.IO) {
-                        LogUpload.send(collectLogText(app), "android", BuildConfig.VERSION_NAME)
+                        LogUpload.Outcome.Failed // Vays Siti: günlük sunucuya gönderilmez
                     }
                     sending = false
                     outcome = result

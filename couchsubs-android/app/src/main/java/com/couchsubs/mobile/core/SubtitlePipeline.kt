@@ -494,7 +494,7 @@ class SubtitlePipeline(
         }
         // Kumanda ipuçları ve yazı tanıma çöpleri çevrilmez; yalnız altyazı bloğu çevrilir.
         // Konuşma değişirken sabit duran görev/HUD satırı ("Get in the sea plane", GTA 6) altyazı bloğuna katılmaz.
-        // Karede kendi altyazımız (OBS Program projektörü, CouchSubs'ın OBS katmanı) varsa okunmaz (bkz. [OwnSubtitles]).
+        // Karede kendi altyazımız (OBS Program projektörü, Vays Siti'nin OBS katmanı) varsa okunmaz (bkz. [OwnSubtitles]).
         var (seen, ownLines) = own.split(raw, area)
         // Karede açık GTA 6 telefonunun ekranındaki satırlar altyazı değildir ([ScreenPhoneCard.holds]); telefonun çevirisi
         // kendi yerindedir. Kullanıcı bildirimleri (X, beta.79): telefonun alt kısmındaki mesajlar (telefon ortaya yakın
@@ -526,7 +526,7 @@ class SubtitlePipeline(
             val fresh = synchronized(lock) { (ownLines[0].text != loggedOwn).also { loggedOwn = ownLines[0].text } }
             val excerpt = ownLines.joinToString(" ") { it.text }.let { if (it.length > 120) it.take(120) + "…" else it }
             if (fresh) onLog?.invoke("kendi altyazısı: \"$excerpt\" karede okundu, " +
-                "yok sayıldı (görüntü kaynağı CouchSubs'ın OBS katmanını da içeriyor; OBS'te Kaynak projektörünü seçin)")
+                "yok sayıldı (görüntü kaynağı Vays Siti'nin OBS katmanını da içeriyor; OBS'te Kaynak projektörünü seçin)")
         }
         var rows = learnedPrompts.filter(seen).withLatinLetters().withoutOcrNoise().joiningRows().withoutLeadingMarks()
             .withoutRepeatedNames()

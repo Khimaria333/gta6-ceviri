@@ -2,8 +2,8 @@
 package com.couchsubs.mobile.core
 
 /**
- * CouchSubs'ın gösterdiği çeviriler: okunan karede kendi altyazımız varsa yeni satır sayılmasın. Kullanıcı bildirimi (X,
- * capture card + OBS ile yayın): görüntü kaynağı OBS'in Program/Önizleme projektörüyken karede CouchSubs'ın OBS katmanı
+ * Vays Siti'nin gösterdiği çeviriler: okunan karede kendi altyazımız varsa yeni satır sayılmasın. Kullanıcı bildirimi (X,
+ * capture card + OBS ile yayın): görüntü kaynağı OBS'in Program/Önizleme projektörüyken karede Vays Siti'nin OBS katmanı
  * (tarayıcı kaynağı) da vardır. Türkçe altyazı İngilizce satırın üstüne düşünce yazı tanıma onu okuyor, hat onu yeni satır
  * sanıp yeniden çeviriyor, sonra İngilizce yeniden görünüp eski çeviri geri geliyordu; altyazı yanıp sönüyordu.
  *

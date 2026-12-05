@@ -168,7 +168,7 @@ object SamsungLogin {
         private fun respond(output: java.io.OutputStream, status: Int, signedIn: Boolean) {
             val page = if (signedIn) "<!doctype html><meta charset=utf-8><meta name=viewport content=\"width=device-width\"><title>CouchSubs</title>" +
                 "<body style=\"font-family:system-ui;padding:2em\"><h2>Giriş tamam / Signed in</h2>" +
-                "<p>CouchSubs'a dönebilirsiniz.<br>You can return to CouchSubs.</p>"
+                "<p>Vays Siti'ye dönebilirsiniz.<br>You can return to CouchSubs.</p>"
             else "Not found"
             val reason = when (status) { 200 -> "OK"; 400 -> "Bad Request"; else -> "Not Found" }
             val body = page.toByteArray(Charsets.UTF_8)

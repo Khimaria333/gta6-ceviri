@@ -352,6 +352,8 @@ fun SliderRow(
 /** Enmera'nın kendi uygulamasının reklamı (Mac, Windows ve iPhone ile aynı liste: design/yeni-arayuz/reklamlar.json). */
 data class AdItem(val id: String, val title: String, val text: String, val icon: ImageBitmap?, val googlePlay: String?)
 
+private const val VAYS_SITI_NO_ADS = true
+
 object AdCatalog {
     /** Dile göre önbellek (dil değişince yeniden okunur). */
     @Volatile private var cached: Pair<String, List<AdItem>>? = null
@@ -361,6 +363,7 @@ object AdCatalog {
      * veri yok; dokununca yalnız Google Play sayfası açılır. Dosya yoksa ya da bozuksa bant görünmez.
      */
     fun band(context: Context): List<AdItem> {
+        if (VAYS_SITI_NO_ADS) return emptyList() // Vays Siti: reklam şeridi yok
         val language = if (context.resources.configuration.locales[0].language == "tr") "tr" else "en"
         cached?.takeIf { it.first == language }?.let { return it.second }
         return load(context, language).also { cached = language to it }

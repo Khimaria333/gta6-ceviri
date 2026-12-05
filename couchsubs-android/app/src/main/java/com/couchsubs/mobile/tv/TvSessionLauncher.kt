@@ -82,7 +82,7 @@ object TvSessionLauncher {
     /** Açma isteği gönderilmediğinde tvinstall.log satırı (Windows ve Mac/iPhone ile aynı metin). */
     fun samsungNotSentLine(host: String, presence: SamsungAppPresence?): String =
         if (presence == null) "Samsung $host: uygulama listesi 3 sn'de gelmedi; açma isteği gönderilmedi (kurulu olmayan uygulamaya DEEP_LINK Smart Hub'ı mağazaya yollar)."
-        else "Samsung $host: kurulu uygulama listesinde CouchSubs yok; açma isteği gönderilmedi."
+        else "Samsung $host: kurulu uygulama listesinde Vays Siti yok; açma isteği gönderilmedi."
 
     /** Listesiz DEEP_LINK gönderilen ama TV uygulaması o günden beri bağlanmayan TV'ler (yalnız bellekte). */
     private val samsungUnconfirmed = java.util.Collections.synchronizedSet(HashSet<String>())
@@ -127,7 +127,7 @@ object TvSessionLauncher {
         !a.isNullOrBlank() && !b.isNullOrBlank() && a.trim().equals(b.trim(), ignoreCase = true)
 
     /**
-     * Listedeki "CouchSubs yok" kurulu bilgisini siler mi: yalnız kurulu bilinen TV'de bayat bilgi yüzünden listeye
+     * Listedeki "Vays Siti yok" kurulu bilgisini siler mi: yalnız kurulu bilinen TV'de bayat bilgi yüzünden listeye
      * bakıldıysa ve liste kesin "yok" dediyse (yanıtsız liste silmez). Mac/iPhone ve Windows'taki forgetsOnList ile aynı.
      */
     fun samsungForgetsOnList(knownStale: Boolean, presence: SamsungAppPresence?): Boolean = knownStale && presence?.installed == false
@@ -142,7 +142,7 @@ object TvSessionLauncher {
     }
 
     fun samsungMissingLine(host: String): String =
-        "Samsung $host: TV'nin kurulu uygulama listesinde CouchSubs yok; TV uygulaması silinmiş, \"kurulu\" bilgisi silindi (kurulum adımı önerilecek)."
+        "Samsung $host: TV'nin kurulu uygulama listesinde Vays Siti yok; TV uygulaması silinmiş, \"kurulu\" bilgisi silindi (kurulum adımı önerilecek)."
 
     fun samsungUnconfirmedLine(host: String): String =
         "Samsung $host: son doğrudan açma komutundan sonra TV uygulaması bağlanmadı; kurulu uygulama listesine bakılıyor (kurulu olmayan uygulamaya DEEP_LINK \"Sunucu bakım altında\" uyarısı çıkarır)."
@@ -551,8 +551,8 @@ object TvSessionLauncher {
                     if (!probing.getAndSet(false)) return
                     android.util.Log.i("CouchSubsTvLaunch", when {
                         presence == null -> "Samsung ${tv.host}: kurulu uygulama listesi yanıtsız; uygulama daha önce bağlandığı için doğrudan açıldı."
-                        !presence.installed -> "Samsung ${tv.host}: kurulu uygulama listesinde CouchSubs YOK ama uygulama daha önce bağlandı/kuruldu; doğrudan açıldı."
-                        else -> "Samsung ${tv.host}: kurulu uygulama listesinde CouchSubs var (app_type ${presence.appType ?: "?"})."
+                        !presence.installed -> "Samsung ${tv.host}: kurulu uygulama listesinde Vays Siti YOK ama uygulama daha önce bağlandı/kuruldu; doğrudan açıldı."
+                        else -> "Samsung ${tv.host}: kurulu uygulama listesinde Vays Siti var (app_type ${presence.appType ?: "?"})."
                     })
                     webSocket.close(1000, null)
                 }

@@ -8,7 +8,7 @@ import com.couchsubs.mobile.tv.android.AndroidInstallException
 /**
  * Çeviri başlayınca TV uygulamasını kendiliğinden açma neden olmadı (son deneme). Ana ekranda TV uygulaması bağlı değilken
  * tek satırla söylenir. Windows (TvOpenProblem) ve Mac/iPhone'daki (TVOpenProblem) ile aynı. Eskiden açma sessizce
- * başarısız oluyordu: kullanıcı TV'de CouchSubs'ı kendisinin açması gerektiğini bilmiyordu ("ilk başta olmadı, sonra oldu;
+ * başarısız oluyordu: kullanıcı TV'de Vays Siti'yi kendisinin açması gerektiğini bilmiyordu ("ilk başta olmadı, sonra oldu;
  * TV'den de uygulamayı açmak lazımmış", 21 Kas).
  */
 enum class TvOpenProblem {
@@ -23,7 +23,7 @@ enum class TvOpenProblem {
     /** Samsung: açma komutu gitti ama TV uygulaması [TvSessionLauncher.SAMSUNG_OPEN_CHECK_MS] içinde bağlanmadı (TV komutu yok saydı). */
     NOT_OPENED,
     /**
-     * Samsung: TV, CouchSubs'ın kurulu olduğunu doğrulamadı (listede yok ya da liste 3 sn'de gelmedi); açma komutu
+     * Samsung: TV, Vays Siti'nin kurulu olduğunu doğrulamadı (listede yok ya da liste 3 sn'de gelmedi); açma komutu
      * gönderilmedi. Kurulu olmayan uygulamaya DEEP_LINK Smart Hub'ı mağazaya yollar, TV "Samsung sunucusuna bağlanılamıyor
      * (AS400)" der (Samsung 7 Series 2018, 21 Kas).
      */
@@ -118,7 +118,7 @@ data class SamsungHostPcDrift(val device: String, val hostPcIp: String) {
  *
  * X'te bildirildi (Android TV 8, çeviri MacBook'tan, beta.74): "TV'den uygulamayı açtığımda çevirili ekran gelip hemen başka
  * bir ekrana geçiyor, HDMI seçemiyorum". Bekçi TV uygulaması bağlı görünmediği her an, 30 sn'de bir ve sınırsız `am start`
- * gönderiyordu; kullanıcı CouchSubs'ı kumandadan açınca katmanın bağlantısı kapanıp sayfanınki kurulana kadar geçen birkaç
+ * gönderiyordu; kullanıcı Vays Siti'yi kumandadan açınca katmanın bağlantısı kapanıp sayfanınki kurulana kadar geçen birkaç
  * saniye de buna yetiyordu. TV uygulaması (0.9.54 ve öncesi) parametreli açılışta kayıtlı katman tercihine dönüp ekranı
  * kapatıyordu. Artık: bu çeviride bir kez bağlanan uygulama bir daha açılmaz; hiç bağlanmadıysa en çok [maxOpens] kez,
  * aralarında en az [intervalMs]; "Otomatik açmayı dene" ([reset]) sıfırlar. Uygulama TV'de zaten çalışıyorsa `am start` hiç

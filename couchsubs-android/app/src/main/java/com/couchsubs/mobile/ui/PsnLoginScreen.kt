@@ -597,7 +597,7 @@ private fun PsnBrowserLogin(
 }
 
 /**
- * Elle hesap kimliği girişi: Sony girişi açılamıyorsa ya da kullanıcının elinde chiaki-ng / masaüstü CouchSubs'tan
+ * Elle hesap kimliği girişi: Sony girişi açılamıyorsa ya da kullanıcının elinde chiaki-ng / masaüstü Vays Siti'den
  * alınmış 12 karakterli base64 hesap kimliği varsa doğrudan kaydedilir.
  */
 @Composable

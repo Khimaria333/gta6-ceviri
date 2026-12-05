@@ -1,0 +1,108 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Vays Siti: telefon ve Android TV uygulamaları. Her main güncellemesinde testler çalışır; geçerse iki APK derlenir ve
+# GitHub sürümü (Release) olarak yayınlanır. Son sürümün doğrudan linkleri:
+#   https://github.com/Khimaria333/gta6-ceviri/releases/latest/download/VaysSiti.apk
+#   https://github.com/Khimaria333/gta6-ceviri/releases/latest/download/VaysSiti-TV.apk
+# İmza: signing/vayssiti.jks (kişisel kullanım; anahtar depoda açıktır). Aynı anahtar olduğu için güncellemeler eskisinin
+# üstüne kurulur.
+name: vays-siti
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**", "site/**", "store/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vays-siti
+  cancel-in-progress: true
+
+env:
+  KEY_PASSWORD: vayssiti-acik-anahtar
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.11.1
+      - name: TV sayfası testleri
+        run: node --test scripts/tv-discovery.test.js scripts/tv-android-overlay.test.js scripts/tv-android-background.test.js
+      - name: TV uygulaması testleri
+        working-directory: tv-android
+        run: gradle testSideloadReleaseUnitTest --no-daemon
+      - name: Telefon uygulaması testleri
+        working-directory: couchsubs-android
+        run: gradle testDebugUnitTest -Pcouchsubs.skipNative=true --no-daemon
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: test-raporu
+          path: |
+            couchsubs-android/app/build/reports/tests
+            tv-android/app/build/reports/tests
+
+  release:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: chiaki-ng ve gereken alt modüller
+        run: |
+          git submodule update --init --depth 1 third-party/chiaki-ng
+          git -C third-party/chiaki-ng submodule update --init --depth 1 third-party/nanopb third-party/jerasure third-party/gf-complete third-party/curl
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.11.1
+      - name: Python ve protoc
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq protobuf-compiler > /dev/null
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet protobuf grpcio-tools
+          echo "COUCHSUBS_PYTHON=$RUNNER_TEMP/venv/bin/python3" >> "$GITHUB_ENV"
+      - name: NDK ve CMake
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;27.0.12077973" "cmake;3.22.1" > /dev/null
+      - name: Sürüm numarası
+        run: |
+          echo "VAYS_CODE=$((1000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
+          echo "VAYS_NAME=1.0.${GITHUB_RUN_NUMBER}" >> "$GITHUB_ENV"
+      - name: TV uygulaması
+        working-directory: tv-android
+        env:
+          TV_KEYSTORE_FILE: ${{ github.workspace }}/signing/vayssiti.jks
+          TV_KEYSTORE_PASSWORD: ${{ env.KEY_PASSWORD }}
+          TV_KEY_ALIAS: vayssiti
+        run: |
+          gradle assembleSideloadRelease -Pvays.versionCode=$VAYS_CODE -Pvays.versionName=0.9.135.$GITHUB_RUN_NUMBER --no-daemon
+          mkdir -p ../dist
+          cp app/build/outputs/apk/sideload/release/*.apk ../dist/VaysSiti-TV.apk
+      - name: Telefon uygulaması
+        working-directory: couchsubs-android
+        env:
+          ANDROID_KEYSTORE_FILE: ${{ github.workspace }}/signing/vayssiti.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ env.KEY_PASSWORD }}
+          ANDROID_KEY_ALIAS: vayssiti
+        run: |
+          gradle assembleRelease -Pcouchsubs.patchChiaki=true -Pvays.tvApk=$GITHUB_WORKSPACE/dist/VaysSiti-TV.apk \
+            -Pcouchsubs.versionCode=$VAYS_CODE -Pcouchsubs.versionName=$VAYS_NAME --no-daemon
+          cp app/build/outputs/apk/release/*.apk ../dist/VaysSiti.apk
+      - name: GitHub sürümü
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist && sha256sum *.apk > SHA256SUMS.txt && cd ..
+          gh release create "v$VAYS_NAME" dist/VaysSiti.apk dist/VaysSiti-TV.apk dist/SHA256SUMS.txt \
+            --title "Vays Siti $VAYS_NAME" --notes "Telefona VaysSiti.apk'yı kur. TV uygulamasını telefon kendisi kurar (VaysSiti-TV.apk elle kurulum içindir)." --latest

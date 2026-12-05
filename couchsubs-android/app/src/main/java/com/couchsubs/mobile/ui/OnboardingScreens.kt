@@ -407,7 +407,7 @@ fun TargetScreen(onBack: (() -> Unit)? = null, onTvInstall: (() -> Unit)? = null
  */
 @Composable
 private fun ManualTvDialog(onDismiss: () -> Unit, onSupported: () -> Unit, onConnect: (FoundTv) -> Unit) {
-    var brand by remember { mutableStateOf(TvBrand.LG) }
+    var brand by remember { mutableStateOf(TvBrand.ANDROID_TV) } // Vays Siti: Android TV öncelikli
     var host by remember { mutableStateOf("") }
     var invalid by remember { mutableStateOf(false) }
     AlertDialog(
@@ -454,7 +454,7 @@ private fun ObsOnlyAddress() {
             Text(shown, style = Tokens.Type.caption.copy(fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace), color = Tokens.Color.text)
         }
         SecondaryButton(stringResource(if (copied) R.string.history_copied else R.string.history_copy), Modifier.fillMaxWidth()) {
-            context.getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText("CouchSubs", shown))
+            context.getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText("Vays Siti", shown))
             copied = true
         }
     }

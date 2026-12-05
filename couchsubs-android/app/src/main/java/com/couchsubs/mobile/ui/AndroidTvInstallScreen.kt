@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// CouchSubs'ın Android TV uygulamasını bu telefondan ADB ile kurmak ve güncellemek (TvInstallScreen'de marka seçimi).
+// Vays Siti'nin Android TV uygulamasını bu telefondan ADB ile kurmak ve güncellemek (TvInstallScreen'de marka seçimi).
 package com.couchsubs.mobile.ui
 
 import android.os.Handler

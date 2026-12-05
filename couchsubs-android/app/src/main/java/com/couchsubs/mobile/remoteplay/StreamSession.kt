@@ -53,7 +53,7 @@ enum class DisconnectKind {
     CONSOLE_CLOSED,
     /**
      * PS5 yeniden bağlanmadan sonra da akışı kapattı; yeniden bağlanma durduruldu (GitHub #353). Kullanıcı PS5'te
-     * CouchSubs'ın ikinci hesabıyla oynuyordur; eskiden sınırsız denenip PS5'te durmadan bildirim çıkıyordu.
+     * Vays Siti'nin ikinci hesabıyla oynuyordur; eskiden sınırsız denenip PS5'te durmadan bildirim çıkıyordu.
      */
     CONSOLE_CLOSED_REPEATEDLY,
     /**
@@ -266,7 +266,7 @@ class CrashRetryLimit {
 
 /**
  * Yeniden bağlanma ne kadar sürer (Mac/iPhone ve Windows'taki ReconnectLimit ile aynı kural; GitHub #353, #1590, #1592).
- * PS5 akışı kendisi kapattıysa ([DisconnectKind.CONSOLE_CLOSED]: kullanıcı PS5'te kolu açıp CouchSubs'ın giriş yaptığı
+ * PS5 akışı kendisi kapattıysa ([DisconnectKind.CONSOLE_CLOSED]: kullanıcı PS5'te kolu açıp Vays Siti'nin giriş yaptığı
  * ikinci hesabı seçti ya da PS5 başka bir uzaktan oynatmayı tercih etti) en çok [MAX_CONSOLE_CLOSED_RETRIES] kez yeniden
  * denenir. Eskiden 8 sn'den 60 sn'ye büyüyen beklemeyle sınırsız deneniyordu: PS5'te durmadan "uzaktan oynatma
  * bağlandı/koptu" bildirimi çıkıyor, kullanıcının oyunu bölünüyordu.
@@ -640,9 +640,9 @@ class StreamSession(
     internal companion object {
         const val TAG = "CouchSubsSession"
 
-        /** CouchSubs'ın kendi PS5 oturumunu kapattığı satır. Yalnız kendi bağlantımız kapanır; başka bir Remote Play
+        /** Vays Siti'nin kendi PS5 oturumunu kapattığı satır. Yalnız kendi bağlantımız kapanır; başka bir Remote Play
          *  uygulamasına (PS Remote Play) dokunulmaz. */
-        fun closingLine(why: String) = "PS5 oturumu: CouchSubs kendi PS5 bağlantısını kapatıyor ($why)"
+        fun closingLine(why: String) = "PS5 oturumu: Vays Siti kendi PS5 bağlantısını kapatıyor ($why)"
     }
 
     /**

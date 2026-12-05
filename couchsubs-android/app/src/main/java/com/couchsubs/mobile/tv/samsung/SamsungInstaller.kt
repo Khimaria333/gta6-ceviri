@@ -45,7 +45,7 @@ enum class InstallStep { CONNECTING, READING, SIGN_IN, CERTIFICATE, SIGNING, INS
 enum class SdbOpen { FAILED, LAUNCHED, RESUMED }
 
 /**
- * CouchSubs'ın Samsung TV uygulamasını geliştirici modu açık TV'ye bu telefondan kurar: TV'nin DUID'ini okur, gerekirse
+ * Vays Siti'nin Samsung TV uygulamasını geliştirici modu açık TV'ye bu telefondan kurar: TV'nin DUID'ini okur, gerekirse
  * Samsung hesabıyla TV'ye özel sertifika alır, paketi imzalar, kurar ve açar. Çağrılar bloklar; IO iş parçacığında çalışır.
  *
  * @param signIn Sertifika yoksa çağrılır; Samsung girişi bitene kadar bloklar (arayüz giriş sayfasını gösterir).
@@ -170,7 +170,7 @@ class SamsungInstaller(
          *
          * @param alternative İki deneme de sebepsiz (yalın `[118]`) başarısız olursa çağrılır: başka biçimde hazırlanmış
          * paketi sıraya koyup adını döner (yoksa null); o paketle üçüncü kez denenir.
-         * @param keepExisting TV'deki kopyaya dokunulmaz (`vd_appuninstall` yok): Tizen 2.x'te TV'de CouchSubs varsa ya da
+         * @param keepExisting TV'deki kopyaya dokunulmaz (`vd_appuninstall` yok): Tizen 2.x'te TV'de Vays Siti varsa ya da
          * liste okunamadıysa. 2016 TV'de Tizen Studio ile elle kurulmuş, çalışan kopya kurtarma adımında silinmesin
          * (docs/tv-samsung.md, #638). Sebepsiz `[118]`'de [alternative] yine bir kez denenir.
          */
@@ -203,7 +203,7 @@ class SamsungInstaller(
             if (problem == InstallProblem.NONE) return
             log.write("Kurulum başarısız: $problem")
             if (keepExisting && SamsungDiagnostics.removingOldCopyMayHelp(problem)) {
-                log.write("TV'de CouchSubs var ya da liste okunamadı (elle kurulmuş olabilir); eski kopya kaldırılmıyor.")
+                log.write("TV'de Vays Siti var ya da liste okunamadı (elle kurulmuş olabilir); eski kopya kaldırılmıyor.")
                 val kept = if (problem == InstallProblem.OTHER) alternative?.invoke() else null
                 if (kept != null) {
                     val second = tv.install()
@@ -253,7 +253,7 @@ class SamsungInstaller(
     fun profileFor(duid: String) = SigningProfile(File(profilesDirectory, safeName(duid)))
 
     /**
-     * TV'deki CouchSubs sürümüne bakar; yoksa ya da [version]'dan eskiyse imzalayıp kurar, sonra uygulamayı açar.
+     * TV'deki Vays Siti sürümüne bakar; yoksa ya da [version]'dan eskiyse imzalayıp kurar, sonra uygulamayı açar.
      * @param wgt İmzasız paket (uygulamayla gelir).
      * @param replaceForeign Bizim kimliğimizle başka bir uygulama kuruluysa kaldırılıp kurulsun mu (yalnız kullanıcı onayıyla).
      */
@@ -294,13 +294,13 @@ class SamsungInstaller(
         }
     }
 
-    /** Yalnız TV'deki CouchSubs sürümünü okur (kurmaz, açmaz); uygulama yoksa null. Güncelleme denetimi için. */
+    /** Yalnız TV'deki Vays Siti sürümünü okur (kurmaz, açmaz); uygulama yoksa null. Güncelleme denetimi için. */
     fun installedVersion(): String? = lane.run(host, "sürüm denetimi", log::write) {
         connect().use { device -> readInstalledVersion(device).takeUnless { lastForeign } }
     }
 
     /**
-     * TV'deki durum (kurmadan): sürüm, kesin "CouchSubs yok" ya da bilinmiyor (liste okunamadı, aynı kimlikle başka
+     * TV'deki durum (kurmadan): sürüm, kesin "Vays Siti yok" ya da bilinmiyor (liste okunamadı, aynı kimlikle başka
      * uygulama). TV'ye bağlanılamazsa hata. Sessiz sürüm denetimi "yok"u ayırmıyordu; TV'den silinen uygulama telefonda
      * "kurulu" kalıyordu (#1158). iPhone ile aynı.
      */
@@ -348,7 +348,7 @@ class SamsungInstaller(
             if (platform.isNotEmpty() && SamsungDiagnostics.isNewer("5.0", platform)) log.write("Tizen $platform: 2016–2018 TV si, destek deneysel.")
 
             var onTv = readInstalledVersion(device)
-            // "CouchSubs yok" ile "liste okunamadı" ayrılsın (Tizen 2.x'te okunamayan listede kopya kaldırılmaz).
+            // "Vays Siti yok" ile "liste okunamadı" ayrılsın (Tizen 2.x'te okunamayan listede kopya kaldırılmaz).
             val listRead = lastListRead
             if (lastForeign) {
                 // Bizim kimliğimizle başka bir uygulama: yalnız kullanıcı onaylarsa kaldırılır.
@@ -364,7 +364,7 @@ class SamsungInstaller(
                 launch(device)
                 return Result(onTv, false)
             }
-            log.write(if (onTv == null) "TV'de CouchSubs görünmüyor; kuruluyor." else "TV'de $onTv var, ${version ?: "yeni sürüm"} kuruluyor.")
+            log.write(if (onTv == null) "TV'de Vays Siti görünmüyor; kuruluyor." else "TV'de $onTv var, ${version ?: "yeni sürüm"} kuruluyor.")
 
             val duid = readDuid(device)
             log.write("DUID: $duid")
@@ -434,7 +434,7 @@ class SamsungInstaller(
                 if (!legacy || onTv == null) throw error
                 // Tizen 2.x: TV'deki kopya (ör. Tizen Studio ile elle kurulmuş) yerinde; yeni paket kurulamadı diye
                 // çalışan uygulama "kurulamadı" gösterilmez, o açılır (#638).
-                log.write("Tizen $platform: yeni paket kurulamadı (${error.error}); TV'deki CouchSubs $onTv korunuyor ve açılıyor.")
+                log.write("Tizen $platform: yeni paket kurulamadı (${error.error}); TV'deki Vays Siti $onTv korunuyor ve açılıyor.")
                 launch(device)
                 return Result(onTv, false)
             }
@@ -460,7 +460,7 @@ class SamsungInstaller(
         lastListRead = true
         lastForeign = SamsungDiagnostics.isForeignApp(listing)
         SamsungDiagnostics.installedVersion(listing).also {
-            log.write("vd_applist: ${if (it == null) "CouchSubs yok" else if (lastForeign) "CouchSubs kimliğiyle başka bir uygulama ($it)" else "CouchSubs $it"} (${listing.length} karakter)")
+            log.write("vd_applist: ${if (it == null) "Vays Siti yok" else if (lastForeign) "Vays Siti kimliğiyle başka bir uygulama ($it)" else "Vays Siti $it"} (${listing.length} karakter)")
         }
     } catch (error: IOException) {
         log.write("vd_applist okunamadı: ${error.message}")

@@ -9,7 +9,7 @@ import androidx.compose.ui.res.stringResource
 import com.couchsubs.mobile.R
 
 /**
- * TV'de CouchSubs'ın kimliğiyle başka bir uygulama kurulu: kaldırılıp CouchSubs kurulsun mu (LG, Samsung, Android TV;
+ * TV'de Vays Siti'nin kimliğiyle başka bir uygulama kurulu: kaldırılıp CouchSubs kurulsun mu (LG, Samsung, Android TV;
  * Windows, Mac ve iPhone'daki pencereyle aynı metin). Onay verilmeden hiçbir şey kaldırılmaz.
  */
 @Composable

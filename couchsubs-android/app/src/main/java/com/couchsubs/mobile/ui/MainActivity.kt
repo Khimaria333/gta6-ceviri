@@ -40,6 +40,9 @@ import com.couchsubs.mobile.service.TranslationService
 import com.couchsubs.mobile.settings.SubtitleTarget
 import com.couchsubs.mobile.tv.TvAppUpdate
 
+/** Vays Siti yalnız PS5 içindir: kurulumda konsol seçimi sorulmaz. */
+private const val VAYS_SITI_ASKS_PLATFORM = false
+
 /** Gezinme yolları (Compose Navigation). */
 object Routes {
     const val WELCOME = "welcome"
@@ -69,7 +72,7 @@ object Routes {
         return when {
             !settings.welcomeSeen -> WELCOME
             // Konsol türü bir kez sorulur; PS5'i önceden eşlenmiş kurulumlar PlayStation sayılır.
-            settings.platformChoice == null && settings.accountId == null && settings.console == null && !settings.setupSkipped -> PLATFORM
+            VAYS_SITI_ASKS_PLATFORM && settings.platformChoice == null && settings.accountId == null && settings.console == null && !settings.setupSkipped -> PLATFORM
             // Xbox (Beta): Microsoft girişi ve Xbox seçimi; ikinci hesap (PSN) adımı yok.
             settings.xbox && !Services.xboxAuth.signedIn && !settings.setupSkipped -> XBOX_LOGIN
             settings.xbox && settings.xboxConsole == null && !settings.setupSkipped -> XBOX_CONSOLE
@@ -101,7 +104,7 @@ class MainActivity : ComponentActivity() {
         // arka planda bakılır; ağ hatası sessizdir. Kurulum ya da ilk tur bitmediyse bu açılışta hazırlanmaz.
         lifecycle.addObserver(androidx.lifecycle.LifecycleEventObserver { _, event ->
             if (event == androidx.lifecycle.Lifecycle.Event.ON_START)
-                PromoController.refresh(applicationContext, Services.scope, setupDone = Routes.next() == Routes.MAIN && settings.tourShown)
+                Unit // Vays Siti: tanıtım/reklam yok
         })
         setContent {
             CouchSubsTheme(forceDark = inPip) {
@@ -142,7 +145,7 @@ class MainActivity : ComponentActivity() {
                 }
                 // "Arka planda sürdür": çeviri sürerken uygulamadan çıkınca küçük pencere açılır (Android 12+'da sistem açar).
                 LaunchedEffect(status.running) { BackgroundPip.update(this@MainActivity, BackgroundPip.wanted(this@MainActivity, status)) }
-                // Masaüstündeki gibi: uygulama açılınca ve TV her bağlandığında TV'deki CouchSubs sürümüne bakılır;
+                // Masaüstündeki gibi: uygulama açılınca ve TV her bağlandığında TV'deki Vays Siti sürümüne bakılır;
                 // eskiyse ana ekran "TV uygulamasını güncelle" önerir.
                 val tvConnected = status.connectedTvs > 0
                 LaunchedEffect(tvConnected) { TvAppUpdate.check(applicationContext) }
@@ -319,7 +322,7 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         Tokens.foreground = true
-        // #1303: arka plandayken TV bağlantısı koptuysa ana ekranda "CouchSubs'ı açık tutun" (iPhone ile aynı).
+        // #1303: arka plandayken TV bağlantısı koptuysa ana ekranda "Vays Siti'yi açık tutun" (iPhone ile aynı).
         com.couchsubs.mobile.service.TvAwayAlert.returned(this)
         // Arka planda geçen süre ve şimdiki ısı günlüğe (telefon ısınması tanısı; iPhone ile aynı).
         com.couchsubs.mobile.service.TranslationService.appReturned()

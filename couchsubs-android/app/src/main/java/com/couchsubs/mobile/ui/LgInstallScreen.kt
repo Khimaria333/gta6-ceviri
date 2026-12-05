@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// CouchSubs'ın LG webOS uygulamasını bu telefondan geliştirici modu (SSH) ile kurmak ve güncellemek (TvInstallScreen'de marka seçimi).
+// Vays Siti'nin LG webOS uygulamasını bu telefondan geliştirici modu (SSH) ile kurmak ve güncellemek (TvInstallScreen'de marka seçimi).
 package com.couchsubs.mobile.ui
 
 import android.os.Handler

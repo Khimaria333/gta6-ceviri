@@ -19,7 +19,7 @@ data class FoundTv(val name: String, val host: String, val brand: TvBrand, val u
 
 /**
  * Ev ağındaki TV'leri SSDP ile bulur (Windows: LgDiscovery / SamsungTv, aynı arama hedefleri). Telefon TV'yi denetlemez:
- * CouchSubs TV uygulaması açılınca ağı tarar ve telefondaki altyazı sunucusunu kendisi bulur (`/hello`). Bu liste
+ * Vays Siti TV uygulaması açılınca ağı tarar ve telefondaki altyazı sunucusunu kendisi bulur (`/hello`). Bu liste
  * kullanıcıya hangi TV'nin görüldüğünü gösterir; Android TV'ler DIAL üzerinden görünür.
  */
 object TvDiscovery {
