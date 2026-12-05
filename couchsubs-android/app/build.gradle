@@ -340,7 +340,9 @@ if ((findProperty('couchsubs.patchChiaki') ?: 'false').toString().toBoolean()) {
 // özellik verilmez ve gerçek paket testleri kendini atlar.
 def bundledPacksDir = file("$repoRoot/core/Sources/CouchSubsCore/Resources/packs")
 tasks.withType(Test).configureEach {
-    if (bundledPacksDir.listFiles()?.any { it.name.endsWith('.json.gz') }) systemProperty 'couchsubs.packs', bundledPacksDir.absolutePath
+    // gta6-ceviri: bu testler resmi paketleri (gta-v, mafia…) ister; depoda yalnız gta-6 varken atlanırlar.
+    systemProperty 'gta6ceviri.pack', new File(bundledPacksDir, 'gta-6.json.gz').absolutePath
+    if (new File(bundledPacksDir, 'gta-v.json.gz').exists()) systemProperty 'couchsubs.packs', bundledPacksDir.absolutePath
     systemProperty 'couchsubs.glossary', "$repoRoot/core/Sources/CouchSubsCore/Resources/glossary-en-tr.json"
     systemProperty 'couchsubs.tvPackages', tvReleaseDir.absolutePath
     systemProperty 'couchsubs.requireTvPackages', requireTvPackages.toString()
