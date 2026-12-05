@@ -76,6 +76,8 @@ data class SubtitleStyle(
     val nameOnly: Boolean = false,
     /** Kurulumda seçilen TV girişi (HDMI 1–4); TV uygulaması değer değişince o girişi açar. TV'ye `hdmiInput`. */
     val hdmiInput: Int? = null,
+    /** Vays Siti: TV'deki oyun resminin karedeki boyuna oranı (binde; 1000 = aynı). Yazılar ekran ortasına göre bu oranla yerleşir. */
+    val pictureScale: Int = 1000,
 ) {
     companion object {
         const val DEFAULT_BACKGROUND_COLOR = "#101014"
@@ -504,6 +506,7 @@ class SubtitleServer(
                 "backgroundColor" to (SubtitleStyle.hex(style.backgroundColor) ?: SubtitleStyle.DEFAULT_BACKGROUND_COLOR),
                 "nameOnly" to style.nameOnly,
                 "wholeLine" to (style.nameColorMode == NameColorMode.LINE),
+                "pictureScale" to style.pictureScale.coerceIn(900, 1100),
             ) + listOfNotNull(
                 SubtitleStyle.hex(style.textHex)?.let { "textHex" to it },
                 style.hdmiInput?.takeIf { it in 1..4 }?.let { "hdmiInput" to it },

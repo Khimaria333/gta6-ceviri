@@ -1939,7 +1939,39 @@
     return taken;
   }
 
+  // Vays Siti: TV'deki oyun resminin telefonun gördüğü kareye oranı (Ayarlar › TV görüntü ölçeği; 1 = aynı). PS5'in
+  // "Ekran alanını ayarla"sı ya da TV'nin resim boyu HDMI resmini küçültüp büyütür; kutular ekran ortasına göre ölçeklenir.
+  var PICTURE_SCALE = 1;
+
+  function scaledBox(box, k) {
+    if (!box || typeof box !== 'object') return box;
+    function at(value) { return typeof value === 'number' ? Math.max(0, Math.min(1, 0.5 + (value - 0.5) * k)) : value; }
+    var out = {};
+    for (var key in box) if (Object.prototype.hasOwnProperty.call(box, key)) out[key] = box[key];
+    out.left = at(box.left); out.right = at(box.right); out.top = at(box.top); out.bottom = at(box.bottom);
+    return out;
+  }
+
+  function scaledItems(items) {
+    var k = PICTURE_SCALE;
+    if (!items || Math.abs(k - 1) < 0.0005) return items;
+    var out = [];
+    for (var i = 0; i < items.length; i++) {
+      var item = items[i];
+      if (!item || typeof item !== 'object') { out.push(item); continue; }
+      var copy = {};
+      for (var key in item) if (Object.prototype.hasOwnProperty.call(item, key)) copy[key] = item[key];
+      var boxes = ['box', 'cover', 'spot', 'grow', 'spotRoom', 'room'];
+      for (var b = 0; b < boxes.length; b++) if (copy[boxes[b]]) copy[boxes[b]] = scaledBox(copy[boxes[b]], k);
+      if (typeof copy.line === 'number') copy.line = copy.line * k;
+      if (typeof copy.lineH === 'number') copy.lineH = copy.lineH * k;
+      out.push(copy);
+    }
+    return out;
+  }
+
   function placeItems(host, items, regionId) {
+    items = scaledItems(items);
     var phone = regionId === 'game-phone';
     var width = pageSize(true).width;
     var height = pageSize(true).height;
@@ -2622,6 +2654,10 @@
       el.style.width = place.width + 'px';
       el.style.height = place.height + 'px';
       el.style.backgroundColor = mode === 'cover' ? source.bg : 'transparent';
+      if (mode === 'cover') {
+        var feather = Math.max(2, Math.round(place.height * 0.3));
+        el.style.boxShadow = '0 0 ' + feather + 'px ' + Math.max(1, Math.round(place.height * 0.18)) + 'px ' + source.bg;
+      }
       if (mode === 'beside') el.style.textShadow = exactHalo(source.fg, place.fontSize);
       if (mode === 'cover' && phoneColor(source.bg2) && (source.bgDir === 'h' || source.bgDir === 'v')) {
         var webkit = '-webkit-linear-gradient(' + (source.bgDir === 'h' ? 'left' : 'top') + ', ' + source.bg + ', ' + source.bg2 + ')';
@@ -3234,8 +3270,9 @@
 
   // Karedeki kutunun ekrandaki yeri: katmanda ekran ortasına göre büyütülmüş, uygulama içinde aynı.
   function screenBox(box, overlay) {
-    if (!overlay) return box;
-    function at(value) { return Math.max(0, Math.min(1, 0.5 + (value - 0.5) * OVERLAY_ZOOM)); }
+    var zoom = Math.abs(PICTURE_SCALE - 1) >= 0.0005 ? PICTURE_SCALE : (overlay ? OVERLAY_ZOOM : 1);
+    if (zoom === 1) return box;
+    function at(value) { return Math.max(0, Math.min(1, 0.5 + (value - 0.5) * zoom)); }
     return { left: at(box.left), top: at(box.top), right: at(box.right), bottom: at(box.bottom) };
   }
 
@@ -3392,6 +3429,7 @@
       $('subtitle-prev2-text').style.fontSize = previous + 'px';
     }
     if (PLACEMENTS[style.placement]) placement = style.placement;
+    if (typeof style.pictureScale === 'number' && style.pictureScale >= 900 && style.pictureScale <= 1100) PICTURE_SCALE = style.pictureScale / 1000;
     bandShape = style.backgroundShape === 'band';
     // "Ekran yazılarını altyazıdan ayır" (alanı göndermeyen eski bilgisayarda açık).
     setApart = style.setApart !== false;

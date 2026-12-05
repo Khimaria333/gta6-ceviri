@@ -467,6 +467,11 @@ private fun PlacementTile() {
                 note = stringResource(R.string.settings_placement_fixed_note),
                 onValueChangeFinished = { TranslationService.testSubtitle(context, context.getString(R.string.test_subtitle_text)) })
         }
+        // Vays Siti: çeviriler İngilizcenin tam üstüne gelmiyorsa (kenarlara doğru kayıyorsa) TV resminin boyu ayarlanır.
+        var pictureScale by remember { mutableStateOf(settings.tvPictureScale.toFloat()) }
+        SliderRow("TV görüntü ölçeği", "%" + String.format(java.util.Locale.ROOT, "%.1f", pictureScale / 10f), pictureScale,
+            { pictureScale = (Math.round(it / 5f) * 5).toFloat(); settings.tvPictureScale = pictureScale.toInt() }, valueRange = 900f..1100f,
+            note = "Kenarlardaki yazılarda İngilizce Türkçenin üstünden ya da altından görünüyorsa küçült, dışından görünüyorsa büyüt. Ortadaki yazılar değişmez.")
     }
 }
 

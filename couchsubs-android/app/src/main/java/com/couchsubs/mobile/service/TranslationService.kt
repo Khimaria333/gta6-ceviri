@@ -727,7 +727,8 @@ class TranslationService : Service() {
     /**
      * Vays Siti: aralıklarla bütün kare okunur, GTA 6 paketinde bulunan yazılar ekran yazısı alanı olur ([PackSweep]). Ekran
      * yazısı ayarı kapalıyken ya da altyazı alanı Tam ekranken çalışmaz. Altyazı alanı, kullanıcının alanları, bildirimler,
-     * görev kartı, telefon ve karo bulucunun alanları dışlanır (aynı yazı iki kez çevrilmesin).
+     * görev kartı ve telefon dışlanır. Karo bulucunun alanlarıyla çakışabilir: ekran yazısı katmanında sonra gelen (tarama)
+     * çakışan öncekinin yerine geçer; bulucunun alanı yazıyı çeviremese de tarama çevirir.
      */
     private fun offerPackSweep(frame: com.couchsubs.mobile.remoteplay.VideoFrame) {
         val sweep = packSweep ?: return
@@ -745,7 +746,7 @@ class TranslationService : Service() {
         if (pixels == null) { sweeping.set(false); return }
         val phone = if (phoneSeen) phoneBounds else null
         val excluded = (listOf(region) + extraAreas.map { it.region } + presetAreas.map { it.region } + missionAreas.map { it.region } +
-            noticeAreas.map { it.region } + autoAreas.map { it.region } +
+            noticeAreas.map { it.region } +
             listOfNotNull(phone?.let { com.couchsubs.mobile.core.ScreenTextDetector.paddedPhone(it) })).map { it.box }
         try {
             sweepWork.execute {

@@ -67,6 +67,16 @@ class PackSweepTest {
     }
 
     @Test
+    fun controllerGlyphReadsAreTrimmed() {
+        val sweep = sweep()
+        val lines = listOf(line("SETTINGS L1", 0.70, 0.40), line("O Map", 0.70, 0.50))
+        sweep.update(lines, emptyList())
+        now += PackSweep.INTERVAL_MS
+        assertEquals(2, sweep.update(lines, emptyList()).size)
+        assertEquals(listOf("RADIO MENU ©", "RADIO MENU"), PackSweep.glyphVariants("RADIO MENU ©"))
+    }
+
+    @Test
     fun gateAcceptsOnlyPackText() {
         PackGate.known = { PackKey.canon(it) in pack }
         try {

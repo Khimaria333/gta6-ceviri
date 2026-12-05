@@ -48,6 +48,7 @@ def main():
 
     entries, segments, english = {}, {}, {}
     votes = collections.defaultdict(collections.Counter)
+    ui_votes = collections.defaultdict(collections.Counter)
     seg_votes = collections.defaultdict(collections.Counter)
     stats = collections.Counter()
     with open(en_path, encoding="utf-8") as stream:
@@ -66,6 +67,10 @@ def main():
             # Türkçesi İngilizcesiyle aynı (ad, ünlem, plaka): tam satır değil parça.
             target = seg_votes if c.canon(tr) == c.canon(en) else votes
             target[k][tr] += 1
+            # Aynı İngilizce menüde ve konuşmada ayrı çevrilir ("Move": Hareket / Çekil!). Ekrandaki kısa yazı için
+            # arayüz (ui) satırının çevirisi önceliklidir.
+            if target is votes and row.get("category") == "ui":
+                ui_votes[k][tr] += 1
             sents_en = c.sentences(en)
             if len(sents_en) > 1:
                 sents_tr = c.sentences(tr)
@@ -74,13 +79,15 @@ def main():
                 ):
                     for a, b in zip(sents_en, sents_tr):
                         ka = c.key(a)
-                        if ka:
+                        # Kısa parça (tek-iki sözcük) yanlış hizalanınca anlamsız çeviri verir ("Pedestrian." gibi).
+                        if ka and len(a.split()) >= 3:
                             english.setdefault(ka, a)
                             seg_votes[ka][b.strip()] += 1
                     stats["split"] += 1
 
     for k, counter in votes.items():
-        entries[k] = counter.most_common(1)[0][0]
+        chosen = ui_votes.get(k)
+        entries[k] = (chosen or counter).most_common(1)[0][0]
         if len(counter) > 1:
             stats["conflicts"] += 1
     for k, counter in seg_votes.items():

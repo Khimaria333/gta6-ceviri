@@ -42,6 +42,24 @@ class PackSweep(private val known: (String) -> Boolean, private val clock: () ->
         }
 
         fun letters(text: String) = text.count { it.isLetter() }
+
+        /**
+         * Tuş simgesi okuması atılmış biçimler: menü etiketinin yanındaki simge (L1, R3, ⊗, ○) yazı tanımada "L1", "O",
+         * "©" gibi kısa bir parça olur ve satır paketteki etiketle eşleşmez. Baştaki ve sondaki en çok iki kısa parça
+         * (≤2 karakter ya da harfsiz) atılarak denenir; özgün metin ilk sıradadır.
+         */
+        fun glyphVariants(text: String): List<String> {
+            val out = linkedSetOf(text.trim())
+            var words = text.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
+            fun junk(word: String) = word.length <= 2 || word.none { it.isLetter() } ||
+                (word.length <= 3 && word.any { it.isDigit() } && word.any { it.isLetter() })
+            repeat(2) {
+                if (words.size > 1 && junk(words.last())) words = words.dropLast(1)
+                if (words.size > 1 && junk(words.first())) words = words.drop(1)
+                if (words.isNotEmpty()) out.add(words.joinToString(" "))
+            }
+            return out.filter { letters(it) >= MIN_LETTERS }
+        }
     }
 
     private class Track(val id: String, val key: String, var box: TextBox, var sightings: Int, var lastSeen: Long)
@@ -108,7 +126,7 @@ class PackSweep(private val known: (String) -> Boolean, private val clock: () ->
         if (letters(plain) < MIN_LETTERS || PackKey.canon(plain).isEmpty()) return false
         // Yalnız sayı ve simge (sayaç, para) paketten gelse de çevrilmez.
         if (plain.count { it.isDigit() } > letters(plain)) return false
-        return runCatching { known(plain) }.getOrDefault(false)
+        return glyphVariants(plain).any { variant -> runCatching { known(variant) }.getOrDefault(false) }
     }
 
     private fun close(a: TextBox, b: TextBox) =
@@ -133,6 +151,8 @@ object PackGate {
     fun allKnown(paragraphs: List<String>): Boolean {
         val check = known ?: return false
         if (paragraphs.isEmpty()) return false
-        return paragraphs.all { part -> runCatching { check(part) }.getOrDefault(false) }
+        return paragraphs.all { part ->
+            PackSweep.glyphVariants(part).any { variant -> runCatching { check(variant) }.getOrDefault(false) }
+        }
     }
 }

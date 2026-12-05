@@ -601,6 +601,14 @@ class AppSettings(context: Context) : AreaStore {
         set(value) = prefs.edit().putString("tvPlacement", value.name).apply()
 
     /** Sabit yerdeyken altyazının ekranın altından yüksekliği, yüzde (0-85; TV uygulamasıyla aynı sınır). */
+    /**
+     * Vays Siti: TV'deki oyun resminin, telefonun aldığı Remote Play karesine göre boyu (binde, 900–1100). PS5'in "Ekran alanını
+     * ayarla"sı ya da TV'nin resim boyu HDMI resmini küçültüp büyütür; çeviri kutuları buna göre ölçeklenir.
+     */
+    var tvPictureScale: Int
+        get() = prefs.getInt("tvPictureScale", 1000).coerceIn(900, 1100)
+        set(value) = prefs.edit().putInt("tvPictureScale", value.coerceIn(900, 1100)).apply()
+
     var tvBottomPercent: Int
         get() = prefs.getInt("tvBottomPercent", 7).coerceIn(0, 85)
         set(value) = prefs.edit().putInt("tvBottomPercent", value.coerceIn(0, 85)).apply()
@@ -618,7 +626,8 @@ class AppSettings(context: Context) : AreaStore {
         get() = SubtitleStyle(fontSize = fontSize, placement = tvPlacement,
             bottomPercent = tvBottomPercent, background = tvBackground, backgroundShape = tvBackgroundShape, corners = corners, bold = bold, textColor = textColor,
             stackPrevious = stackPrevious, displayMode = tvDisplayMode, backgroundColor = backgroundColor, textHex = textHex,
-            nameColorMode = nameColorMode, nameHex = nameHex, characterColors = characterColors, nameOnly = nameOnly, hdmiInput = hdmiInput)
+            nameColorMode = nameColorMode, nameHex = nameHex, characterColors = characterColors, nameOnly = nameOnly, hdmiInput = hdmiInput,
+            pictureScale = tvPictureScale)
 
     /**
      * TV'deki yazı boyu (Mac/iPhone style.fontSize; Ayarlar › Altyazı Görünümü › Yazı Boyutu 16–50 px kaydırıcısı bunu
@@ -826,7 +835,7 @@ class AppSettings(context: Context) : AreaStore {
         const val MAX_SUBTITLE_SCALE = 160
 
         /** Görünüm ayarlarının kayıt adları: biri değişince TV'ye yeni görünüm gider. */
-        val STYLE_KEYS = setOf("subtitleScale", "fontSize", "textColor", "textHex", "tvFontSize", "tvBackground", "backgroundColor",
+        val STYLE_KEYS = setOf("tvPictureScale", "subtitleScale", "fontSize", "textColor", "textHex", "tvFontSize", "tvBackground", "backgroundColor",
             "tvBackgroundShape", "corners", "bold", "stackPrevious", "tvDisplayMode", "tvPlacement", "tvBottomPercent", "nameColorMode", "nameHex",
             "characterColors", "nameOnly", "hdmiInput", "speakerColors")
 
