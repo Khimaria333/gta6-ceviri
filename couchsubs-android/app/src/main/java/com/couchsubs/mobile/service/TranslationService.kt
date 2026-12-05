@@ -747,6 +747,9 @@ class TranslationService : Service() {
         val phone = if (phoneSeen) phoneBounds else null
         val excluded = (listOf(region) + extraAreas.map { it.region } + presetAreas.map { it.region } + missionAreas.map { it.region } +
             noticeAreas.map { it.region } +
+            // Oyun sırasında bulucunun alanları (telefon görüşmesi balonu, bildirim) taramaya kapalı: tarama yalnız menüde
+            // onların üstüne çıkar (menü etiketlerini bulucu bulup çeviremeyebiliyor).
+            autoAreas.filter { !it.menu }.map { it.region } +
             listOfNotNull(phone?.let { com.couchsubs.mobile.core.ScreenTextDetector.paddedPhone(it) })).map { it.box }
         try {
             sweepWork.execute {
