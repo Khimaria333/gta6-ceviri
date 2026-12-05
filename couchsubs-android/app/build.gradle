@@ -110,6 +110,11 @@ android {
         }
     }
     buildTypes {
+        // gta6-ceviri: hata ayıklama derlemesi Play'deki resmi CouchSubs'ın yanına ayrı uygulama olarak kurulur.
+        debug {
+            applicationIdSuffix '.ceviri'
+            versionNameSuffix '-ceviri'
+        }
         release {
             minifyEnabled false
             signingConfig releaseSigning ? signingConfigs.release : signingConfigs.debug
