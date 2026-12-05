@@ -1,0 +1,138 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+package com.couchsubs.mobile.core
+
+import kotlin.math.max
+import kotlin.math.min
+
+/**
+ * Vays Siti: oyunun kendi metniyle ekran yazısı bulma. Karenin tamamı aralıklarla okunur; satırları ya da blokları GTA 6
+ * paketinde bulunan yazılar ([known]) geçici ekran yazısı alanı ([ExtraArea.auto]) olur ve [RegionWatcher] onları
+ * okuyup paketten çevirir, yerinde çizer. Karo bulucunun ([ScreenTextDetector]) kaçırdığı menü, görev, ipucu ve kısa
+ * etiketleri yakalar: paketteki 579 bin satır oyunun bütün yazısıdır, eşleşen satır kesinlikle oyunun yazısıdır.
+ *
+ * Kurallar: yazı en az iki taramada aynı yerde görünmeli (kamera dönerken kayan dünya yazısı alan olmaz); başka bir alanın
+ * (altyazı, telefon, bildirim, bulucunun alanı) içindeki yazı ikinci kez önerilmez; görünmez olunca [GONE_MS] sonra düşer.
+ */
+class PackSweep(private val known: (String) -> Boolean, private val clock: () -> Long = monotonicClock) {
+    companion object {
+        /** İki tarama arası (bütün kare okuması ~60–120 ms; altyazı okumasını aksatmasın). */
+        const val INTERVAL_MS = 500L
+        /** Görünmeyen yazının alanı bu kadar sonra bırakılır. */
+        const val GONE_MS = 1500L
+        /** Alanın yazının çevresine payı (karenin oranı). */
+        const val PAD_X = 0.01
+        const val PAD_Y = 0.008
+        /** Aynı anda en çok bu kadar tarama alanı. */
+        const val MAX_AREAS = 16
+        /** Yazıda en az bu kadar harf. */
+        const val MIN_LETTERS = 2
+        /** İki taramada yeri bu kadar oynayan yazı aynı yazıdır. */
+        const val MOVE = 0.012
+        /** Başka alanla örtüşmesi kutusunun bu oranını aşan yazı o alanındır. */
+        const val OVERLAP = 0.4
+        const val NAME = "Paket yazısı"
+        const val ID_PREFIX = "pack-sweep-"
+
+        fun overlapShare(a: TextBox, b: TextBox): Double {
+            val w = min(a.right, b.right) - max(a.left, b.left)
+            val h = min(a.bottom, b.bottom) - max(a.top, b.top)
+            if (w <= 0 || h <= 0) return 0.0
+            val area = (a.right - a.left) * (a.bottom - a.top)
+            return if (area <= 0) 0.0 else w * h / area
+        }
+
+        fun letters(text: String) = text.count { it.isLetter() }
+    }
+
+    private class Track(val id: String, val key: String, var box: TextBox, var sightings: Int, var lastSeen: Long)
+
+    private val tracks = mutableListOf<Track>()
+    private var counter = 0
+    @Volatile private var lastAt = Long.MIN_VALUE / 2
+
+    /** Taramanın zamanı geldi mi (iş parçacığı dışında da çağrılır). */
+    fun due(now: Long = clock()): Boolean = now - lastAt >= INTERVAL_MS
+
+    /** Şu an önerilen alanlar (en az iki kez görülmüş yazılar). */
+    @get:Synchronized
+    val areas: List<ExtraArea>
+        get() = tracks.filter { it.sightings >= 2 }.take(MAX_AREAS).map { area(it) }
+
+    @Synchronized
+    fun reset() {
+        tracks.clear()
+    }
+
+    /**
+     * Bütün karenin satırları ([lines], kutular kareye oranla) ve başka alanların yerleri ([excluded]); paketteki yazıların
+     * güncel alanları döner.
+     */
+    @Synchronized
+    fun update(lines: List<TextLine>, excluded: List<TextBox>): List<ExtraArea> {
+        val now = clock()
+        lastAt = now
+        val found = matches(lines).filter { (_, box) -> excluded.none { overlapShare(box, it) > OVERLAP } }
+        for ((key, box) in found) {
+            val same = tracks.firstOrNull { it.key == key && close(it.box, box) }
+            if (same != null) {
+                same.box = box
+                same.sightings++
+                same.lastSeen = now
+            } else {
+                tracks.add(Track(ID_PREFIX + (counter++), key, box, 1, now))
+            }
+        }
+        tracks.removeAll { now - it.lastSeen > GONE_MS || (it.sightings < 2 && it.lastSeen != now) }
+        return areas
+    }
+
+    /** Pakette bulunan bloklar ve tek satırlar: (anahtar, kareye oranla kutu). Blok eşleşirse satırları ayrıca denenmez. */
+    internal fun matches(lines: List<TextLine>): List<Pair<String, TextBox>> {
+        val boxed = lines.filter { it.box != null && letters(it.text) >= MIN_LETTERS }
+        if (boxed.isEmpty()) return emptyList()
+        val out = mutableListOf<Pair<String, TextBox>>()
+        for (block in Reading.blocks(boxed, TextBox(0.0, 0.0, 1.0, 1.0))) {
+            val members = block.map { boxed[it] }
+            val whole = members.joinToString(" ") { it.text.trim() }
+            if (members.size > 1 && accept(whole)) {
+                out.add(PackKey.canon(whole) to members.map { it.box!! }.reduce { a, b -> a.union(b) })
+                continue
+            }
+            for (line in members) if (accept(line.text)) out.add(PackKey.canon(line.text) to line.box!!)
+        }
+        return out
+    }
+
+    private fun accept(text: String): Boolean {
+        val plain = text.trim()
+        if (letters(plain) < MIN_LETTERS || PackKey.canon(plain).isEmpty()) return false
+        // Yalnız sayı ve simge (sayaç, para) paketten gelse de çevrilmez.
+        if (plain.count { it.isDigit() } > letters(plain)) return false
+        return runCatching { known(plain) }.getOrDefault(false)
+    }
+
+    private fun close(a: TextBox, b: TextBox) =
+        kotlin.math.abs(a.left - b.left) <= MOVE && kotlin.math.abs(a.top - b.top) <= MOVE &&
+            kotlin.math.abs(a.right - b.right) <= MOVE * 2 && kotlin.math.abs(a.bottom - b.bottom) <= MOVE
+
+    private fun area(track: Track): ExtraArea {
+        val b = track.box
+        val region = CropRegion(
+            top = max(0.0, b.top - PAD_Y), bottom = min(1.0, b.bottom + PAD_Y),
+            left = max(0.0, b.left - PAD_X), right = min(1.0, b.right + PAD_X),
+        )
+        return ExtraArea(id = track.id, name = NAME, region = region, auto = true)
+    }
+}
+
+/** Vays Siti: oyunun paketinde bulunan yazı (tam eşleşme); paket yüklenince [TranslationService] verir. */
+object PackGate {
+    @Volatile var known: ((String) -> Boolean)? = null
+
+    /** Bütün parçalar pakette mi (kısa menü etiketi gürültü sayılmasın diye). */
+    fun allKnown(paragraphs: List<String>): Boolean {
+        val check = known ?: return false
+        if (paragraphs.isEmpty()) return false
+        return paragraphs.all { part -> runCatching { check(part) }.getOrDefault(false) }
+    }
+}

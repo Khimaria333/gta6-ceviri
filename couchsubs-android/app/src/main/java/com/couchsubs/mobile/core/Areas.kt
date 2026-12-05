@@ -499,6 +499,8 @@ class RegionWatcher(
         internal fun isUiLabel(candidate: Candidate): Boolean {
             if (candidate.icons?.any { it.isNotEmpty() } == true) return true
             if (candidate.paragraphs.isEmpty()) return false
+            // Vays Siti: GTA 6 paketindeki yazı oyunun kendi etiketidir; kısa da olsa gürültü sayılmaz.
+            if (PackGate.allKnown(candidate.paragraphs.map { IconText.plain(it) })) return true
             return candidate.paragraphs.all { UiCommands.translateLabelLoosely(IconText.plain(it)) != null }
         }
 

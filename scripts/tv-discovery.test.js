@@ -320,7 +320,8 @@ test('altyazı akışı TV uygulamasının sürümünü (appinfo.json ile aynı)
   const tizen = fs.readFileSync(path.join(root, '..', 'tv-tizen', 'config.xml'), 'utf8');
   assert.ok(tizen.includes('version="' + appinfo.version + '"'), 'tv-tizen/config.xml sürümü');
   const gradle = fs.readFileSync(path.join(root, '..', 'tv-android', 'app', 'build.gradle'), 'utf8');
-  assert.ok(gradle.includes("versionName '" + appinfo.version + "'"), 'tv-android versionName');
+  // Vays Siti: sürüm adı derlemede verilir; varsayılanı sayfanın sürümüdür.
+  assert.ok(gradle.includes("?: '" + appinfo.version + "'"), 'tv-android versionName');
 });
 
 test('platform adres söyleyemiyorsa (localAddress yok) da kayıtlı adresin ağı taranır', () => {

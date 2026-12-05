@@ -579,6 +579,12 @@ class TranslationService : Service() {
     /** Ek alanları ana altyazıdan ayrı ve seyrek (saniyede bir) okuyan; kendi okuyucusu ve iş parçacığı var. */
     @Volatile private var regionWatcher: com.couchsubs.mobile.core.RegionWatcher? = null
     @Volatile private var regionReader: SubtitleReader? = null
+    // Vays Siti: bütün karede paketteki yazıları arayan tarama (PackSweep) ve okuyucusu.
+    @Volatile private var packSweep: com.couchsubs.mobile.core.PackSweep? = null
+    @Volatile private var sweepReader: SubtitleReader? = null
+    @Volatile private var sweepAreas: List<com.couchsubs.mobile.core.ExtraArea> = emptyList()
+    private val sweeping = java.util.concurrent.atomic.AtomicBoolean(false)
+    private val sweepWork = java.util.concurrent.Executors.newSingleThreadExecutor { Thread(it, "VaysSitiSweep").apply { priority = Thread.MIN_PRIORITY + 1 } }
     /** Ek alan turunun bütün kare kopyası için yeniden kullanılan arabellek (tur sürerken boştur). */
     private val screenBuffer = java.util.concurrent.atomic.AtomicReference<RegionPixels?>(null)
     private val regionWork = Executors.newSingleThreadExecutor { Thread(it, "CouchSubs extra areas").apply { isDaemon = true; priority = Thread.MIN_PRIORITY } }
@@ -714,6 +720,47 @@ class TranslationService : Service() {
     private fun resetScreenText() {
         detector.reset()
         autoAreas = emptyList()
+        packSweep?.reset()
+        sweepAreas = emptyList()
+    }
+
+    /**
+     * Vays Siti: aralıklarla bütün kare okunur, GTA 6 paketinde bulunan yazılar ekran yazısı alanı olur ([PackSweep]). Ekran
+     * yazısı ayarı kapalıyken ya da altyazı alanı Tam ekranken çalışmaz. Altyazı alanı, kullanıcının alanları, bildirimler,
+     * görev kartı, telefon ve karo bulucunun alanları dışlanır (aynı yazı iki kez çevrilmesin).
+     */
+    private fun offerPackSweep(frame: com.couchsubs.mobile.remoteplay.VideoFrame) {
+        val sweep = packSweep ?: return
+        val reader = sweepReader ?: return
+        if (regionWatcher == null || fullScreenArea || !settings.autoScreenText) {
+            if (sweepAreas.isNotEmpty()) { sweep.reset(); sweepAreas = emptyList() }
+            return
+        }
+        if (!sweep.due() || !sweeping.compareAndSet(false, true)) return
+        val pixels = try {
+            SubtitleReader.copyRegion(frame, WHOLE_FRAME)
+        } catch (error: Exception) {
+            null
+        }
+        if (pixels == null) { sweeping.set(false); return }
+        val phone = if (phoneSeen) phoneBounds else null
+        val excluded = (listOf(region) + extraAreas.map { it.region } + presetAreas.map { it.region } + missionAreas.map { it.region } +
+            noticeAreas.map { it.region } + autoAreas.map { it.region } +
+            listOfNotNull(phone?.let { com.couchsubs.mobile.core.ScreenTextDetector.paddedPhone(it) })).map { it.box }
+        try {
+            sweepWork.execute {
+                try {
+                    val lines = reader.read(pixels).lines
+                    sweepAreas = sweep.update(lines, excluded)
+                } catch (error: Exception) {
+                    Log.w(TAG, "paket taraması", error)
+                } finally {
+                    sweeping.set(false)
+                }
+            }
+        } catch (error: java.util.concurrent.RejectedExecutionException) {
+            sweeping.set(false)
+        }
     }
 
     override fun onCreate() {
@@ -983,6 +1030,12 @@ class TranslationService : Service() {
             }
         }
         reader = SubtitleReader(settings.sourceLanguage)
+        if (packTitles != null) {
+            val known: (String) -> Boolean = { text -> com.couchsubs.mobile.core.PackLookup.match(library, text) != null }
+            com.couchsubs.mobile.core.PackGate.known = known
+            packSweep = com.couchsubs.mobile.core.PackSweep(known)
+            sweepReader = SubtitleReader(settings.sourceLanguage)
+        }
         // Ekranda menü varken altyazı bekletilir; menü kapanınca bekletilen konuşma satırı gönderilir (#1240).
         val held = com.couchsubs.mobile.core.MenuHeldSender(subtitleServer, { detector.menu }, { diag(it) })
         menuSender = held
@@ -1247,6 +1300,7 @@ class TranslationService : Service() {
                 }
             }
             offerScreenText(frame)
+            offerPackSweep(frame)
             // Ek alanlar saniyede bir, kendi iş parçacığında okunur; altyazı okumasını beklemez, onu bekletmez.
             // Oyun telefonu açıkken telefonun yazıları telefon okuyucusundadır; kenar bildirimi sayılmaz (telefon çevirisi
             // kapalıyken de: görünen telefon, [phoneSeen]).
@@ -1255,7 +1309,7 @@ class TranslationService : Service() {
             // okunacak alan varsa ve turda bir kez kopyalanır; arabelleği turlar arasında yeniden kullanılır (beta.103'te her
             // turda yeni ~4 MB kopya alınıyordu).
             var screenTaken: RegionPixels? = null
-            val screenText = com.couchsubs.mobile.core.ScreenTextDetector.outsidePhone(autoAreas, if (phoneSeen) phoneBounds else null)
+            val screenText = com.couchsubs.mobile.core.ScreenTextDetector.outsidePhone(autoAreas + sweepAreas, if (phoneSeen) phoneBounds else null)
             // "Menülerde Türkçeyi yanına yaz" kapalıyken (varsayılan) arayüz yazısı yerinde örtülür (Mac/iPhone ve Windows aynı).
             regionWatcher?.writesBeside = settings.screenTextBeside
             regionWatcher?.offer(extraAreas + presetAreas + missionAreas + notices + screenText, crop = { r ->
@@ -2025,6 +2079,11 @@ class TranslationService : Service() {
         resetScreenText()
         regionReader?.close()
         regionReader = null
+        com.couchsubs.mobile.core.PackGate.known = null
+        packSweep = null
+        sweepAreas = emptyList()
+        sweepReader?.let { closing -> sweepWork.execute { runCatching { closing.close() } } }
+        sweepReader = null
         session?.dispose()
         session = null
         connectingHandler.post { connectingChanged(SessionState.Disconnected(DisconnectKind.STOPPED)) }
