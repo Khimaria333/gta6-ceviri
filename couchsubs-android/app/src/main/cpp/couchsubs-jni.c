@@ -575,16 +575,33 @@ static void cs_session_event(ChiakiEvent *event, void *user)
  * ctrl iş parçacığı bu geri çağrıyı koşulsuz çağırır (ctrl.c: displaya/displayb iletileri ve ctrl yanıtı). Atanmazsa
  * NULL işlev çağrılır ve uygulama SIGSEGV ile kapanır (Crashlytics: ctrl_thread_func, ctrl.c:995/1005). Altyazı için
  * yapılacak bir şey yok: yalnız günlüğe yazılır, akış sürer. */
+/* Ses iş parçacığı Java'ya bir kez bağlanır (saniyede ~100 paket: her pakette bağlanıp ayrılmak pahalıydı); iş parçacığı
+ * biterken anahtarın yıkıcısı ayırır. */
+static pthread_key_t audio_env_key;
+static pthread_once_t audio_env_once = PTHREAD_ONCE_INIT;
+
+static void cs_audio_detach(void *value)
+{
+	(void)value;
+	(*global_vm)->DetachCurrentThread(global_vm);
+}
+
+static void cs_audio_key_init(void)
+{
+	pthread_key_create(&audio_env_key, cs_audio_detach);
+}
+
 static JNIEnv *cs_audio_env(bool *attached)
 {
 	JNIEnv *env = NULL;
-	*attached = false;
-	if((*global_vm)->GetEnv(global_vm, (void **)&env, JNI_VERSION_1_6) != JNI_OK)
-	{
-		if((*global_vm)->AttachCurrentThread(global_vm, &env, NULL) != JNI_OK)
-			return NULL;
-		*attached = true;
-	}
+	*attached = false; /* ayırma iş parçacığı biterken (yukarıda) */
+	if((*global_vm)->GetEnv(global_vm, (void **)&env, JNI_VERSION_1_6) == JNI_OK)
+		return env;
+	pthread_once(&audio_env_once, cs_audio_key_init);
+	JavaVMAttachArgs args = { JNI_VERSION_1_6, "Vays ses", NULL };
+	if((*global_vm)->AttachCurrentThread(global_vm, &env, &args) != JNI_OK)
+		return NULL;
+	pthread_setspecific(audio_env_key, env);
 	return env;
 }
 

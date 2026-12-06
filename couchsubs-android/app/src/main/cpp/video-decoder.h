@@ -38,6 +38,8 @@ typedef struct couchsubs_output_format_t
 	bool full_range;
 	/* MediaCodec "color-standard" (1 BT.709, 2/4 BT.601, 6 BT.2020; yoksa 0): yalnız tanı için günlüğe. */
 	int32_t color_standard;
+	/* Vays Siti: esnek biçimde renk düzeni bir kez anlaşılır (0 bilinmiyor, 1 iç içe, 2 düzlemsel). */
+	int8_t chroma_layout;
 } CouchSubsOutputFormat;
 
 typedef struct couchsubs_video_decoder_t
@@ -83,6 +85,8 @@ typedef struct couchsubs_video_decoder_t
 	size_t frame_capacity;
 	/* Son kopyalanan karede renk düzlemleri de var. */
 	bool frame_chroma;
+	/* Vays Siti: renk düzlemleri her karede değil birkaç karede bir kopyalanır (arada önceki kalır). */
+	uint32_t chroma_tick;
 } CouchSubsVideoDecoder;
 
 ChiakiErrorCode couchsubs_video_decoder_init(CouchSubsVideoDecoder *decoder, ChiakiLog *log, int32_t width, int32_t height);

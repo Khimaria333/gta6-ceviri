@@ -90,6 +90,7 @@ object PoliceRadio : NativeAudioListener {
     }
 
     private fun loop() {
+        android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND)
         var decoder: OpusPcm? = null
         val audio = RadioAudio()
         try {
@@ -131,8 +132,12 @@ object PoliceRadio : NativeAudioListener {
     /** Pencereyi ayrı iş parçacığında yazıya çevirir; önceki bitmediyse bu pencere atlanır (gecikme birikmesin). */
     private fun recognize(window: FloatArray) {
         windowCount++
+        if (SystemClock.elapsedRealtime() < restUntil) return
+        if (hot()) { state = "Telefon ısındı: telsiz ekran çevirisi yavaşlamasın diye bekliyor"; return }
         if (!busy.compareAndSet(false, true)) return
+        if (state.startsWith("Telefon ısındı")) state = "PS5 sesi geliyor, dinliyor"
         Thread({
+            android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND)
             try {
                 val m = matcher ?: openPack().use { RadioMatcher.load(it) }.also { matcher = it }
                 if (whisper == 0L) whisper = WhisperBridge.open(RadioModel.file(Services.appContext).path)
@@ -158,6 +163,7 @@ object PoliceRadio : NativeAudioListener {
                 Log.w(TAG, "tanıma hatası", error)
                 lastError = "tanıma: ${error.javaClass.simpleName} ${error.message}"
             } finally {
+                restUntil = SystemClock.elapsedRealtime() + REST_MS
                 busy.set(false)
             }
         }, "Vays Whisper").apply { isDaemon = true; priority = Thread.NORM_PRIORITY - 1 }.start()
@@ -169,5 +175,16 @@ object PoliceRadio : NativeAudioListener {
         return try { assets.open("gta6-telsiz.json") } catch (_: java.io.IOException) { assets.open("gta6-telsiz.json.gz") }
     }
 
-    private val THREADS = Runtime.getRuntime().availableProcessors().coerceIn(2, 4)
+    /** Ekran okumanın önüne geçmesin: 2 çekirdek, düşük öncelik. */
+    private const val THREADS = 2
+    /** İki tanıma arasında en az bu kadar boşluk (işlemci ekran okumaya kalsın, telefon ısınmasın). */
+    private const val REST_MS = 1500L
+    @Volatile private var restUntil = 0L
+
+    /** Telefon ısınmaya başladıysa (orta ve üstü) telsiz bekler: ısınınca ekran okuma da yavaşlar. */
+    private fun hot(): Boolean {
+        if (android.os.Build.VERSION.SDK_INT < 29) return false
+        val power = Services.appContext.getSystemService(android.content.Context.POWER_SERVICE) as? android.os.PowerManager ?: return false
+        return power.currentThermalStatus >= android.os.PowerManager.THERMAL_STATUS_MODERATE
+    }
 }

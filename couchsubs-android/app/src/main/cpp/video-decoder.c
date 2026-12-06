@@ -431,6 +431,7 @@ static bool ensure_frame_buffer(CouchSubsVideoDecoder *decoder, JNIEnv *env, siz
 	decoder->frame_buffer = global;
 	decoder->frame_ptr = ptr;
 	decoder->frame_capacity = (size_t)capacity;
+	decoder->frame_chroma = false; /* yeni arabellekte renk yok: sonraki kare kopyalar */
 	return true;
 }
 
@@ -513,7 +514,9 @@ static bool copy_chroma(CouchSubsVideoDecoder *decoder, const uint8_t *base, siz
 		{
 			bool vu = f->color_format == 0x11;
 			bool flexible = f->color_format == COLOR_FORMAT_YUV420_FLEXIBLE || f->color_format == 0x23;
-			if(flexible && !looks_interleaved(base, plane, end, stride, ch))
+			if(flexible && f->chroma_layout == 0)
+				f->chroma_layout = looks_interleaved(base, plane, end, stride, ch) ? 1 : 2;
+			if(flexible && f->chroma_layout == 2)
 			{
 				/* Düzlemsel (I420): U düzlemi, ardından V düzlemi (satır adımı yarım). */
 				size_t cstride = stride / 2;
@@ -610,9 +613,13 @@ static bool copy_luma(CouchSubsVideoDecoder *decoder, JNIEnv *env, size_t index,
 	uint8_t *dst = decoder->frame_ptr;
 	for(size_t y = 0; y < height; y++)
 		memcpy(dst + y * width, src + y * stride, width);
-	decoder->frame_chroma = copy_chroma(decoder, base, start, end, width, height);
+	/* Vays Siti: renk yalnız kutu zemini için; 4 karede bir yenilenmesi yeter (aradaki karelerde arabellekte önceki renk
+	 * durur). Her karede kopyalamak çıkış iş parçacığını yavaşlatıyordu. */
+	bool fresh = decoder->chroma_tick++ % 4 == 0 || !decoder->frame_chroma;
+	if(fresh)
+		decoder->frame_chroma = copy_chroma(decoder, base, start, end, width, height);
 	if(f->full_range)
-		limit_range(dst, width * height, decoder->frame_chroma ? 2 * chroma_width * chroma_height : 0);
+		limit_range(dst, width * height, fresh && decoder->frame_chroma ? 2 * chroma_width * chroma_height : 0);
 	return true;
 }
 
