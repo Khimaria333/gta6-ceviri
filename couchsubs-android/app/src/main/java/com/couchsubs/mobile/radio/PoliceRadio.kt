@@ -29,13 +29,45 @@ object PoliceRadio : NativeAudioListener {
     @Volatile private var whisper = 0L
     private val guard = RadioRepeatGuard()
 
+    // Tanı bilgisi (Ayarlar'daki telsiz kutusunda canlı gösterilir).
+    @Volatile private var state = "Kapalı"
+    @Volatile private var packetCount = 0L
+    @Volatile private var pcmCount = 0L
+    @Volatile private var windowCount = 0
+    @Volatile private var heardCount = 0
+    @Volatile private var hitCount = 0
+    @Volatile private var lastHeard = ""
+    @Volatile private var lastMs = 0L
+    @Volatile private var lastError = ""
+
+    /** Ayarlar'da gösterilen durum satırları. */
+    fun status(): String = buildString {
+        append("Durum: ").append(state)
+        append("\nPS5 ses paketi: ").append(packetCount).append(" · çözülen ses: ").append(pcmCount / 48000).append(" sn")
+        append("\nDinlenen parça: ").append(windowCount).append(" · yazıya dökülen: ").append(heardCount)
+        if (lastMs > 0) append(" (son ").append(lastMs).append(" ms)")
+        append(" · eşleşen: ").append(hitCount)
+        if (lastHeard.isNotEmpty()) append("\nSon duyulan: ").append(lastHeard.take(160))
+        if (lastError.isNotEmpty()) append("\nHata: ").append(lastError.take(160))
+    }
+
     /**
      * Oturum başlamadan çağrılır: ayar açık ve model hazırsa PS5'ten ses istenir ve işleme başlar. Döner: ses istendi mi.
      */
     fun prepare(): Boolean {
         val context = Services.appContext
-        val wanted = Services.settings.policeRadio && RadioModel.ready(context) && WhisperBridge.loaded
-        runCatching { NativeBridge.setAudioWanted(wanted) }
+        val on = Services.settings.policeRadio
+        val model = RadioModel.ready(context)
+        val library = WhisperBridge.loaded
+        val wanted = on && model && library
+        state = when {
+            !on -> "Kapalı"
+            !model -> "Model indirilmemiş"
+            !library -> "Konuşma tanıma kütüphanesi yüklenemedi"
+            else -> "PS5'ten ses isteniyor (bağlantı kuruldu)"
+        }
+        val set = runCatching { NativeBridge.setAudioWanted(wanted) }
+        set.exceptionOrNull()?.let { lastError = "ses isteği: ${it.javaClass.simpleName} ${it.message}" }
         if (!wanted) {
             runCatching { NativeBridge.setAudioListener(null) }
             return false
@@ -47,11 +79,13 @@ object PoliceRadio : NativeAudioListener {
 
     override fun onAudioHeader(channels: Int, rate: Int, frameSize: Int) {
         header = channels.coerceIn(1, 2) to (if (rate > 0) rate else 48000)
+        state = "PS5 sesi geliyor ($channels kanal, $rate Hz)"
         Log.i(TAG, "PS5 sesi: $channels kanal $rate Hz, kare $frameSize")
     }
 
     override fun onAudioFrame(opus: ByteArray) {
         if (!Services.settings.policeRadio) return
+        packetCount++
         packets.offer(opus) // kuyruk doluysa (telefon yetişemedi) paket atılır
     }
 
@@ -70,12 +104,20 @@ object PoliceRadio : NativeAudioListener {
                 if (decoder == null || decoder.channels != channels || decoder.rate != rate) {
                     decoder?.close()
                     decoder = try { OpusPcm(channels, rate) } catch (error: Exception) {
-                        Log.w(TAG, "Opus çözücü açılamadı", error); null
+                        Log.w(TAG, "Opus çözücü açılamadı", error)
+                        lastError = "Opus çözücü: ${error.javaClass.simpleName} ${error.message}"
+                        null
                     } ?: continue
                     audio.reset()
                 }
-                decoder.decode(packet) { pcm, count ->
-                    audio.push(pcm, count, channels, rate)?.let(::recognize)
+                try {
+                    decoder.decode(packet) { pcm, count ->
+                        pcmCount += count / channels
+                        audio.push(pcm, count, channels, rate)?.let(::recognize)
+                    }
+                } catch (error: Exception) {
+                    lastError = "çözme: ${error.javaClass.simpleName} ${error.message}"
+                    decoder.close(); decoder = null
                 }
             }
         } catch (error: Throwable) {
@@ -88,23 +130,33 @@ object PoliceRadio : NativeAudioListener {
 
     /** Pencereyi ayrı iş parçacığında yazıya çevirir; önceki bitmediyse bu pencere atlanır (gecikme birikmesin). */
     private fun recognize(window: FloatArray) {
+        windowCount++
         if (!busy.compareAndSet(false, true)) return
         Thread({
             try {
                 val m = matcher ?: Services.appContext.assets.open("gta6-telsiz.json.gz").use { RadioMatcher.load(it) }.also { matcher = it }
                 if (whisper == 0L) whisper = WhisperBridge.open(RadioModel.file(Services.appContext).path)
-                if (whisper == 0L) return@Thread
+                if (whisper == 0L) { lastError = "model açılamadı (dosya bozuk olabilir: modeli silip yeniden indir)"; return@Thread }
                 val started = SystemClock.elapsedRealtime()
                 val heard = WhisperBridge.transcribe(whisper, window, THREADS, PROMPT).orEmpty()
                 val took = SystemClock.elapsedRealtime() - started
-                if (heard.isNotBlank()) Log.d(TAG, "duyulan (${took} ms): ${heard.trim().replace('\n', ' ')}")
+                lastMs = took
+                val flat = heard.trim().replace('\n', ' ')
+                if (flat.isNotBlank()) {
+                    heardCount++
+                    lastHeard = flat
+                    Log.d(TAG, "duyulan (${took} ms): $flat")
+                    if (Services.settings.policeRadioDebug) TranslationService.sendRadio("👂 " + flat.take(140), 4000)
+                }
                 for (hit in m.match(heard)) {
                     if (!guard.allow(hit.english, SystemClock.elapsedRealtime())) continue
+                    hitCount++
                     Log.i(TAG, "telsiz: ${hit.english} → ${hit.turkish} (${"%.2f".format(hit.score)})")
                     TranslationService.sendRadio(hit.turkish, radioDurationMs(hit.turkish))
                 }
             } catch (error: Throwable) {
                 Log.w(TAG, "tanıma hatası", error)
+                lastError = "tanıma: ${error.javaClass.simpleName} ${error.message}"
             } finally {
                 busy.set(false)
             }

@@ -611,6 +611,11 @@ class AppSettings(context: Context) : AreaStore {
         get() = prefs.getBoolean("vaysPoliceRadio", false)
         set(value) = prefs.edit().putBoolean("vaysPoliceRadio", value).apply()
 
+    /** Vays Siti: telsiz tanı modu: duyulan her şey (eşleşmese de) TV'de 👂 ile gösterilir. */
+    var policeRadioDebug: Boolean
+        get() = prefs.getBoolean("vaysPoliceRadioDebug", false)
+        set(value) = prefs.edit().putBoolean("vaysPoliceRadioDebug", value).apply()
+
     var smartLayout: Boolean
         get() = prefs.getBoolean("vaysSmartLayout", true)
         set(value) = prefs.edit().putBoolean("vaysSmartLayout", value).apply()

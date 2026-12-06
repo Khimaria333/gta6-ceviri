@@ -1329,5 +1329,16 @@ private fun PoliceRadioTile() {
             else -> "Konuşma tanıma modeli gerekli (yaklaşık 60 MB, bir kez)."
         })
         if (p == null && !ready) SecondaryButton(if (failed) "Yeniden dene" else "Modeli indir") { fetch() }
+        var debug by remember { mutableStateOf(settings.policeRadioDebug) }
+        SwitchRow("Telsiz tanı modu", "Telefonun duyduğu her şeyi (eşleşmese de) TV'de sol üstte 👂 ile gösterir. Sorun ararken aç, sonra kapat.",
+            debug) { debug = it; settings.policeRadioDebug = it }
+        var status by remember { mutableStateOf(com.couchsubs.mobile.radio.PoliceRadio.status()) }
+        androidx.compose.runtime.LaunchedEffect(Unit) {
+            while (true) {
+                status = com.couchsubs.mobile.radio.PoliceRadio.status()
+                kotlinx.coroutines.delay(1000)
+            }
+        }
+        Caption(status)
     }
 }

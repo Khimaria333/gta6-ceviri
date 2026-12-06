@@ -109,6 +109,7 @@ jobs:
           gradle assembleRelease -Pcouchsubs.patchChiaki=true -Pvays.tvApk=$GITHUB_WORKSPACE/dist/VaysSiti-TV.apk \
             -Pcouchsubs.versionCode=$VAYS_CODE -Pcouchsubs.versionName=$VAYS_NAME --no-daemon
           cp app/build/outputs/apk/release/*.apk ../dist/VaysSiti.apk
+          unzip -l ../dist/VaysSiti.apk | grep -E "\.so$|telsiz" || true
       - name: GitHub sürümü
         env:
           GH_TOKEN: ${{ github.token }}
