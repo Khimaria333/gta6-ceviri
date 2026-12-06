@@ -6,18 +6,30 @@ import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
 
-/** Vays Siti: Whisper modeli (base.en, q5_1, ~60 MB). Ücretsiz; Hugging Face'ten bir kez indirilir, telefonda kalır. */
+/**
+ * Vays Siti: Whisper modeli (tiny.en, q5_1, ~32 MB). Ücretsiz; Hugging Face'ten bir kez indirilir, telefonda kalır. base.en
+ * (60 MB) iki çekirdekte 5 sn'lik parçayı ~5 sn'de çözüyor, telsizin çoğu kaçıyordu; tiny.en birkaç kat hızlı ve telefonu
+ * daha az ısıtır. Eşleştirme listesi hataları zaten tolere ediyor. Eski base.en dosyası tiny gelene kadar kullanılır.
+ */
 object RadioModel {
-    const val URL_TEXT = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en-q5_1.bin"
-    private const val NAME = "ggml-base.en-q5_1.bin"
-    private const val MIN_BYTES = 50_000_000L
+    const val URL_TEXT = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-tiny.en-q5_1.bin"
+    private const val NAME = "ggml-tiny.en-q5_1.bin"
+    private const val OLD_NAME = "ggml-base.en-q5_1.bin"
+    private const val MIN_BYTES = 25_000_000L
 
-    fun file(context: Context) = File(File(context.filesDir, "whisper"), NAME)
-    fun ready(context: Context) = file(context).let { it.isFile && it.length() >= MIN_BYTES }
+    private fun fast(context: Context) = File(File(context.filesDir, "whisper"), NAME)
+    private fun old(context: Context) = File(File(context.filesDir, "whisper"), OLD_NAME)
+    private fun ok(file: File) = file.isFile && file.length() >= MIN_BYTES
+
+    /** Kullanılacak model: hızlı olan varsa o, yoksa eski. */
+    fun file(context: Context): File = fast(context).takeIf { ok(it) } ?: old(context)
+    fun ready(context: Context) = ok(fast(context)) || ok(old(context))
+    /** Yalnız eski (yavaş) model var: hızlı modele geçiş önerilir. */
+    fun onlyOld(context: Context) = !ok(fast(context)) && ok(old(context))
 
     /** İndirir; [progress] 0..100. Başarısızsa istisna atar (yarım dosya silinir). Arka plan iş parçacığından çağrılmalı. */
     fun download(context: Context, progress: (Int) -> Unit) {
-        val target = file(context)
+        val target = fast(context)
         target.parentFile?.mkdirs()
         val part = File(target.parentFile, "$NAME.part")
         try {
@@ -56,12 +68,14 @@ object RadioModel {
             }
             if (part.length() < MIN_BYTES) throw java.io.IOException("eksik dosya")
             if (!part.renameTo(target)) throw java.io.IOException("kaydedilemedi")
+            old(context).delete()
         } finally {
             if (part.exists()) part.delete()
         }
     }
 
     fun delete(context: Context) {
-        file(context).delete()
+        fast(context).delete()
+        old(context).delete()
     }
 }

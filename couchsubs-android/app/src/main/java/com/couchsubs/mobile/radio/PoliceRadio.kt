@@ -184,15 +184,16 @@ object PoliceRadio : NativeAudioListener {
     }
 
     /** Ekran okumanın önüne geçmesin: 2 çekirdek, düşük öncelik. */
-    private const val THREADS = 2
+    private const val THREADS = 3
     /** İki tanıma arasında en az bu kadar boşluk (işlemci ekran okumaya kalsın, telefon ısınmasın). */
-    private const val REST_MS = 1500L
+    private const val REST_MS = 500L
     @Volatile private var restUntil = 0L
 
-    /** Telefon ısınmaya başladıysa (orta ve üstü) telsiz bekler: ısınınca ekran okuma da yavaşlar. */
+    /** Telefon ciddi ısındıysa telsiz bekler: ısınınca ekran okuma da yavaşlar. */
     private fun hot(): Boolean {
         if (android.os.Build.VERSION.SDK_INT < 29) return false
         val power = Services.appContext.getSystemService(android.content.Context.POWER_SERVICE) as? android.os.PowerManager ?: return false
-        return power.currentThermalStatus >= android.os.PowerManager.THERMAL_STATUS_MODERATE
+        // Oyun sırasında (şarjda) telefon çoğu zaman "orta" ısıda; telsiz yalnız ciddi ısınmada bekler.
+        return power.currentThermalStatus >= android.os.PowerManager.THERMAL_STATUS_SEVERE
     }
 }

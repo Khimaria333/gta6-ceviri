@@ -9,13 +9,14 @@ package com.couchsubs.mobile.radio
 class RadioMatcher(lines: List<Pair<String, String>>, private val minScore: Double = 0.78) {
     data class Hit(val english: String, val turkish: String, val score: Double)
 
-    private class Line(val english: String, val turkish: String, val tokens: List<String>)
+    private class Line(val english: String, val turkish: String, val tokens: List<String>) {
+        val keys = tokens.filter { it.length >= 3 && it !in STOP }.toSet()
+    }
 
-    private val lines = lines.map { (en, tr) -> Line(en, tr, tokens(en)) }.filter { it.tokens.size >= 3 }
+    // Vays Siti: iki sözcüklü kısa telsiz satırları da ("Copy that!", "Shots fired!") var; onlar yalnız birebir eşleşir.
+    private val lines = lines.map { (en, tr) -> Line(en, tr, tokens(en)) }.filter { it.tokens.size >= 2 && it.keys.isNotEmpty() }
     private val index = HashMap<String, MutableList<Int>>().also { map ->
-        this.lines.forEachIndexed { i, line ->
-            line.tokens.filter { it.length >= 3 && it !in STOP }.toSet().forEach { map.getOrPut(it) { ArrayList() }.add(i) }
-        }
+        this.lines.forEachIndexed { i, line -> line.keys.forEach { map.getOrPut(it) { ArrayList() }.add(i) } }
     }
 
     val size: Int get() = lines.size
@@ -40,15 +41,17 @@ class RadioMatcher(lines: List<Pair<String, String>>, private val minScore: Doub
 
     fun best(heard: String): Hit? {
         val words = tokens(heard)
-        if (words.size < 3) return null
+        if (words.size < 2) return null
         val counts = HashMap<Int, Int>()
         words.filter { it.length >= 3 && it !in STOP }.toSet().forEach { w -> index[w]?.forEach { counts[it] = (counts[it] ?: 0) + 1 } }
         var best: Line? = null
         var bestScore = 0.0
         for ((i, shared) in counts) {
-            if (shared < 2) continue
             val line = lines[i]
+            if (shared < minOf(2, line.keys.size)) continue
             val score = 2.0 * lcs(words, line.tokens) / (words.size + line.tokens.size)
+            // Kısa satır (üç sözcükten az) yalnız birebir: "copy" tek başına "copy that" sayılmaz.
+            if (line.tokens.size < 3 && score < 1.0) continue
             if (score > bestScore || (score == bestScore && best != null && line.tokens.size > best.tokens.size)) {
                 best = line
                 bestScore = score

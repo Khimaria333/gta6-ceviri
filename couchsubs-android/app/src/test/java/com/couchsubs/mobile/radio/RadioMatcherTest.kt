@@ -52,6 +52,13 @@ class RadioMatcherTest {
         assertTrue(RadioMatcher.load(json.inputStream()).size > 3000)
     }
 
+    @Test fun shortLinesMatchOnlyExactly() {
+        val m = RadioMatcher(listOf("Copy that!" to "Anlaşıldı!", "Shots fired Shots fired!" to "Ateş açıldı! Ateş açıldı!"))
+        assertEquals("Anlaşıldı!", m.best("Copy that.")!!.turkish)
+        assertNull(m.best("Copy this."))
+        assertNull(m.best("Copy"))
+    }
+
     @Test fun repeatGuardShowsALineOnce() {
         val guard = RadioRepeatGuard(holdMs = 10_000)
         assertTrue(guard.allow("a", 0))

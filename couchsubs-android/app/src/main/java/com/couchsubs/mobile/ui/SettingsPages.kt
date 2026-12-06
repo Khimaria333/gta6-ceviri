@@ -1315,12 +1315,16 @@ private fun PoliceRadioTile() {
         if (on || progress != null) {
             val p = progress
             Caption(when {
-                p != null -> "Konuşma tanıma modeli indiriliyor: %$p (yaklaşık 60 MB, bir kez; Wi-Fi önerilir)"
+                p != null -> "Konuşma tanıma modeli indiriliyor: %$p (yaklaşık 32 MB, bir kez; Wi-Fi önerilir)"
                 failed -> "Model indirilemedi. İnternet bağlantısını kontrol edip yeniden dene."
-                ready -> "Konuşma tanıma modeli hazır."
-                else -> "Konuşma tanıma modeli gerekli (yaklaşık 60 MB, bir kez)."
+                ready && com.couchsubs.mobile.radio.RadioModel.onlyOld(context) ->
+                    "Eski (yavaş) model kullanılıyor. Hızlı modele geç: telsizi daha çok yakalar, telefonu daha az ısıtır."
+                ready -> "Konuşma tanıma modeli hazır (hızlı model)."
+                else -> "Konuşma tanıma modeli gerekli (yaklaşık 32 MB, bir kez)."
             })
             if (p == null && !ready) SecondaryButton(if (failed) "Yeniden dene" else "Modeli indir") { fetch() }
+            if (p == null && ready && com.couchsubs.mobile.radio.RadioModel.onlyOld(context))
+                PrimaryButton("Hızlı modele geç (32 MB)") { fetch() }
             var debug by remember { mutableStateOf(settings.policeRadioDebug) }
             SwitchRow("Telsiz tanı modu", "Telefonun duyduğu her şeyi (eşleşmese de) TV'de sol üstte 👂 ile gösterir. Sorun ararken aç, sonra kapat.",
                 debug) { debug = it; settings.policeRadioDebug = it }

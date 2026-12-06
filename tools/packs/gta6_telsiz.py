@@ -40,7 +40,7 @@ def main():
             if row.get("category") != "dialogue":
                 continue
             en = y.clean(row["text"])
-            if not (12 <= len(en) <= 180) or len(en.split()) < 3 or not RADIO.search(en):
+            if not (6 <= len(en) <= 180) or len(en.split()) < 2 or not RADIO.search(en):
                 continue
             tr_raw = turkish.get(row["hash"].lower())
             if tr_raw is None:
