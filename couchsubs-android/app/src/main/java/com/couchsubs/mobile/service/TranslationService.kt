@@ -1129,7 +1129,11 @@ class TranslationService : Service() {
         // Ön okuma, bulut kotasını tüketmemeli veya paketin son eşleşmesini (oyun tanıma) değiştirmemeli.
         val areaTranslator = engineTranslator(free.separate())
         val earlyTranslator = if (settings.engine == EngineChoice.FREE && packTitles == null) engineTranslator(free.separate()) else null
-        regionWatcher = com.couchsubs.mobile.core.RegionWatcher({ crop -> areaReader.read(crop.pixels as RegionPixels) },
+        regionWatcher = com.couchsubs.mobile.core.RegionWatcher({ crop ->
+            val read = areaReader.read(crop.pixels as RegionPixels)
+            // Vays Siti: satır kenarındaki tuş simgesi okuması atılır (akıllı yerleşim açıkken).
+            if (settings.smartLayout) com.couchsubs.mobile.core.GlyphTrim.apply(read) else read
+        },
             areaTranslator, subtitleServer,
             // Vays Siti: ek alanlar ve ekran yazısı saniyede ~2,5 kez okunur (CouchSubs'ta 1–2); yazılar daha çabuk gelir.
             intervalMs = 400L,

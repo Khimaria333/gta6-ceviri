@@ -605,6 +605,11 @@ class AppSettings(context: Context) : AreaStore {
      * Vays Siti: TV'deki oyun resminin, telefonun aldığı Remote Play karesine göre boyu (binde, 900–1100). PS5'in "Ekran alanını
      * ayarla"sı ya da TV'nin resim boyu HDMI resmini küçültüp büyütür; çeviri kutuları buna göre ölçeklenir.
      */
+    /** Vays Siti: akıllı yerleşim açık mı (Ayarlar › Türkçenin Yeri). Kapatınca 1.0.8 görünümüne döner. */
+    var smartLayout: Boolean
+        get() = prefs.getBoolean("vaysSmartLayout", true)
+        set(value) = prefs.edit().putBoolean("vaysSmartLayout", value).apply()
+
     var tvPictureScale: Int
         get() = prefs.getInt("tvPictureScale", 1000).coerceIn(900, 1100)
         set(value) = prefs.edit().putInt("tvPictureScale", value.coerceIn(900, 1100)).apply()
@@ -627,7 +632,7 @@ class AppSettings(context: Context) : AreaStore {
             bottomPercent = tvBottomPercent, background = tvBackground, backgroundShape = tvBackgroundShape, corners = corners, bold = bold, textColor = textColor,
             stackPrevious = stackPrevious, displayMode = tvDisplayMode, backgroundColor = backgroundColor, textHex = textHex,
             nameColorMode = nameColorMode, nameHex = nameHex, characterColors = characterColors, nameOnly = nameOnly, hdmiInput = hdmiInput,
-            pictureScale = tvPictureScale)
+            pictureScale = tvPictureScale, smartLayout = smartLayout)
 
     /**
      * TV'deki yazı boyu (Mac/iPhone style.fontSize; Ayarlar › Altyazı Görünümü › Yazı Boyutu 16–50 px kaydırıcısı bunu
@@ -835,7 +840,7 @@ class AppSettings(context: Context) : AreaStore {
         const val MAX_SUBTITLE_SCALE = 160
 
         /** Görünüm ayarlarının kayıt adları: biri değişince TV'ye yeni görünüm gider. */
-        val STYLE_KEYS = setOf("tvPictureScale", "subtitleScale", "fontSize", "textColor", "textHex", "tvFontSize", "tvBackground", "backgroundColor",
+        val STYLE_KEYS = setOf("vaysSmartLayout", "tvPictureScale", "subtitleScale", "fontSize", "textColor", "textHex", "tvFontSize", "tvBackground", "backgroundColor",
             "tvBackgroundShape", "corners", "bold", "stackPrevious", "tvDisplayMode", "tvPlacement", "tvBottomPercent", "nameColorMode", "nameHex",
             "characterColors", "nameOnly", "hdmiInput", "speakerColors")
 

@@ -467,6 +467,10 @@ private fun PlacementTile() {
                 note = stringResource(R.string.settings_placement_fixed_note),
                 onValueChangeFinished = { TranslationService.testSubtitle(context, context.getString(R.string.test_subtitle_text)) })
         }
+        // Vays Siti: yeni yerleşim davranışları tek anahtarla kapatılabilir.
+        var smart by remember { mutableStateOf(settings.smartLayout) }
+        SwitchRow("Akıllı yerleşim", "Uzun Türkçeyi İngilizcenin yerine sığdırır, tuş simgelerinin üstüne taşırmaz, gerekirse kısa ad kullanır, kutu zeminini yumuşatır. Sorun olursa kapat: eski görünüme döner.",
+            smart) { smart = it; settings.smartLayout = it }
         // Vays Siti: çeviriler İngilizcenin tam üstüne gelmiyorsa (kenarlara doğru kayıyorsa) TV resminin boyu ayarlanır.
         var pictureScale by remember { mutableStateOf(settings.tvPictureScale.toFloat()) }
         SliderRow("TV görüntü ölçeği", "%" + String.format(java.util.Locale.ROOT, "%.1f", pictureScale / 10f), pictureScale,

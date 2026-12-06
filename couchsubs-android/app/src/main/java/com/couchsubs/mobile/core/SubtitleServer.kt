@@ -78,6 +78,8 @@ data class SubtitleStyle(
     val hdmiInput: Int? = null,
     /** Vays Siti: TV'deki oyun resminin karedeki boyuna oranı (binde; 1000 = aynı). Yazılar ekran ortasına göre bu oranla yerleşir. */
     val pictureScale: Int = 1000,
+    /** Vays Siti: akıllı yerleşim (sığdırma, tuşa taşmama, kısa ad, yumuşak zemin); kapalıyken 1.0.8 davranışı. */
+    val smartLayout: Boolean = true,
 ) {
     companion object {
         const val DEFAULT_BACKGROUND_COLOR = "#101014"
@@ -507,6 +509,7 @@ class SubtitleServer(
                 "nameOnly" to style.nameOnly,
                 "wholeLine" to (style.nameColorMode == NameColorMode.LINE),
                 "pictureScale" to style.pictureScale.coerceIn(900, 1100),
+                "smart" to style.smartLayout,
             ) + listOfNotNull(
                 SubtitleStyle.hex(style.textHex)?.let { "textHex" to it },
                 style.hdmiInput?.takeIf { it in 1..4 }?.let { "hdmiInput" to it },

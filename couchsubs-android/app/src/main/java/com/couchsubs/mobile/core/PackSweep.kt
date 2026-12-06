@@ -156,3 +156,43 @@ object PackGate {
         }
     }
 }
+
+/**
+ * Vays Siti: menü satırının başında ya da sonunda okunan tuş simgesi ("ORTALA" yanında "L3", "⊗" yerine "©") satırdan
+ * atılır; kutu kalan sözcüklere daralır. Böylece örtü simgenin üstüne gelmez (oyunun kendi simgesi görünür kalır) ve satır
+ * paketle eşleşir. Yalnız atılınca pakette bulunan satırda uygulanır; özgün satır pakette varsa ya da sözcük kutuları yoksa
+ * dokunulmaz ("3D View" gibi gerçek kısa sözcükler korunur).
+ */
+object GlyphTrim {
+    fun apply(reading: Reading): Reading {
+        val known = PackGate.known ?: return reading
+        var changed = false
+        val lines = reading.lines.map { line ->
+            val trimmed = trim(line, known)
+            if (trimmed !== line) changed = true
+            trimmed
+        }
+        return if (changed) Reading(lines) else reading
+    }
+
+    internal fun trim(line: TextLine, known: (String) -> Boolean): TextLine {
+        val words = line.words ?: return line
+        if (words.size < 2 || line.box == null) return line
+        if (runCatching { known(line.text.trim()) }.getOrDefault(false)) return line
+        fun junk(word: String) = word.length <= 2 || word.none { it.isLetter() } ||
+            (word.length <= 3 && word.any { it.isDigit() } && word.any { it.isLetter() })
+        var start = 0
+        var end = words.size
+        repeat(2) {
+            if (end - start > 1 && junk(words[end - 1].text)) end--
+            if (end - start > 1 && junk(words[start].text)) start++
+        }
+        if (start == 0 && end == words.size) return line
+        val kept = words.subList(start, end)
+        val text = kept.joinToString(" ") { it.text }
+        if (!runCatching { known(text) }.getOrDefault(false)) return line
+        val box = kept.map { it.box }.reduce { a, b -> a.union(b) }
+        val icons = line.icons?.filter { PackSweep.overlapShare(it.box, box) > 0.5 }?.takeIf { it.isNotEmpty() }
+        return line.copy(text = text, box = box, words = kept, icons = icons)
+    }
+}

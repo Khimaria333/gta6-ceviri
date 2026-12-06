@@ -1942,6 +1942,75 @@
   // Vays Siti: TV'deki oyun resminin telefonun gördüğü kareye oranı (Ayarlar › TV görüntü ölçeği; 1 = aynı). PS5'in
   // "Ekran alanını ayarla"sı ya da TV'nin resim boyu HDMI resmini küçültüp büyütür; kutular ekran ortasına göre ölçeklenir.
   var PICTURE_SCALE = 1;
+  // Vays Siti: akıllı yerleşim (telefondan `style.smart`; kapalıyken 1.0.8 davranışı).
+  var SMART_LAYOUT = true;
+  // Akıllı yerleşimde etiketin yazısı bu orandan çok küçülmez; daha fazlası gerekirse kısa ad denenir.
+  var SMART_MIN_FONT = 0.75;
+  // Tuş komutlarının kısa Türkçesi: yalnız uzun ad İngilizcenin yerine sığmazsa kullanılır (anlaşılır kalanlar).
+  var SHORT_NAMES = {
+    'HEDEF BELİRLE': 'HEDEF', 'İŞARET EKLE': 'İŞARETLE', 'MENÜYÜ KAPAT': 'KAPAT', 'FOTOĞRAF STÜDYOSU': 'FOTO STÜDYO',
+    'ETKİLEŞİME GEÇ': 'ETKİLEŞ', 'NİŞAN AL / ETKİLEŞİME GEÇ': 'NİŞAN / ETKİLEŞ', 'GÖREV HEDEFİ / MİNİ HARİTA': 'HEDEF / HARİTA',
+    'ÖNİZLEMEYİ DURAKLAT': 'DURAKLAT', 'TÜMÜNÜ GERİ YÜKLE': 'TÜMÜNÜ SIFIRLA', 'VARSAYILANA SIFIRLA': 'SIFIRLA',
+    'RADYO MENÜSÜ': 'RADYO', 'ORTAK MENÜSÜ': 'ORTAK', 'KAPIYI ÇAL': 'ÇAL', 'YAKIN DÖVÜŞ': 'DÖVÜŞ', 'TEKRAR DENE': 'TEKRAR',
+    'ETKİSİZ HALE GETİR': 'ETKİSİZ KIL', 'YARDIM TEKLİF ET': 'YARDIM ET', 'FOTOĞRAF ÇEK': 'ÇEK', 'ÜZERİNE YAZ': 'YAZ',
+    'DEVAM ET': 'DEVAM', 'KABUL ET': 'KABUL', 'ARKANA BAK': 'ARKAYA', '3D GÖRÜNÜM': '3B', '3B GÖRÜNÜM': '3B'
+  };
+
+  function shortName(text) {
+    if (typeof text !== 'string' || text.indexOf('\n') >= 0) return null;
+    var upper = text.toLocaleUpperCase ? text.toLocaleUpperCase('tr-TR') : text.toUpperCase();
+    var short = SHORT_NAMES[upper.replace(/\s+/g, ' ').trim()];
+    if (!short) return null;
+    if (upper === text) return short;
+    // Özgün büyük/küçük harf düzeni korunur: "Menüyü Kapat" → "Kapat".
+    return short.charAt(0) + (short.slice(1).toLocaleLowerCase ? short.slice(1).toLocaleLowerCase('tr-TR') : short.slice(1).toLowerCase());
+  }
+
+  // Akıllı yerleşimde etiketin genişleyebileceği alan, aynı satırdaki komşu öğelerin örtülerine (ve simgelerine) kadar
+  // daraltılır: Türkçe uzasa da yanındaki tuşun ya da komutun üstüne geçmez.
+  // Akıllı yerleşimde örtünün zemini ayrı bir katmandır: İngilizcenin kutusu tam opak kalır, katman kutunun dışına
+  // taşan kısmında kenarlara doğru saydamlaşır. Zemin rengi oyunun degradesinden biraz farklı olsa da sert bir kutu
+  // görünmez, sahneye karışır.
+  function smartGround(el, place) {
+    var padX = Math.max(3, Math.round(place.height * 0.45)), padY = Math.max(2, Math.round(place.height * 0.16));
+    var ground = document.createElement('div');
+    ground.className = 'exact-ground';
+    ground.style.cssText = 'position:absolute;left:' + (-padX) + 'px;right:' + (-padX) + 'px;top:' + (-padY) +
+      'px;bottom:' + (-padY) + 'px;pointer-events:none;z-index:-1;border-radius:' + padY + 'px;';
+    ground.style.backgroundColor = el.style.backgroundColor;
+    if (el.style.backgroundImage) ground.style.backgroundImage = el.style.backgroundImage;
+    var h = 'linear-gradient(to right, transparent 0, #000 ' + padX + 'px, #000 calc(100% - ' + padX + 'px), transparent 100%)';
+    var v = 'linear-gradient(to bottom, transparent 0, #000 ' + padY + 'px, #000 calc(100% - ' + padY + 'px), transparent 100%)';
+    ground.style.webkitMaskImage = h + ', ' + v;
+    ground.style.webkitMaskComposite = 'source-in';
+    ground.style.maskImage = h + ', ' + v;
+    ground.style.maskComposite = 'intersect';
+    el.style.backgroundColor = 'transparent';
+    el.style.backgroundImage = 'none';
+    el.style.boxShadow = 'none';
+    el.style.zIndex = '1';
+    el.style.overflow = 'visible';
+    el.insertBefore(ground, el.firstChild);
+  }
+
+  function smartBounds(inputs) {
+    for (var i = 0; i < inputs.length; i++) {
+      var a = inputs[i];
+      var gap = Math.max(2, (a.bottom - a.top) * 0.25);
+      for (var j = 0; j < inputs.length; j++) {
+        if (i === j) continue;
+        var b = inputs[j];
+        var overlapY = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+        if (overlapY < 0.4 * Math.min(a.bottom - a.top, b.bottom - b.top)) continue;
+        if (b.left >= a.right - 1) a.growRight = Math.max(a.right, Math.min(a.growRight, b.left - gap));
+        else if (b.right <= a.left + 1) a.growLeft = Math.min(a.left, Math.max(a.growLeft, b.right + gap));
+      }
+      // Komşu yoksa da en çok yarım satır taşar (yanındaki çizilmemiş tuş simgesi korunur).
+      var slack = (a.bottom - a.top) * 0.5;
+      a.growRight = Math.min(a.growRight, a.right + slack);
+      a.growLeft = Math.max(a.growLeft, a.left - slack);
+    }
+  }
 
   function scaledBox(box, k) {
     if (!box || typeof box !== 'object') return box;
@@ -2345,7 +2414,12 @@
     var font = base * scale, avail = item.growRight - item.growLeft, width = natural * scale;
     var lines = [item.text], gap = coverHeight, j;
     function at(text) { return measure(text, font, index); }
-    if (width > avail + 0.5) {
+    if (SMART_LAYOUT && width > avail + 0.5) {
+      // Akıllı yerleşim: tek satırda kalır; önce daraltılır (en çok SMART_MIN_FONT), sonra gerekirse sınırına kadar.
+      font *= Math.max(SMART_MIN_FONT, avail / Math.max(1e-9, width));
+      width = at(item.text);
+      if (width > avail + 0.5) { font *= avail / width; width = at(item.text); }
+    } else if (width > avail + 0.5) {
       var words = exactWords(item.text);
       var widest = 0;
       for (j = 0; j < words.length; j++) widest = Math.max(widest, at(words[j]));
@@ -2631,6 +2705,7 @@
     var scale = pageSize().scale;
     var inputs = [];
     for (var i = 0; i < items.length; i++) inputs.push(exactInput(items[i], width, height));
+    if (SMART_LAYOUT) smartBounds(inputs);
     function measure(text, size, index) {
       probe.style.fontFamily = exactFamily(items[index]);
       probe.style.fontWeight = items[index].weight === 700 ? '700' : '400';
@@ -2640,6 +2715,17 @@
       return Math.ceil(pageRect(probe.getBoundingClientRect(), scale).width) + 1;
     }
     var placed = exactLayout(inputs, measure);
+    if (SMART_LAYOUT) {
+      // Tek satırlık komut yerine sığmadı (yazı çok küçüldü ya da satır kırıldı): kısa adıyla bir kez daha yerleşir.
+      var again = false;
+      for (var q = 0; q < inputs.length; q++) {
+        var natural = EXACT_FONT * inputs[q].line;
+        var cramped = placed[q] && (placed[q].lines.length > 1 || placed[q].fontSize < natural * 0.8);
+        var short = cramped && inputs[q].rows === 1 ? shortName(inputs[q].text) : null;
+        if (short) { inputs[q].text = short; items[q] = Object.assign ? Object.assign({}, items[q], { text: short }) : items[q]; again = true; }
+      }
+      if (again) placed = exactLayout(inputs, measure);
+    }
     host.removeChild(probe);
     var drawn = exactTwins(host, items, placed, width, height);
     for (var n = 0; n < items.length; n++) {
@@ -2659,12 +2745,14 @@
         el.style.boxShadow = '0 0 ' + feather + 'px ' + Math.max(1, Math.round(place.height * 0.18)) + 'px ' + source.bg;
       }
       if (mode === 'beside') el.style.textShadow = exactHalo(source.fg, place.fontSize);
+      if (SMART_LAYOUT && mode === 'cover') el.style.borderRadius = Math.round(place.height * 0.18) + 'px';
       if (mode === 'cover' && phoneColor(source.bg2) && (source.bgDir === 'h' || source.bgDir === 'v')) {
         var webkit = '-webkit-linear-gradient(' + (source.bgDir === 'h' ? 'left' : 'top') + ', ' + source.bg + ', ' + source.bg2 + ')';
         var standard = 'linear-gradient(' + (source.bgDir === 'h' ? 'to right' : 'to bottom') + ', ' + source.bg + ', ' + source.bg2 + ')';
         el.style.backgroundImage = webkit;
         el.style.backgroundImage = standard;
       }
+      if (SMART_LAYOUT && mode === 'cover') smartGround(el, place);
       el.style.color = source.fg;
       el.style.fontWeight = source.weight === 700 ? '700' : '400';
       el.style.fontFamily = exactFamily(source);
@@ -3429,6 +3517,7 @@
       $('subtitle-prev2-text').style.fontSize = previous + 'px';
     }
     if (PLACEMENTS[style.placement]) placement = style.placement;
+    if (typeof style.smart === 'boolean') SMART_LAYOUT = style.smart;
     if (typeof style.pictureScale === 'number' && style.pictureScale >= 900 && style.pictureScale <= 1100) PICTURE_SCALE = style.pictureScale / 1000;
     bandShape = style.backgroundShape === 'band';
     // "Ekran yazılarını altyazıdan ayır" (alanı göndermeyen eski bilgisayarda açık).

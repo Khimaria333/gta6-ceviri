@@ -77,6 +77,20 @@ class PackSweepTest {
     }
 
     @Test
+    fun glyphTrimNarrowsTheBoxToTheWords() {
+        val known: (String) -> Boolean = { PackKey.canon(it) in pack }
+        val words = listOf(TextWord("Settings", TextBox(0.70, 0.40, 0.78, 0.43)), TextWord("L3", TextBox(0.79, 0.40, 0.81, 0.43)))
+        val line = TextLine("Settings L3", TextBox(0.70, 0.40, 0.81, 0.43), words)
+        val trimmed = GlyphTrim.trim(line, known)
+        assertEquals("Settings", trimmed.text)
+        assertEquals(0.78, trimmed.box!!.right, 1e-9)
+        // Atılınca da pakette yoksa satıra dokunulmaz.
+        val other = TextLine("Pizza L3", TextBox(0.70, 0.40, 0.81, 0.43),
+            listOf(TextWord("Pizza", TextBox(0.70, 0.40, 0.78, 0.43)), TextWord("L3", TextBox(0.79, 0.40, 0.81, 0.43))))
+        assertTrue(GlyphTrim.trim(other, known) === other)
+    }
+
+    @Test
     fun gateAcceptsOnlyPackText() {
         PackGate.known = { PackKey.canon(it) in pack }
         try {
