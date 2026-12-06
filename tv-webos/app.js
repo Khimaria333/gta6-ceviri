@@ -3913,6 +3913,7 @@
     onEvent('style', applyStyle);
     onEvent('speech', function (data) { if (data.url && data.url.charAt(0) === '/' && data.url.charAt(1) !== '/') playSpeech(authenticatedUrl(server, data.url)); });
     onEvent('speech-stop', stopSpeech);
+    onEvent('radio', function (data) { showRadio(data.text, data.duration); });
   }
 
   // --- Bağlantı bekçisi ---
@@ -4191,7 +4192,23 @@
     } catch (e) { /* yok */ }
   }
 
-  function stopSpeech() {
+  // Vays Siti: polis telsizi satırı (sol üst). Yeni satır öncekinin yerini alır; süre dolunca gizlenir.
+var radioTimer = null;
+function showRadio(text, duration) {
+  var box = document.getElementById('radio');
+  var span = document.getElementById('radio-text');
+  if (!box || !span || typeof text !== 'string' || !text) return;
+  span.textContent = text;
+  box.classList.remove('hidden');
+  box.classList.remove('flash');
+  void box.offsetWidth;
+  box.classList.add('flash');
+  if (radioTimer) clearTimeout(radioTimer);
+  var ms = typeof duration === 'number' && duration > 0 ? Math.min(duration, 12000) : 5000;
+  radioTimer = setTimeout(function () { box.classList.add('hidden'); radioTimer = null; }, ms);
+}
+
+function stopSpeech() {
     speechToken++;
     if (speechRequest) {
       var request = speechRequest;

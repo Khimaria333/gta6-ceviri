@@ -33,3 +33,19 @@ target_compile_options(couchsubs-jni PRIVATE -Wall)
 # 16 KB sayfa boyutlu cihazlar (Android 15+, Play şartı): LOAD segmentleri 16 KB hizalı. chiaki-ng ve OpenSSL bu
 # kütüphaneye durağan bağlandığı için hizayı yalnız buradaki bağlama belirler.
 target_link_options(couchsubs-jni PRIVATE "-Wl,-z,max-page-size=16384" "-Wl,-z,common-page-size=16384")
+
+# Vays Siti: polis telsizi konuşma tanıma (whisper.cpp, yalnız işlemci, durağan ggml). Ayrı kütüphane: yalnız telsiz açıkken
+# yüklenir.
+set(WHISPER_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../third-party/whisper.cpp" CACHE PATH "whisper.cpp kaynakları")
+foreach(off WHISPER_BUILD_TESTS WHISPER_BUILD_EXAMPLES WHISPER_BUILD_SERVER WHISPER_CURL WHISPER_SDL2 GGML_OPENMP GGML_NATIVE
+		GGML_VULKAN GGML_OPENCL GGML_BUILD_TESTS GGML_BUILD_EXAMPLES WHISPER_ALL_WARNINGS)
+	set(${off} OFF CACHE BOOL "" FORCE)
+endforeach()
+if(ANDROID_ABI STREQUAL "arm64-v8a")
+	set(GGML_CPU_ARM_ARCH "armv8.2-a+fp16" CACHE STRING "" FORCE)
+endif()
+add_subdirectory("${WHISPER_SOURCE_DIR}" whisper EXCLUDE_FROM_ALL)
+add_library(vays-whisper SHARED whisper-jni.c)
+target_link_libraries(vays-whisper PRIVATE whisper log)
+set_target_properties(vays-whisper PROPERTIES C_VISIBILITY_PRESET hidden)
+target_link_options(vays-whisper PRIVATE "-Wl,-z,max-page-size=16384" "-Wl,-z,common-page-size=16384" "-Wl,--exclude-libs,ALL")

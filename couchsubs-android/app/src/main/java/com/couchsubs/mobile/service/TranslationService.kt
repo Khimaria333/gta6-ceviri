@@ -254,6 +254,11 @@ class TranslationService : Service() {
         /** Çeviri sürerken açık altyazı sunucusu ("TV'de test et" için). */
         @Volatile private var liveServer: SubtitleServer? = null
 
+        /** Vays Siti: polis telsizi satırını bağlı TV'ye gönderir (oturum yoksa bir şey yapmaz). */
+        fun sendRadio(text: String, durationMs: Int) {
+            liveServer?.sendRadio(text, durationMs)
+        }
+
         /**
          * Deneme altyazısı (iPhone'daki "Deneme altyazısı gönder"): TV'de ya da telefon ekranında yazının nasıl
          * göründüğü. Çeviri çalışmıyorsa (TV bağlı değil) false.

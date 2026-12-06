@@ -28,6 +28,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             style.update(SCENE.get('style', {})); style.update(EXTRA)
             event('style', style); time.sleep(0.3)
             event('screen', {'items': SCENE['items'], 'duration': 600000})
+            if SCENE.get('radio'): time.sleep(0.2); event('radio', {'text': SCENE['radio'], 'duration': 600000})
             try:
                 while True: time.sleep(1); self.wfile.write(b': ping\n\n'); self.wfile.flush()
             except Exception: return

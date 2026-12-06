@@ -906,6 +906,11 @@ class SubtitleServer(
         broadcast(frame("speech", mapOf("duration" to durationMs, "url" to path)))
     }
 
+    /** Vays Siti: polis telsizinden duyulan satırın Türkçesi (TV'de sol üstte 🚓 ile, ana altyazıdan ayrı). */
+    fun sendRadio(text: String, durationMs: Int) {
+        broadcast(frame("radio", mapOf("duration" to durationMs, "text" to text)))
+    }
+
     /** TV'de çalan dublajı durdurur (yeni altyazı, oturum sonu). */
     fun stopSpeech() {
         broadcast(frame("speech-stop", emptyMap()))

@@ -1,3 +1,6 @@
 [submodule "third-party/chiaki-ng"]
 	path = third-party/chiaki-ng
 	url = https://github.com/chiaki-ng/chiaki-ng.git
+[submodule "third-party/whisper.cpp"]
+	path = third-party/whisper.cpp
+	url = https://github.com/ggml-org/whisper.cpp.git

@@ -77,7 +77,7 @@ android {
             externalNativeBuild {
                 cmake {
                     // Yalnız kendi kütüphanemiz derlenir; chiaki-ng'nin eski Android uygulaması (chiaki-jni) derlenmez.
-                    targets 'couchsubs-jni'
+                    targets 'couchsubs-jni', 'vays-whisper'
                     // 16 KB sayfa boyutu (Play şartı): NDK 27 varsayılanı 4 KB; LOAD segmentleri 16 KB hizalanır.
                     arguments "-DPYTHON_EXECUTABLE=${python}", "-DPython3_EXECUTABLE=${python}", '-DANDROID_STL=c++_static',
                         '-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON'

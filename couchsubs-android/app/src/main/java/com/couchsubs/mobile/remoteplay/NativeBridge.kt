@@ -29,6 +29,12 @@ fun interface NativeSessionListener {
  * Çözülen kareler çözücünün çıkış iş parçacığından gelir: [buffer] Y düzlemidir ve yalnız çağrı süresince geçerlidir.
  * Çağrı kısa sürmeli (kopyala ve dön); bu sürede çözücü yeni kare vermez.
  */
+/** Vays Siti: PS5 sesi (Opus paketleri). Çağrılar libchiaki'nin iş parçacığından gelir; kısa tutulmalı. */
+interface NativeAudioListener {
+    fun onAudioHeader(channels: Int, rate: Int, frameSize: Int)
+    fun onAudioFrame(opus: ByteArray)
+}
+
 fun interface NativeFrameListener {
     /** [chroma]: [buffer]'da Y düzleminin ardından yarım çözünürlüklü U ve V düzlemleri de var ([ChromaPlanes]). */
     fun onFrame(buffer: ByteBuffer, width: Int, height: Int, rowStride: Int, colorFormat: Int, chroma: Boolean)
@@ -85,4 +91,8 @@ object NativeBridge {
     @JvmStatic external fun sessionSetLoginPin(ptr: Long, pin: ByteArray): Int
     @JvmStatic external fun sessionErrors(ptr: Long): String?
     @JvmStatic external fun sessionFrames(ptr: Long): Long
+    /** Vays Siti: ses dinleyicisi (null kaldırır). */
+    @JvmStatic external fun setAudioListener(listener: NativeAudioListener?)
+    /** Vays Siti: sonraki oturum PS5 sesini de alsın mı (oturum başlarken okunur). */
+    @JvmStatic external fun setAudioWanted(wanted: Boolean)
 }

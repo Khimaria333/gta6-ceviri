@@ -606,6 +606,11 @@ class AppSettings(context: Context) : AreaStore {
      * ayarla"sı ya da TV'nin resim boyu HDMI resmini küçültüp büyütür; çeviri kutuları buna göre ölçeklenir.
      */
     /** Vays Siti: akıllı yerleşim açık mı (Ayarlar › Türkçenin Yeri). Kapatınca 1.0.8 görünümüne döner. */
+    /** Vays Siti: polis telsizi çevirisi (konuşma tanıma; varsayılan kapalı, pil harcar). */
+    var policeRadio: Boolean
+        get() = prefs.getBoolean("vaysPoliceRadio", false)
+        set(value) = prefs.edit().putBoolean("vaysPoliceRadio", value).apply()
+
     var smartLayout: Boolean
         get() = prefs.getBoolean("vaysSmartLayout", true)
         set(value) = prefs.edit().putBoolean("vaysSmartLayout", value).apply()

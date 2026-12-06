@@ -51,11 +51,17 @@ async def scene_run(browser, path, port):
         await page.goto('http://127.0.0.1:%d/index.html' % port)
         await page.wait_for_timeout(2500)
         # Durum paneli gibi TV arayüzü gizlenir; arka plan sahnenin zeminidir; simge alanları beyaz halkayla gösterilir.
-        await page.add_style_tag(content='body > *:not(#screen):not(#regions){visibility:hidden !important} html,body{background:%s !important}' % scene.get('backdrop', '#222'))
+        await page.add_style_tag(content='body > *:not(#screen):not(#regions):not(#radio){visibility:hidden !important} html,body{background:%s !important}' % scene.get('backdrop', '#222'))
         await page.evaluate("""(icons) => icons.forEach(ic => { const d = document.createElement('div');
             d.style.cssText = 'position:fixed;border:3px solid #fff;border-radius:50%;z-index:-2;left:' + ic[0]*innerWidth + 'px;top:' + ic[1]*innerHeight + 'px;width:' + (ic[2]-ic[0])*innerWidth + 'px;height:' + (ic[3]-ic[1])*innerHeight + 'px';
             document.body.appendChild(d); })""", scene.get('icons', []))
         result = await page.evaluate(CHECK, scene)
+        if scene.get('radio'):
+            r = await page.evaluate('''() => { const e = document.getElementById('radio'); const b = e.getBoundingClientRect();
+                return {shown: !e.classList.contains('hidden'), text: document.getElementById('radio-text').textContent,
+                    l: b.left / innerWidth, t: b.top / innerHeight, r: b.right / innerWidth, b: b.bottom / innerHeight}; }''')
+            if not r['shown'] or r['text'] != scene['radio']: result['problems'].append('telsiz satırı görünmüyor')
+            elif r['r'] > 0.45 or r['b'] > 0.3 or r['l'] < 0 or r['t'] < 0: result['problems'].append('telsiz satırı sol üst dışına taştı %s' % r)
         await page.screenshot(path=str(OUT / (path.stem + '.png')))
         await page.close()
         result['problems'] += ['sayfa hatası: ' + e for e in errors]

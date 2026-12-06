@@ -496,6 +496,7 @@ private fun ReadingPage(onOpen: (SettingsPageId) -> Unit) {
         settings.selectAreaPreset(com.couchsubs.mobile.core.AreaPreset.BOTTOM)
         resets++
     }
+    PoliceRadioTile()
     var screenText by remember { mutableStateOf(settings.screenTextChoice) }
     var buttonPrompts by remember { mutableStateOf(settings.translatesButtonPrompts) }
     var phone by remember { mutableStateOf(settings.gamePhoneChoice) }
@@ -1288,5 +1289,45 @@ fun HdmiInputScreen(onDone: () -> Unit) {
             selected?.let { Text(stringResource(R.string.hdmi_saved, it), style = Tokens.Type.caption, color = Tokens.Color.secondary) }
             Text(stringResource(R.string.hdmi_note), style = Tokens.Type.caption, color = Tokens.Color.secondary)
         }
+    }
+}
+
+// MARK: Vays Siti: polis telsizi
+
+@Composable
+private fun PoliceRadioTile() {
+    val settings = Services.settings
+    val context = com.couchsubs.mobile.Services.appContext
+    var on by remember { mutableStateOf(settings.policeRadio) }
+    var ready by remember { mutableStateOf(com.couchsubs.mobile.radio.RadioModel.ready(context)) }
+    var progress by remember { mutableStateOf<Int?>(null) }
+    var failed by remember { mutableStateOf(false) }
+    fun fetch() {
+        if (progress != null) return
+        failed = false
+        progress = 0
+        Thread({
+            val ok = runCatching { com.couchsubs.mobile.radio.RadioModel.download(context) { p -> progress = p } }.isSuccess
+            ready = com.couchsubs.mobile.radio.RadioModel.ready(context)
+            failed = !ok
+            progress = null
+        }, "Vays model indirme").apply { isDaemon = true }.start()
+    }
+    SwitchRow("🚓 Polis telsizi çevirisi",
+        "Oyunun altyazı vermediği polis telsizini telefon dinler, Türkçesini TV'de sol üstte gösterir. Tamamen telefonda çalışır, ücretsizdir; açıkken pil biraz daha hızlı biter. Açıp kapattıktan sonra PS5 bağlantısı yeniden kurulunca etkinleşir.",
+        on) {
+        on = it
+        settings.policeRadio = it
+        if (it && !ready) fetch()
+    }
+    if (on || progress != null) {
+        val p = progress
+        Caption(when {
+            p != null -> "Konuşma tanıma modeli indiriliyor: %$p (yaklaşık 60 MB, bir kez; Wi-Fi önerilir)"
+            failed -> "Model indirilemedi. İnternet bağlantısını kontrol edip yeniden dene."
+            ready -> "Konuşma tanıma modeli hazır."
+            else -> "Konuşma tanıma modeli gerekli (yaklaşık 60 MB, bir kez)."
+        })
+        if (p == null && !ready) SecondaryButton(if (failed) "Yeniden dene" else "Modeli indir") { fetch() }
     }
 }

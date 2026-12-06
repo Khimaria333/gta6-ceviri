@@ -103,6 +103,8 @@ object Services {
     /** Dublaj hiç kullanılmadıysa ses motoru kurulmaz (oturum sonunda durdurmak için kurulmasın). */
     val dubberIfCreated: com.couchsubs.mobile.service.PhoneDubber? get() = if (dubberHolder.isInitialized()) dubber else null
     private lateinit var application: Application
+    /** Vays Siti: uygulama bağlamı (polis telsizi modeli ve paketi). */
+    val appContext: Context get() = application
 
     fun init(app: Application) {
         application = app

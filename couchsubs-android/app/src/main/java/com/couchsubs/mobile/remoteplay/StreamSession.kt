@@ -835,6 +835,9 @@ class StreamSession(
         if (swapDecoder) Backend.breadcrumb("PS5: önceki oturumda görüntü gelmedi; öbür çözücü türüyle deneniyor")
         // Bağlantı sık koptuysa 720p (yerel taraf yüksekliğe göre 720p ön ayarını seçer).
         val low = quality.lowered && height > 720
+        // Vays Siti: polis telsizi açıksa PS5'ten ses de istenir (yalnız PS5; ses telefonda çalınmaz).
+        val radio = c.kind == ConsoleKind.PS5 && runCatching { com.couchsubs.mobile.radio.PoliceRadio.prepare() }.getOrDefault(false)
+        if (!radio) runCatching { NativeBridge.setAudioWanted(false) }
         val ptr = NativeBridge.sessionStart(c.host, c.registKey, c.morning, accountId, if (low) 1280 else width,
             if (low) 720 else height, c.kind == ConsoleKind.PS5, frames,
             swapDecoder, listener, outcome)

@@ -69,6 +69,7 @@ jobs:
         run: |
           git submodule update --init --depth 1 third-party/chiaki-ng
           git -C third-party/chiaki-ng submodule update --init --depth 1 third-party/nanopb third-party/jerasure third-party/gf-complete third-party/curl
+          git submodule update --init --depth 1 third-party/whisper.cpp
       - uses: actions/setup-java@v4
         with:
           distribution: temurin

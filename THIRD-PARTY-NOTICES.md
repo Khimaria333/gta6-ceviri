@@ -307,3 +307,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## whisper.cpp (polis telsizi konuşma tanıma)
+
+third-party/whisper.cpp — MIT Lisansı, Copyright (c) 2023-2026 The ggml authors. Telefona indirilen model
+(ggml-base.en-q5_1.bin, Hugging Face ggerganov/whisper.cpp) OpenAI Whisper ağırlıklarından türetilmiştir — MIT Lisansı,
+Copyright (c) 2022 OpenAI.

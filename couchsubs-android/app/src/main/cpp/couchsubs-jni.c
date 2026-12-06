@@ -17,6 +17,8 @@
 #include <chiaki/time.h>
 
 #include <arpa/inet.h>
+#include <pthread.h>
+#include <stdbool.h>
 #include <netinet/in.h>
 #include <pthread.h>
 #include <stdio.h>
@@ -33,6 +35,14 @@
 #define MAX_CONSOLES 32
 
 static JavaVM *global_vm;
+
+/* Vays Siti: PS5 sesi (polis telsizi çevirisi). Ses yalnız Kotlin istediyse (setAudioWanted) oturum başlarken açılır; Opus
+ * paketleri olduğu gibi dinleyiciye (onAudioHeader/onAudioFrame) gider, çözme Kotlin'de MediaCodec'le yapılır. */
+static pthread_mutex_t audio_lock = PTHREAD_MUTEX_INITIALIZER;
+static jobject audio_listener;
+static jmethodID audio_on_header;
+static jmethodID audio_on_frame;
+static volatile bool audio_wanted;
 
 JNIEXPORT jint JNI_OnLoad(JavaVM *vm, void *reserved)
 {
@@ -565,6 +575,62 @@ static void cs_session_event(ChiakiEvent *event, void *user)
  * ctrl iş parçacığı bu geri çağrıyı koşulsuz çağırır (ctrl.c: displaya/displayb iletileri ve ctrl yanıtı). Atanmazsa
  * NULL işlev çağrılır ve uygulama SIGSEGV ile kapanır (Crashlytics: ctrl_thread_func, ctrl.c:995/1005). Altyazı için
  * yapılacak bir şey yok: yalnız günlüğe yazılır, akış sürer. */
+static JNIEnv *cs_audio_env(bool *attached)
+{
+	JNIEnv *env = NULL;
+	*attached = false;
+	if((*global_vm)->GetEnv(global_vm, (void **)&env, JNI_VERSION_1_6) != JNI_OK)
+	{
+		if((*global_vm)->AttachCurrentThread(global_vm, &env, NULL) != JNI_OK)
+			return NULL;
+		*attached = true;
+	}
+	return env;
+}
+
+static void cs_audio_header(ChiakiAudioHeader *header, void *user)
+{
+	(void)user;
+	pthread_mutex_lock(&audio_lock);
+	if(audio_listener)
+	{
+		bool attached;
+		JNIEnv *env = cs_audio_env(&attached);
+		if(env)
+		{
+			(*env)->CallVoidMethod(env, audio_listener, audio_on_header, (jint)header->channels, (jint)header->rate,
+					(jint)header->frame_size);
+			if((*env)->ExceptionCheck(env)) (*env)->ExceptionClear(env);
+			if(attached) (*global_vm)->DetachCurrentThread(global_vm);
+		}
+	}
+	pthread_mutex_unlock(&audio_lock);
+}
+
+static void cs_audio_frame(uint8_t *buf, size_t buf_size, void *user)
+{
+	(void)user;
+	pthread_mutex_lock(&audio_lock);
+	if(audio_listener && buf_size > 0 && buf_size < 4096)
+	{
+		bool attached;
+		JNIEnv *env = cs_audio_env(&attached);
+		if(env)
+		{
+			jbyteArray data = (*env)->NewByteArray(env, (jsize)buf_size);
+			if(data)
+			{
+				(*env)->SetByteArrayRegion(env, data, 0, (jsize)buf_size, (const jbyte *)buf);
+				(*env)->CallVoidMethod(env, audio_listener, audio_on_frame, data);
+				if((*env)->ExceptionCheck(env)) (*env)->ExceptionClear(env);
+				(*env)->DeleteLocalRef(env, data);
+			}
+			if(attached) (*global_vm)->DetachCurrentThread(global_vm);
+		}
+	}
+	pthread_mutex_unlock(&audio_lock);
+}
+
 static void cs_session_cant_display(void *user, bool cant_display)
 {
 	cs_session *session = user;
@@ -624,7 +690,7 @@ JNIEXPORT jlong JNICALL JNI_FCN(sessionStart)(JNIEnv *env, jclass cls, jstring h
 	info.video_profile_auto_downgrade = true;
 	info.enable_keyboard = false;
 	info.enable_dualsense = false;
-	info.audio_video_disabled = CHIAKI_AUDIO_DISABLED;
+	info.audio_video_disabled = audio_wanted ? CHIAKI_NONE_DISABLED : CHIAKI_AUDIO_DISABLED;
 	info.auto_regist = false;
 	info.holepunch_session = NULL;
 	info.rudp_sock = NULL;
@@ -645,6 +711,11 @@ JNIEXPORT jlong JNICALL JNI_FCN(sessionStart)(JNIEnv *env, jclass cls, jstring h
 	chiaki_session_set_video_sample_cb(&session->session, couchsubs_video_decoder_video_sample, &session->decoder);
 	ChiakiCtrlDisplaySink display_sink = { .user = session, .cantdisplay_cb = cs_session_cant_display };
 	chiaki_session_ctrl_set_display_sink(&session->session, &display_sink);
+	if(audio_wanted)
+	{
+		ChiakiAudioSink audio_sink = { .user = session, .header_cb = cs_audio_header, .frame_cb = cs_audio_frame };
+		chiaki_session_set_audio_sink(&session->session, &audio_sink);
+	}
 	err = chiaki_session_start(&session->session);
 	if(err != CHIAKI_ERR_SUCCESS)
 	{
@@ -703,4 +774,35 @@ JNIEXPORT jlong JNICALL JNI_FCN(sessionFrames)(JNIEnv *env, jclass cls, jlong pt
 	(void)env; (void)cls;
 	cs_session *session = (cs_session *)(intptr_t)ptr;
 	return session ? (jlong)atomic_load(&session->decoder.frames_out) : 0;
+}
+
+/* Vays Siti: ses dinleyicisi (null: kaldırılır). listener.onAudioHeader(channels, rate, frameSize) ve
+ * listener.onAudioFrame(opus) libchiaki'nin iş parçacığından çağrılır. */
+JNIEXPORT void JNICALL JNI_FCN(setAudioListener)(JNIEnv *env, jclass cls, jobject listener)
+{
+	(void)cls;
+	pthread_mutex_lock(&audio_lock);
+	if(audio_listener)
+	{
+		(*env)->DeleteGlobalRef(env, audio_listener);
+		audio_listener = NULL;
+	}
+	if(listener)
+	{
+		jclass type = (*env)->GetObjectClass(env, listener);
+		audio_on_header = (*env)->GetMethodID(env, type, "onAudioHeader", "(III)V");
+		audio_on_frame = (*env)->GetMethodID(env, type, "onAudioFrame", "([B)V");
+		if(audio_on_header && audio_on_frame)
+			audio_listener = (*env)->NewGlobalRef(env, listener);
+		else if((*env)->ExceptionCheck(env))
+			(*env)->ExceptionClear(env);
+	}
+	pthread_mutex_unlock(&audio_lock);
+}
+
+/* Vays Siti: sonraki oturum sesi de alsın mı (oturum başlarken okunur). */
+JNIEXPORT void JNICALL JNI_FCN(setAudioWanted)(JNIEnv *env, jclass cls, jboolean wanted)
+{
+	(void)env; (void)cls;
+	audio_wanted = wanted == JNI_TRUE;
 }
