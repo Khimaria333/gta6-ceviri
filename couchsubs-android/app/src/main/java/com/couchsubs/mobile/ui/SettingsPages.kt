@@ -1302,40 +1302,43 @@ private fun PoliceRadioTile() {
             progress = null
         }, "Vays model indirme").apply { isDaemon = true }.start()
     }
-    SwitchRow("🚓 Polis telsizi çevirisi",
-        "Oyunun altyazı vermediği polis telsizini telefon dinler, Türkçesini TV'de sol üstte gösterir. Tamamen telefonda çalışır, ücretsizdir; açıkken pil biraz daha hızlı biter. Açıp kapattıktan sonra PS5 bağlantısı yeniden kurulunca etkinleşir.",
-        on) {
-        on = it
-        settings.policeRadio = it
-        if (it && !ready) fetch()
-    }
-    if (on || progress != null) {
-        val p = progress
-        Caption(when {
-            p != null -> "Konuşma tanıma modeli indiriliyor: %$p (yaklaşık 60 MB, bir kez; Wi-Fi önerilir)"
-            failed -> "Model indirilemedi. İnternet bağlantısını kontrol edip yeniden dene."
-            ready -> "Konuşma tanıma modeli hazır."
-            else -> "Konuşma tanıma modeli gerekli (yaklaşık 60 MB, bir kez)."
-        })
-        if (p == null && !ready) SecondaryButton(if (failed) "Yeniden dene" else "Modeli indir") { fetch() }
-        var debug by remember { mutableStateOf(settings.policeRadioDebug) }
-        SwitchRow("Telsiz tanı modu", "Telefonun duyduğu her şeyi (eşleşmese de) TV'de sol üstte 👂 ile gösterir. Sorun ararken aç, sonra kapat.",
-            debug) { debug = it; settings.policeRadioDebug = it }
-        var status by remember { mutableStateOf(com.couchsubs.mobile.radio.PoliceRadio.status()) }
+    Tile(Modifier.fillMaxWidth(), spacing = Tokens.Space.unit) {
+        SectionTitle("Polis telsizi")
+        SwitchRow("🚓 Polis telsizi çevirisi",
+            "Oyunun altyazı vermediği polis telsizini telefon dinler, Türkçesini TV'de sol üstte gösterir. Tamamen telefonda çalışır, ücretsizdir; açıkken pil biraz daha hızlı biter. Açıp kapattıktan sonra PS5 bağlantısı yeniden kurulunca etkinleşir.",
+            on) {
+            on = it
+            settings.policeRadio = it
+            if (it && !ready) fetch()
+        }
+        if (on || progress != null) {
+            val p = progress
+            Caption(when {
+                p != null -> "Konuşma tanıma modeli indiriliyor: %$p (yaklaşık 60 MB, bir kez; Wi-Fi önerilir)"
+                failed -> "Model indirilemedi. İnternet bağlantısını kontrol edip yeniden dene."
+                ready -> "Konuşma tanıma modeli hazır."
+                else -> "Konuşma tanıma modeli gerekli (yaklaşık 60 MB, bir kez)."
+            })
+            if (p == null && !ready) SecondaryButton(if (failed) "Yeniden dene" else "Modeli indir") { fetch() }
+            var debug by remember { mutableStateOf(settings.policeRadioDebug) }
+            SwitchRow("Telsiz tanı modu", "Telefonun duyduğu her şeyi (eşleşmese de) TV'de sol üstte 👂 ile gösterir. Sorun ararken aç, sonra kapat.",
+                debug) { debug = it; settings.policeRadioDebug = it }
+            var status by remember { mutableStateOf(com.couchsubs.mobile.radio.PoliceRadio.status()) }
+            androidx.compose.runtime.LaunchedEffect(Unit) {
+                while (true) {
+                    status = com.couchsubs.mobile.radio.PoliceRadio.status()
+                    kotlinx.coroutines.delay(1000)
+                }
+            }
+            Caption(status)
+        }
+        var videoLine by remember { mutableStateOf(com.couchsubs.mobile.remoteplay.VideoDiag.line()) }
         androidx.compose.runtime.LaunchedEffect(Unit) {
             while (true) {
-                status = com.couchsubs.mobile.radio.PoliceRadio.status()
+                videoLine = com.couchsubs.mobile.remoteplay.VideoDiag.line()
                 kotlinx.coroutines.delay(1000)
             }
         }
-        Caption(status)
+        Caption(videoLine)
     }
-    var videoLine by remember { mutableStateOf(com.couchsubs.mobile.remoteplay.VideoDiag.line()) }
-    androidx.compose.runtime.LaunchedEffect(Unit) {
-        while (true) {
-            videoLine = com.couchsubs.mobile.remoteplay.VideoDiag.line()
-            kotlinx.coroutines.delay(1000)
-        }
-    }
-    Caption(videoLine)
 }
