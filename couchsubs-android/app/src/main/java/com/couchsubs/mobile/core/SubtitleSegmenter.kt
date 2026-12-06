@@ -214,8 +214,19 @@ object PackLookup {
             near?.also { lastPack = it.packId }?.text
         }
         val found = match(text, nearest) { line -> library.findWithPack(line)?.also { lastPack = it.packId }?.text }
-        return found?.copy(packId = lastPack)
+        if (found != null) return found.copy(packId = lastPack)
+        // Vays Siti: sondaki sayı eki ("Recalibrated (22%)", "Mission 3/5") yüzünden paketle eşleşmeyen satır: gövdesi
+        // aranır, ek Türkçe biçimiyle (% başa) geri eklenir. Aynı yazı ekranın her yerinde aynı çevrilir.
+        val tail = NUMBER_TAIL.find(text.trim()) ?: return null
+        val body = text.trim().substring(0, tail.range.first).trim()
+        if (body.count { it.isLetter() } < 3) return null
+        val core = match(body, nearest) { line -> library.findWithPack(line)?.also { lastPack = it.packId }?.text } ?: return null
+        val suffix = tail.value.trim().replace(Regex("(\\d+)\\s*%"), "%$1")
+        return core.copy(text = core.text + " " + suffix, packId = lastPack)
     }
+
+    /** Satır sonundaki sayı eki: "(22%)", "22%", "(3/5)", "x2". */
+    private val NUMBER_TAIL = Regex("""\s*(\(\s*\d+([.,]\d+)?\s*%?\s*\)|\d+([.,]\d+)?\s*%|\(\s*\d+\s*/\s*\d+\s*\)|[xX]\d+)$""")
 
     /**
      * [find]: tek bir metnin (tamamının) paketteki Türkçesi. [nearest]: tam anahtar yoksa en benzer satırın Türkçesi
