@@ -481,7 +481,7 @@ class AppSettings(context: Context) : AreaStore {
      * kayıtlarda yoktur (false). Mac/iPhone settingsLayoutNoticeSeen, Windows SettingsLayoutNoticeSeen.
      */
     var settingsLayoutNoticeSeen: Boolean
-        get() = prefs.getBoolean("settingsLayoutNoticeSeen", false)
+        get() = prefs.getBoolean("settingsLayoutNoticeSeen", true)
         set(value) = prefs.edit().putBoolean("settingsLayoutNoticeSeen", value).apply()
 
     /**

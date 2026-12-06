@@ -17,6 +17,7 @@ class PackSweep(private val known: (String) -> Boolean, private val clock: () ->
     companion object {
         /** İki tarama arası (bütün kare okuması ~60–120 ms; altyazı okumasını aksatmasın). */
         const val INTERVAL_MS = 500L
+        const val FAST_LETTERS = 16
         /** Görünmeyen yazının alanı bu kadar sonra bırakılır. */
         const val GONE_MS = 1500L
         /** Alanın yazının çevresine payı (karenin oranı). */
@@ -68,7 +69,12 @@ class PackSweep(private val known: (String) -> Boolean, private val clock: () ->
         }
     }
 
-    private class Track(val id: String, val key: String, var box: TextBox, var sightings: Int, var lastSeen: Long)
+    private class Track(val id: String, val key: String, var box: TextBox, var sightings: Int, var lastSeen: Long) {
+        /** Vays Siti: uzun yazı (en az [FAST_LETTERS] harf) pakette birebir bulunduysa ilk görüşte gösterilir: okuma hatası
+         *  uzun bir cümleyi pakettekiyle tesadüfen eşleştiremez. Kısa yazılar ("Map") yine iki kez görülmeyi bekler. */
+        val fast = key.count { it.isLetter() } >= FAST_LETTERS
+        val shown get() = sightings >= 2 || fast
+    }
 
     private val tracks = mutableListOf<Track>()
     private var counter = 0
@@ -80,7 +86,7 @@ class PackSweep(private val known: (String) -> Boolean, private val clock: () ->
     /** Şu an önerilen alanlar (en az iki kez görülmüş yazılar). */
     @get:Synchronized
     val areas: List<ExtraArea>
-        get() = tracks.filter { it.sightings >= 2 }.take(MAX_AREAS).map { area(it) }
+        get() = tracks.filter { it.shown }.take(MAX_AREAS).map { area(it) }
 
     @Synchronized
     fun reset() {
@@ -106,7 +112,7 @@ class PackSweep(private val known: (String) -> Boolean, private val clock: () ->
                 tracks.add(Track(ID_PREFIX + (counter++), key, box, 1, now))
             }
         }
-        tracks.removeAll { now - it.lastSeen > GONE_MS || (it.sightings < 2 && it.lastSeen != now) }
+        tracks.removeAll { now - it.lastSeen > GONE_MS || (!it.shown && it.lastSeen != now) }
         return areas
     }
 

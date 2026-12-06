@@ -222,15 +222,12 @@ internal fun AboutDialog(onDismiss: () -> Unit) {
         title = { Text("Vays Siti ${BuildConfig.VERSION_NAME}") },
         text = {
             Column(verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(Tokens.Space.inline)) {
-                Text("© 2026 Enmera", style = Tokens.Type.caption, color = Tokens.Color.secondary)
+                Text("© 2026 Cengiz Şenay", style = Tokens.Type.caption, color = Tokens.Color.secondary)
                 Text(stringResource(R.string.about_body), style = Tokens.Type.body, color = Tokens.Color.secondary)
                 // Uygulamanın günlükleri tek dosyada, kişisel veri maskelenmiş (iPhone'da da aynı; masaüstünde "Günlük
                 // dosyasını göster").
                 androidx.compose.material3.OutlinedButton({ shareLogs(context) }) { Text(stringResource(R.string.share_logs)) }
                 Text(stringResource(R.string.share_logs_note), style = Tokens.Type.caption, color = Tokens.Color.secondary)
-                // GitHub hesabı olmayan için: günlük sunucuya gider, karşılığında kısa kod (iPhone'da da aynı; masaüstünde
-                // Günlüğü Kopyala'nın yanında "Günlüğü Gönder").
-                androidx.compose.material3.OutlinedButton({ sendingLog = true }) { Text(stringResource(R.string.log_send)) }
             }
         },
         confirmButton = {

@@ -181,7 +181,7 @@ fun MainScreen(
         ready.takeIf { com.couchsubs.mobile.promo.PromoPolicy.shouldShow(it.popup, record, System.currentTimeMillis(), moment) }
     }
     // Paket karosundaki kapak yığını: kurulu paketlerin ilk üçü, yoksa uygulamayla gelen ilk üç oyun (iPhone ile aynı).
-    var coverTitles by remember { mutableStateOf(listOf("Grand Theft Auto V", "Red Dead Redemption 2", "Mafia")) }
+    var coverTitles by remember { mutableStateOf(listOf("Grand Theft Auto VI")) }
     LaunchedEffect(Unit) {
         val shelf = withContext(Dispatchers.IO) {
             // Yalnız kurulu paketler gerekiyor: sunucu listesi beklenmez, liste önbellekten gelir (#1465).

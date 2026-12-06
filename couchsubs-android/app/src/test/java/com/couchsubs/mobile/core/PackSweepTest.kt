@@ -8,7 +8,7 @@ import org.junit.Test
 
 /** Vays Siti: bütün karede paketteki yazıların alan olması ([PackSweep]). */
 class PackSweepTest {
-    private val pack = setOf("Go to the motel.", "Lose the cops.", "Map", "Settings", "Better hope one of you is a good shot.")
+    private val pack = setOf("Go to the motel.", "Hold the button to open the map.", "Lose the cops.", "Map", "Settings", "Better hope one of you is a good shot.")
         .map { PackKey.canon(it) }.toSet()
     private var now = 0L
     private fun sweep() = PackSweep({ PackKey.canon(it) in pack }, { now })
@@ -26,6 +26,12 @@ class PackSweepTest {
         assertEquals(1, areas.size)
         assertTrue(areas[0].auto)
         assertTrue(areas[0].region.top < 0.88 && areas[0].region.bottom > 0.91)
+    }
+
+    @Test
+    fun longKnownTextIsShownAtOnce() {
+        val sweep = sweep()
+        assertEquals(1, sweep.update(listOf(line("Hold the button to open the map.", 0.30, 0.10, 0.4)), emptyList()).size)
     }
 
     @Test

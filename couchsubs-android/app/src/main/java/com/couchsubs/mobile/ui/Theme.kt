@@ -106,12 +106,9 @@ object Tokens {
     var appearance by mutableStateOf(com.couchsubs.mobile.settings.AppAppearance.DARK)
     var systemDark by mutableStateOf(true)
     var forceDark by mutableStateOf(false)
+    /** Vays Siti: tek görünüm, koyu neon (logo renkleri). */
     val dark: Boolean
-        get() = forceDark || when (appearance) {
-            com.couchsubs.mobile.settings.AppAppearance.DARK -> true
-            com.couchsubs.mobile.settings.AppAppearance.LIGHT -> false
-            com.couchsubs.mobile.settings.AppAppearance.SYSTEM -> systemDark
-        }
+        get() = true
 
     /** Geçiş animasyonları (Ayarlar › Temel): kapalıyken yalnız kısa solma kullanılır; sürekli animasyon yok. */
     var transitionAnimations by mutableStateOf(true)
@@ -395,6 +392,15 @@ val LocalAmbient = compositionLocalOf { false }
 @Composable
 fun ScreenBackground(ambient: Boolean = LocalAmbient.current, content: @Composable BoxScope.() -> Unit) {
     Box(Modifier.fillMaxSize().background(Tokens.Color.bg)) {
+        // Vays Siti: her ekranda üstten çok hafif mor-pembe neon ışığı (durağan; ana ekranlarda ortam ışığı da var).
+        val plum = Tokens.Color.plum
+        val pink = Tokens.Color.accent
+        Box(Modifier.fillMaxSize().drawBehind {
+            drawRect(Brush.radialGradient(listOf(plum.copy(alpha = 0.16f), Color.Transparent),
+                center = Offset(size.width * 0.15f, 0f), radius = size.width * 0.9f))
+            drawRect(Brush.radialGradient(listOf(pink.copy(alpha = 0.10f), Color.Transparent),
+                center = Offset(size.width * 0.95f, size.height * 0.05f), radius = size.width * 0.75f))
+        })
         if (ambient) {
             AmbientGlow(intensity = 0.8f)
             ProjectorLight()

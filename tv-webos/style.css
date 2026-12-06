@@ -383,9 +383,9 @@ body.square #regions .region { border-radius: 0; }
   max-width: 1100px;
   padding: 28px 36px;
   border-radius: 32px;
-  border: 2px solid #30333A;
-  background: rgba(20, 21, 24, 0.92);
-  color: #F3EEE4;
+  border: 2px solid #3A1E52;
+  background: rgba(22, 11, 30, 0.92);
+  color: #FBF0F8;
   font-size: 26px;
   line-height: 1.5;
 }
@@ -404,13 +404,13 @@ body.square #regions .region { border-radius: 0; }
 }
 #panel .title .logo { width: 48px; height: 48px; border-radius: 11px; margin-right: 16px; }
 #panel .row { display: -webkit-box; display: -webkit-flex; display: flex; padding: 6px 0; }
-#panel .label { width: 200px; color: #A9A59C; }
+#panel .label { width: 200px; color: #B9A3C6; }
 #panel #app-version { margin-left: 12px; font-weight: 400; }
-#panel .keys { margin-top: 18px; padding-top: 16px; border-top: 2px solid #30333A; font-size: 24px; color: #A9A59C; }
+#panel .keys { margin-top: 18px; padding-top: 16px; border-top: 2px solid #3A1E52; font-size: 24px; color: #B9A3C6; }
 #panel .keys .key { padding: 3px 0; }
-#panel .keys .key b { display: inline-block; min-width: 150px; color: #F5B83D; font-weight: 600; }
-.muted { color: #A9A59C; }
-.ok { color: #62C990; }
+#panel .keys .key b { display: inline-block; min-width: 150px; color: #FF2E97; font-weight: 600; }
+.muted { color: #B9A3C6; }
+.ok { color: #5CF0C6; }
 .bad { color: #F28B82; }
 
 /* Ortadaki kutular (bekleme ekranı, HDMI kutusu) tam ekran bir kabın içinde esnek kutuyla ortalanır. Eskiden
@@ -439,18 +439,18 @@ body.square #regions .region { border-radius: 0; }
   max-width: 1100px;
   padding: 56px 72px;
   border-radius: 32px;
-  border: 2px solid #30333A;
-  background: rgba(20, 21, 24, 0.94);
-  color: #F3EEE4;
+  border: 2px solid #3A1E52;
+  background: rgba(22, 11, 30, 0.94);
+  color: #FBF0F8;
   text-align: center;
 }
 
 #waiting.hidden { display: none; }
 #waiting .logo { width: 112px; height: 112px; border-radius: 26px; margin-bottom: 28px; }
 #waiting .waiting-title { font-size: 42px; font-weight: 600; line-height: 1.3; }
-#waiting .waiting-hint { max-width: 900px; margin: 16px auto 0; font-size: 28px; line-height: 1.4; color: #A9A59C; }
+#waiting .waiting-hint { max-width: 900px; margin: 16px auto 0; font-size: 28px; line-height: 1.4; color: #B9A3C6; }
 /* Beklerken sakin durum satırı: TV'nin adresi (telefonda elle yazılabilir) ve aramanın sürdüğü. */
-#waiting .waiting-status { margin-top: 28px; font-size: 24px; line-height: 1.4; color: #A9A59C; }
+#waiting .waiting-status { margin-top: 28px; font-size: 24px; line-height: 1.4; color: #B9A3C6; }
 
 /* Bekleme ekranındaki düğme; kumandayla seçili olduğu belli olsun diye sarı dolgu ve çerçeve. */
 #waiting .button {
@@ -458,13 +458,13 @@ body.square #regions .region { border-radius: 0; }
   margin-top: 36px;
   padding: 16px 44px;
   border-radius: 24px;
-  border: 3px solid #30333A;
-  background: #1C1E23;
-  color: #F3EEE4;
+  border: 3px solid #3A1E52;
+  background: #221230;
+  color: #FBF0F8;
   font-size: 30px;
   font-weight: 600;
 }
-#waiting .button.focused { background: #F5B83D; border-color: #FFFFFF; color: #17181B; }
+#waiting .button.focused { background: #FF2E97; border-color: #FFFFFF; color: #FFFFFF; }
 
 /* Demo sırasında sağ üstte ne gösterildiğini anlatan not. */
 /* Eşleştirme kodu: ekranın alt ortasında (eşleşmeden altyazı gelmez; sol üstteki panelle ve ortadaki kutularla
@@ -479,9 +479,9 @@ body.square #regions .region { border-radius: 0; }
   margin-left: -550px;
   padding: 24px 40px;
   border-radius: 32px;
-  border: 2px solid #F5B83D;
-  background: rgba(20, 21, 24, 0.96);
-  color: #F3EEE4;
+  border: 2px solid #FF2E97;
+  background: rgba(22, 11, 30, 0.96);
+  color: #FBF0F8;
   font-size: 40px;
   font-weight: 600;
   line-height: 1.3;
@@ -497,14 +497,14 @@ body.square #regions .region { border-radius: 0; }
   max-width: 760px;
   padding: 18px 26px;
   border-radius: 24px;
-  border: 2px solid #30333A;
-  background: rgba(20, 21, 24, 0.92);
-  color: #A9A59C;
+  border: 2px solid #3A1E52;
+  background: rgba(22, 11, 30, 0.92);
+  color: #B9A3C6;
   font-size: 24px;
   line-height: 1.4;
 }
 #demo-badge.hidden { display: none; }
-#demo-badge b { display: block; color: #F5B83D; font-size: 26px; margin-bottom: 4px; }
+#demo-badge b { display: block; color: #FF2E97; font-size: 26px; margin-bottom: 4px; }
 
 /* Samsung: TV kendiliğinden HDMI girişine geçtiyse (Anynet+) sağ üstte ipucu; Tamam ya da Geri ile kapanır. */
 #source-tip {
@@ -515,15 +515,15 @@ body.square #regions .region { border-radius: 0; }
   max-width: 820px;
   padding: 22px 30px;
   border-radius: 24px;
-  border: 2px solid #F5B83D;
-  background: rgba(20, 21, 24, 0.95);
-  color: #F3EEE4;
+  border: 2px solid #FF2E97;
+  background: rgba(22, 11, 30, 0.95);
+  color: #FBF0F8;
   font-size: 26px;
   line-height: 1.45;
 }
 #source-tip.hidden { display: none; }
-#source-tip b { display: block; color: #F5B83D; font-size: 30px; margin-bottom: 8px; }
-#source-tip .close { display: block; margin-top: 12px; font-size: 24px; color: #A9A59C; }
+#source-tip b { display: block; color: #FF2E97; font-size: 30px; margin-bottom: 8px; }
+#source-tip .close { display: block; margin-top: 12px; font-size: 24px; color: #B9A3C6; }
 
 /* İlk açılışlarda panel kendiliğinden kapanınca üstte ortada (alttaki altyazıyı örtmez): panele Tamam ile dönülür.
    Herhangi bir tuş kapatır. */
@@ -536,15 +536,15 @@ body.square #regions .region { border-radius: 0; }
   max-width: 1100px;
   padding: 18px 30px;
   border-radius: 24px;
-  border: 2px solid #F5B83D;
-  background: rgba(20, 21, 24, 0.95);
-  color: #F3EEE4;
+  border: 2px solid #FF2E97;
+  background: rgba(22, 11, 30, 0.95);
+  color: #FBF0F8;
   font-size: 24px;
   line-height: 1.4;
   text-align: center;
 }
 #panel-tip.hidden { display: none; }
-#panel-tip b { display: block; color: #F5B83D; font-size: 30px; margin-bottom: 6px; }
+#panel-tip b { display: block; color: #FF2E97; font-size: 30px; margin-bottom: 6px; }
 
 /* Kayıtlı girişte konsol yoktu, doğru girişe geçildi (#1598): panel ipucuyla aynı yerde ve görünüşte, 9 sn. */
 #input-note {
@@ -556,15 +556,15 @@ body.square #regions .region { border-radius: 0; }
   max-width: 1100px;
   padding: 18px 30px;
   border-radius: 24px;
-  border: 2px solid #F5B83D;
-  background: rgba(20, 21, 24, 0.95);
-  color: #F3EEE4;
+  border: 2px solid #FF2E97;
+  background: rgba(22, 11, 30, 0.95);
+  color: #FBF0F8;
   font-size: 24px;
   line-height: 1.4;
   text-align: center;
 }
 #input-note.hidden { display: none; }
-#input-note b { display: block; color: #F5B83D; font-size: 30px; margin-bottom: 6px; }
+#input-note b { display: block; color: #FF2E97; font-size: 30px; margin-bottom: 6px; }
 
 /* HDMI görüntüsü gelmeyince ortada açılan kutu: neden, ne yapılacağı ve HDMI girişi düğmeleri (◀▶ ve Tamam, ya da 1–4). */
 #no-picture { z-index: 22; }
@@ -573,14 +573,14 @@ body.square #regions .region { border-radius: 0; }
   box-sizing: border-box;
   padding: 36px 48px;
   border-radius: 32px;
-  border: 2px solid #F5B83D;
-  background: rgba(20, 21, 24, 0.96);
-  color: #F3EEE4;
+  border: 2px solid #FF2E97;
+  background: rgba(22, 11, 30, 0.96);
+  color: #FBF0F8;
   font-size: 28px;
   line-height: 1.45;
 }
 #no-picture.hidden { display: none; }
-#no-picture b { display: block; color: #F5B83D; font-size: 36px; margin-bottom: 12px; }
+#no-picture b { display: block; color: #FF2E97; font-size: 36px; margin-bottom: 12px; }
 #no-picture span { display: block; white-space: pre-line; }
 #no-picture-choices { margin-top: 26px; }
 #no-picture .button {
@@ -588,16 +588,16 @@ body.square #regions .region { border-radius: 0; }
   margin: 0 14px 10px 0;
   padding: 14px 30px;
   border-radius: 24px;
-  border: 3px solid #30333A;
-  background: #1C1E23;
-  color: #F3EEE4;
+  border: 3px solid #3A1E52;
+  background: #221230;
+  color: #FBF0F8;
   font-size: 28px;
   font-weight: 600;
 }
-#no-picture .button.current { border-color: #A9A59C; }
+#no-picture .button.current { border-color: #B9A3C6; }
 /* Doğru girişte de siyahsa ne yapılacağı: düğmelerin altında, küçük ve ikincil renkte (düğmelerin alt boşluğuyla 24 px). */
-#no-picture #no-picture-help { margin-top: 14px; font-size: 24px; line-height: 1.45; color: #A9A59C; }
-#no-picture .button.focused { background: #F5B83D; border-color: #FFFFFF; color: #17181B; }
+#no-picture #no-picture-help { margin-top: 14px; font-size: 24px; line-height: 1.45; color: #B9A3C6; }
+#no-picture .button.focused { background: #FF2E97; border-color: #FFFFFF; color: #FFFFFF; }
 
 /* Vays Siti: polis telsizi (sol üst, ana altyazıdan ayrı). */
 #radio {
@@ -627,3 +627,7 @@ body.square #regions .region { border-radius: 0; }
 #radio.flash { -webkit-animation: radio-flash 0.9s ease-out 1; animation: radio-flash 0.9s ease-out 1; }
 @-webkit-keyframes radio-flash { 0% { border-left-color: #ff4a4a; } 50% { border-left-color: #4a8cff; } 100% { border-left-color: #4a8cff; } }
 @keyframes radio-flash { 0% { border-left-color: #ff4a4a; } 50% { border-left-color: #4a8cff; } 100% { border-left-color: #4a8cff; } }
+
+/* Vays Siti: TV arayüzündeki kartlara neon pembe-mor parıltı (oyun üstü çevirilere değil). */
+#panel, #waiting .card, #no-picture .card { box-shadow: 0 0 0 1px rgba(255, 46, 151, 0.18), 0 0 48px rgba(183, 108, 255, 0.22); }
+#waiting .button.focused, #no-picture .button.focused { box-shadow: 0 0 28px rgba(255, 46, 151, 0.55); }

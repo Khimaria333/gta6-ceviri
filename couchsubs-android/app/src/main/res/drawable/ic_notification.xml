@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
-<!-- Bildirim simgesi: iki altyazı satırı (logodaki gibi). -->
+<!-- Vays Siti bildirim simgesi: atari makinesi (logodaki gibi), ekranında bir altyazı satırı. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
@@ -8,5 +8,6 @@
     android:viewportHeight="24">
     <path
         android:fillColor="#FFFFFFFF"
-        android:pathData="M4,13h16v2.5H4z M7,17.5h10V20H7z M3,4h18v7H3z" />
+        android:fillType="evenOdd"
+        android:pathData="M6,2h12a2,2 0,0 1,2 2v8l1,2v6a2,2 0,0 1,-2 2H5a2,2 0,0 1,-2 -2v-6l1,-2V4a2,2 0,0 1,2 -2z M7,4.5v6.5h10V4.5z M8.5,8.2h7v1.4h-7z M7,15.5a1.4,1.4 0,1 0,2.8 0a1.4,1.4 0,1 0,-2.8 0z M14,15h1.6v1.6H14z M16.6,15h1.6v1.6h-1.6z" />
 </vector>

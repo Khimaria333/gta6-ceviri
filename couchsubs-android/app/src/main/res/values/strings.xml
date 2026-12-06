@@ -141,8 +141,8 @@
     <string name="tour1_body_xbox">Xbox\'ta oyunu açtıktan sonra dokun. Telefon görüntüyü alır, altyazıyı okuyup çevirir.</string>
     <string name="tour2_title">Altyazı nerede görünsün</string>
     <string name="tour2_body">TV\'de oyunun üstünde ya da bu telefonda. Dokunup değiştirebilirsin.</string>
-    <string name="tour3_title">Hazır paketler</string>
-    <string name="tour3_body">Desteklenen oyunlarda önceden çevrilmiş altyazı beklemeden gelir. Ücretsiz.</string>
+    <string name="tour3_title">GTA 6 Türkçe paketi</string>
+    <string name="tour3_body">Altyazılar, menüler ve görevler önceden çevrilmiş; beklemeden ve internetsiz gelir.</string>
     <string name="tour4_title">Profil ve ayarlar</string>
     <string name="tour4_body">Cihazların, PSN hesabın, bildirimler ve çeviri motoru burada.</string>
     <string name="tour_done">Tamam</string>
@@ -235,10 +235,10 @@
     <string name="ok">Tamam</string>
     <string name="next_continue">Devam</string>
     <string name="setup_step">Kurulum · Adım %1$d/3</string>
-    <string name="url_privacy" translatable="false">https://couchsubs.enmeraapps.com/gizlilik</string>
-    <string name="url_help" translatable="false">https://github.com/yorulmazsinan/couchsubs/issues</string>
-    <string name="url_source" translatable="false">https://github.com/yorulmazsinan/couchsubs</string>
-    <string name="url_tvs" translatable="false">https://github.com/yorulmazsinan/couchsubs#hangi-tvlerde-çalışır</string>
+    <string name="url_privacy" translatable="false">https://github.com/Khimaria333/gta6-ceviri</string>
+    <string name="url_help" translatable="false">https://github.com/Khimaria333/gta6-ceviri/issues</string>
+    <string name="url_source" translatable="false">https://github.com/Khimaria333/gta6-ceviri</string>
+    <string name="url_tvs" translatable="false">https://github.com/Khimaria333/gta6-ceviri#readme</string>
     <string name="engine_free_short">Ücretsiz</string>
     <string name="engine_other">Diğer</string>
     <string name="lines_thousands">%1$d bin satır</string>
@@ -307,8 +307,8 @@
     <string name="main_unpaired_note">PS5\'e bağlanmak için Ayarlar\'dan eşle.</string>
     <string name="main_unpaired_note_xbox">Xbox\'a bağlanmak için Ayarlar\'dan Microsoft ile giriş yapıp Xbox\'ını seç.</string>
     <string name="main_pair_button">PS5\'i eşle</string>
-    <string name="main_packs_title">Hazır paketlerle anında altyazı</string>
-    <string name="main_packs_games">GTA V, RDR2, Mafia ve diğerleri</string>
+    <string name="main_packs_title">GTA 6 Türkçe paketi</string>
+    <string name="main_packs_games">422 bin satır · telefonda, internetsiz, anında</string>
     <string name="main_engine">Çeviri</string>
     <string name="main_last_session">Son oturum</string>
     <string name="main_tvs_label">Bağlı TV</string>
@@ -414,18 +414,18 @@
     <string name="settings_passcode_field">4 hane</string>
     <string name="settings_passcode_note">Yalnız ikinci hesabın PS5\'te giriş şifresi varsa gerekir. PS5 isteyince Vays Siti girer; şifre telefonda şifreli saklanır.</string>
     <string name="settings_about">Hakkında</string>
-    <string name="settings_copyright">© 2026 Enmera · AGPL-3.0</string>
-    <string name="about_body">Vays Siti ücretsiz ve açık kaynaklıdır (AGPL-3.0). Remote Play için chiaki-ng (AGPL-3.0) kullanılır.</string>
+    <string name="settings_copyright">© 2026 Cengiz Şenay · AGPL-3.0</string>
+    <string name="about_body">Cengiz Şenay tarafından ivedilikle tasarlandı. Vays Siti ücretsiz ve açık kaynaklıdır (AGPL-3.0); açık kaynak CouchSubs ve Remote Play için chiaki-ng (AGPL-3.0) üzerine kuruludur. Konuşma tanıma: whisper.cpp (MIT).</string>
     <string name="about_source">Kaynak kodu</string>
     <string name="share_logs">Günlükleri paylaş</string>
-    <string name="share_logs_note">Sorun bildirirken bu dosyayı GitHub\'a ekleyin ya da bize gönderin.</string>
+    <string name="share_logs_note">Bir sorun olursa bu dosyayı paylaş; ne olduğu içinde yazar.</string>
     <string name="log_send">Günlüğü gönder</string>
     <string name="log_send_title">Günlük gönderilsin mi?</string>
     <string name="log_send_body">Günlük Vays Siti sunucusuna gönderilir ve 30 gün sonra silinir. İçinde cihaz ve ağ bilgileri (yerel adresler, PS5/Xbox adı), ayarlar ve ekrandan okunan oyun yazıları var. Hesap şifresi, PSN/Xbox oturum anahtarları ve çeviri motoru anahtarları gönderilmez.</string>
     <string name="log_send_confirm">Gönder</string>
     <string name="log_sending">Gönderiliyor…</string>
     <string name="log_sent">Gönderildi. Kodunuz: %1$s</string>
-    <string name="log_sent_note">Bu kodu X\'te @sinanyorulmazz\'a ya da GitHub\'daki konunuza yazın.</string>
+    <string name="log_sent_note"></string>
     <string name="log_send_rate_limited">Son bir saatte birkaç günlük gönderdiniz. Bir saat sonra yeniden deneyin.</string>
     <string name="log_send_too_large">Günlük gönderilemeyecek kadar büyük; günlük dosyasını GitHub\'daki konunuza ekleyin.</string>
     <string name="log_send_failed">Günlük gönderilemedi. İnternet bağlantınızı kontrol edip yeniden deneyin.</string>
@@ -578,8 +578,8 @@
     <string name="history_empty">Henüz altyazı yok. Bu ve önceki oturumlarda çevrilen satırlar burada görünür.</string>
     <string name="history_copied">Kopyalandı</string>
     <string name="history_copy">Kopyala</string>
-    <string name="developer_label">Geliştirici</string>
-    <string name="developer_a11y">Geliştirici: Enmera</string>
+    <string name="developer_label">Cengiz Şenay tarafından ivedilikle tasarlandı</string>
+    <string name="developer_a11y">Cengiz Şenay tarafından ivedilikle tasarlandı</string>
     <string name="history_clear">Temizle</string>
     <string name="history_clear_title">Geçmiş temizlensin mi?</string>
     <string name="history_clear_body">Kaydedilen bütün satırlar bu telefondan silinir.</string>
@@ -1019,7 +1019,7 @@
     <string name="ss_placement_below_note">Türkçe satır İngilizce altyazının hemen altında durur.</string>
     <string name="ss_placement_fixed_note">Türkçe satır hep seçtiğiniz yükseklikte durur.</string>
     <string name="ss_data_privacy_note">Vays Siti\'nin verilerinizi nasıl kullandığı.</string>
-    <string name="ss_help_note">Sık sorulan soruların cevapları Vays Siti sitesinde.</string>
+    <string name="ss_help_note">Sorun bildir ya da yeni sürümlere bak.</string>
     <string name="ss_about_note">Vays Siti Hakkında</string>
     <string name="ss_log_send_note">Bir sorunun incelenebilmesi için bu oturumun günlüğünü gönderir; paylaşacağınız bir kod alırsınız.</string>
     <string name="ss_setup_again_q">Yeniden kurulsun mu?</string>

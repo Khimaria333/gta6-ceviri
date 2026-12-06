@@ -557,55 +557,40 @@ fun PerdePreview(
  */
 @Composable
 fun PerdeScene() {
-    val amber = Tokens.Color.accent
+    // Vays Siti: neon gün batımı (Vice City havası): mor gök, çizgili güneş, ufukta pembe parıltı, ızgara zemin. Tamamen çizim.
     Canvas(Modifier.fillMaxSize().clipToBounds()) {
         val w = size.width
         val h = size.height
-        val horizon = h * 0.6f
-        val sunX = w * 0.66f
-        // Gök: üstte gece mavisi, ufka doğru kızıl-amber.
-        drawRect(Brush.verticalGradient(0f to Color(0xFF11141F), 0.36f to Color(0xFF302630), 0.52f to Color(0xFF9E543B),
-            0.62f to Color(0xFFEF9C4A), 1f to Color(0xFFEF9C4A)))
-        // Işık hüzmeleri: güneşten göğe yelpaze.
-        val beams = Path()
-        for ((from, to) in listOf(-0.8f to -0.66f, -0.44f to -0.33f, -0.1f to 0f, 0.2f to 0.28f, 0.52f to 0.66f)) {
-            beams.moveTo(sunX, horizon)
-            beams.lineTo(sunX + w * from, 0f)
-            beams.lineTo(sunX + w * to, 0f)
-            beams.close()
+        val horizon = h * 0.62f
+        drawRect(Brush.verticalGradient(0f to Color(0xFF0B0418), 0.45f to Color(0xFF3A0F5C), 0.85f to Color(0xFFB3236E),
+            1f to Color(0xFFFF4F9E), endY = horizon))
+        // Güneş: sarıdan pembeye, alt yarısı yatay şeritlerle kesik.
+        val sun = Offset(w * 0.5f, horizon - h * 0.02f)
+        val radius = h * 0.30f
+        drawRect(Brush.radialGradient(0f to Color(0xFFFF5FB0).copy(alpha = 0.55f), 1f to Color.Transparent, center = sun,
+            radius = radius * 2.2f))
+        drawCircle(Brush.verticalGradient(listOf(Color(0xFFFFD45E), Color(0xFFFF6A8E), Color(0xFFFF2E97)),
+            startY = sun.y - radius, endY = sun.y + radius * 0.2f), radius = radius, center = sun)
+        val sky = Color(0xFFB3236E)
+        for (k in 0 until 5) {
+            val y = sun.y - radius * 0.05f + k * radius * 0.17f
+            drawRect(sky, Offset(sun.x - radius, y), Size(radius * 2, radius * (0.03f + 0.02f * k)))
         }
-        drawPath(beams, Brush.verticalGradient(listOf(Color.Transparent, Color(0xFFFFD999).copy(alpha = 0.2f)), startY = 0f, endY = horizon))
-        // Güneş ve hâlesi.
-        drawRect(Brush.radialGradient(0f to Color(0xFFFFC778).copy(alpha = 0.8f), 0.5f to Color(0xFFF28040).copy(alpha = 0.22f),
-            1f to Color.Transparent, center = Offset(sunX, horizon), radius = max(w, h) * 0.42f))
-        drawCircle(Color(0xFFFFE6B8), radius = h * 0.08f, center = Offset(sunX, horizon))
-        // Uzak ve yakın tepeler (güneşin altını örter).
-        fun ridge(base: Float, amplitude: Float, phase: Float, waves: Float): Path = Path().apply {
-            moveTo(0f, h)
-            for (index in 0..48) {
-                val t = index / 48f
-                val wave = 0.6f * sin(t * PI.toFloat() * waves + phase) + 0.4f * sin(t * PI.toFloat() * waves * 2.7f + phase * 1.7f)
-                lineTo(w * t, base - amplitude * wave - amplitude * 0.3f)
-            }
-            lineTo(w, h)
-            close()
+        // Zemin ve perspektif ızgara.
+        drawRect(Brush.verticalGradient(listOf(Color(0xFF1A0626), Color(0xFF07020D)), startY = horizon, endY = h),
+            Offset(0f, horizon), Size(w, h - horizon))
+        drawLine(Color(0xFFFF6EBC), Offset(0f, horizon), Offset(w, horizon), strokeWidth = 2.dp.toPx())
+        val grid = Color(0xFFB76CFF).copy(alpha = 0.55f)
+        for (k in -10..10) {
+            drawLine(grid, Offset(w * 0.5f + k * w * 0.02f, horizon), Offset(w * 0.5f + k * w * 0.16f, h), strokeWidth = 1.dp.toPx())
         }
-        drawPath(ridge(horizon, h * 0.07f, 0.2f, 2.3f), Color(0xFF3B2730).copy(alpha = 0.92f))
-        drawPath(ridge(horizon + h * 0.035f, h * 0.05f, 1.4f, 3.1f), Color(0xFF1F171E))
-        val ground = horizon + h * 0.05f
-        drawRect(Brush.verticalGradient(listOf(Color(0xFF1F171E), Color(0xFF09090B)), startY = ground, endY = h), Offset(0f, ground),
-            Size(w, h - ground))
-        // Ufka koşan yol (perspektif) ve ince amber ufuk çizgisi.
-        val road = Path().apply {
-            moveTo(sunX - 1.5f, ground)
-            lineTo(sunX + 1.5f, ground)
-            lineTo(sunX + w * 0.2f, h)
-            lineTo(sunX - w * 0.34f, h)
-            close()
+        var y = horizon
+        var step = (h - horizon) * 0.06f
+        while (y < h) {
+            drawLine(grid, Offset(0f, y), Offset(w, y), strokeWidth = 1.dp.toPx())
+            y += step
+            step *= 1.35f
         }
-        drawPath(road, Brush.verticalGradient(listOf(amber.copy(alpha = 0.3f), amber.copy(alpha = 0.04f)), startY = ground, endY = h))
-        drawRect(Brush.horizontalGradient(listOf(Color.Transparent, amber.copy(alpha = 0.75f), Color.Transparent)), Offset(0f, ground),
-            Size(w, 1.dp.toPx()))
     }
 }
 
@@ -861,7 +846,7 @@ private data class AmbientBlob(val color: Int, val x: Float, val y: Float, val s
 @Composable
 fun AmbientGlow(intensity: Float = 1f) {
     val gate = motionGate()
-    val colors = listOf(Tokens.Color.accent, Tokens.Color.peach, Tokens.Color.sky)
+    val colors = listOf(Tokens.Color.accent, Tokens.Color.plum, Tokens.Color.sky) // Vays Siti: neon pembe, mor, mavi
     var phase by remember { mutableStateOf(0f) }
     if (gate.ambient) LaunchedEffect(Unit) {
         val start = withFrameMillis { it } - (phase * DesignTokens.Motion.ambient).toLong()
@@ -899,30 +884,26 @@ fun LargeTitle(title: String, modifier: Modifier = Modifier) {
  */
 @Composable
 fun LogoMark(height: Dp = 24.dp) {
-    val back = Tokens.Color.logoBack
-    val seat = Tokens.Color.logoSeat
-    val amber = Tokens.Color.accent
-    Canvas(Modifier.size(height * (640f / 464f), height).clearAndSetSemantics { }) {
-        val s = size.height / 464f
-        fun rect(x: Float, y: Float, w: Float, h: Float, r: Float, color: Color) = drawRoundRect(color,
-            topLeft = Offset((x - 192) * s, (y - 280) * s), size = Size(w * s, h * s), cornerRadius = androidx.compose.ui.geometry.CornerRadius(r * s))
-        rect(282f, 290f, 460f, 320f, 52f, back)
-        rect(367f, 362f, 290f, 50f, 25f, amber)
-        rect(414f, 436f, 196f, 50f, 25f, amber)
-        rect(262f, 690f, 40f, 44f, 12f, seat)
-        rect(722f, 690f, 40f, 44f, 12f, seat)
-        rect(202f, 446f, 112f, 254f, 56f, seat)
-        rect(710f, 446f, 112f, 254f, 56f, seat)
-        rect(202f, 574f, 620f, 126f, 56f, seat)
-    }
+    // Vays Siti: uygulama simgesi (atari makinesi), köşeleri yuvarlatılmış.
+    androidx.compose.foundation.Image(
+        androidx.compose.ui.res.painterResource(com.couchsubs.mobile.R.mipmap.icon), contentDescription = null,
+        contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+        modifier = Modifier.size(height).clip(RoundedCornerShape(height * 0.24f)).clearAndSetSemantics { },
+    )
 }
 
-/** Logo + "CouchSubs" (ana ekranın üst satırı). */
+/** Logo + "Vays Siti" (ana ekranın üst satırı). */
 @Composable
 fun Brand() {
     Row(Modifier.semantics(mergeDescendants = true) { contentDescription = "Vays Siti" }, verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Tokens.Space.gap)) {
-        LogoMark(24.dp)
-        Text("Vays Siti", style = Tokens.Type.headline.copy(fontWeight = FontWeight.Bold), color = Tokens.Color.text)
+        LogoMark(28.dp)
+        // Logodaki gibi: kalın, eğik, dar harfler; neon pembe-mor geçişli.
+        Text("VAYS SİTİ", style = Tokens.Type.headline.copy(
+            fontFamily = androidx.compose.ui.text.font.FontFamily(androidx.compose.ui.text.font.Font(com.couchsubs.mobile.R.font.barlow_condensed_bold, FontWeight.Bold)),
+            fontWeight = FontWeight.Bold, fontStyle = androidx.compose.ui.text.font.FontStyle.Italic,
+            fontSize = 24.sp, letterSpacing = 0.5.sp,
+            brush = Brush.horizontalGradient(listOf(Tokens.Color.text, Tokens.Color.accentText)),
+        ))
     }
 }

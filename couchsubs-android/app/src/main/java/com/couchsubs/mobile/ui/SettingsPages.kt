@@ -1061,15 +1061,7 @@ private fun AppPage(onOpen: (SettingsPageId) -> Unit, actions: SettingsActions) 
     var showAbout by remember { mutableStateOf(false) }
     var sendingLog by remember { mutableStateOf(false) }
     var confirmSetupAgain by remember { mutableStateOf(false) }
-    Tile(Modifier.fillMaxWidth()) {
-        SettingUnit(stringResource(R.string.ss_theme), stringResource(R.string.ss_theme_note)) {
-            val options = listOf(AppAppearance.DARK, AppAppearance.LIGHT, AppAppearance.SYSTEM)
-            Segmented(listOf(stringResource(R.string.set_look_dark), stringResource(R.string.set_look_light), stringResource(R.string.ss_system)),
-                options.indexOf(appearance)) { index ->
-                appearance = options[index]; settings.appearance = appearance; Tokens.appearance = appearance
-            }
-        }
-    }
+    // Vays Siti: tek görünüm (koyu neon); görünüm seçici yok.
     // "Ekranı Karart" (#1584): görüntü ilk geldiğinde ekran kendiliğinden kararır (iPhone, Mac, Windows ile aynı).
     var dimOnStart by remember { mutableStateOf(settings.dimScreenOnStart) }
     Tile(Modifier.fillMaxWidth(), spacing = Tokens.Space.unit) {
@@ -1094,15 +1086,6 @@ private fun AppPage(onOpen: (SettingsPageId) -> Unit, actions: SettingsActions) 
         }
     }
     BackgroundLimitNote()
-    // Gizlilik: ortak havuz ve kullanım verisi (eski Oyun Paketleri sayfasındaydı).
-    Tile(Modifier.fillMaxWidth(), spacing = Tokens.Space.unit) {
-        SectionTitle(stringResource(R.string.ss_privacy))
-        SwitchRow(stringResource(R.string.set_pool), stringResource(R.string.set_pool_note), pool) { pool = it; settings.sharePool = it }
-        SwitchRow(stringResource(R.string.set_usage), stringResource(R.string.profile_usage_note), usage) { usage = it; Services.setUsageData(it) }
-        SettingsLinkRow(stringResource(R.string.ss_data_privacy), stringResource(R.string.ss_data_privacy_note)) {
-            open(context, context.getString(R.string.url_privacy))
-        }
-    }
     // Deneme modu: konsol olmadan örnek görüntülerle (iPhone ve Mac ile aynı; çeviri sürüyorsa önce durur).
     Tile(Modifier.fillMaxWidth()) {
         TileLabel(stringResource(R.string.demo_mode))
@@ -1121,8 +1104,6 @@ private fun AppPage(onOpen: (SettingsPageId) -> Unit, actions: SettingsActions) 
     Tile(Modifier.fillMaxWidth()) {
         SecondaryButton(stringResource(R.string.share_logs), Modifier.fillMaxWidth()) { shareLogs(context) }
         Caption(stringResource(R.string.share_logs_note))
-        SecondaryButton(stringResource(R.string.log_send), Modifier.fillMaxWidth()) { sendingLog = true }
-        Caption(stringResource(R.string.ss_log_send_note))
     }
     Tile(Modifier.fillMaxWidth(), spacing = 0.dp) {
         SettingsLinkRow(stringResource(R.string.ss_setup_again), stringResource(R.string.ss_setup_again_note)) { confirmSetupAgain = true }
