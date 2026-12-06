@@ -42,7 +42,11 @@ object BackgroundLimits {
     fun openSettings(context: Context) {
         val app = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${context.packageName}"))
         val list = Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
-        for (intent in listOf(app, list)) {
+        // Vays Siti: önce sistemin tek dokunuşluk "pil optimizasyonunu yok say" sorusu (Play dışı uygulama; izin manifestte).
+        val power = context.getSystemService(PowerManager::class.java)
+        val ask = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:${context.packageName}"))
+        val asks = power?.isIgnoringBatteryOptimizations(context.packageName) == false
+        for (intent in if (asks) listOf(ask, app, list) else listOf(app, list)) {
             try {
                 context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 return
