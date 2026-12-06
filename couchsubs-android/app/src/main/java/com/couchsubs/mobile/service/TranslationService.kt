@@ -1105,7 +1105,11 @@ class TranslationService : Service() {
                 if (settings.dubbingEnabled && pair.origin != com.couchsubs.mobile.core.SubtitlePipeline.ORIGINAL) Services.dubber.apply {
                     server = this@TranslationService.server
                     onCastChanged = { json -> settings.dubbingCast = json }
-                }.speak(com.couchsubs.mobile.core.SpokenLine.of(pair.source, pair.translation), settings.dubbingCast, settings.dubbingOutput)
+                }.speak(com.couchsubs.mobile.core.SpokenLine.of(pair.source, pair.translation).let { lines ->
+                    // Vays Siti: adı yazmayan satırda konuşanın sesi kalın mı ince mi (PS5 sesinden); Türkçe ses ona göre.
+                    val hint = com.couchsubs.mobile.radio.PoliceRadio.pitch.current()?.let { com.couchsubs.mobile.core.PitchTracker.voiceFor(it) }
+                    if (hint == null) lines else lines.map { if (it.speaker == null && !it.newTurn) it.copy(hint = hint) else it }
+                }, settings.dubbingCast, settings.dubbingOutput)
                 if (replacement == null) {
                     // Paketler kapalıyken satır pakette yalnız oyunu tanımak için aranır (#1443; PlayedGame.noteLine). Paketler
                     // ilk kez burada açılır; bellek yetmezse bu oturumda bir daha denenmez.

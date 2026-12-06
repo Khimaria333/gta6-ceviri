@@ -33,7 +33,9 @@ enum class DubbingOutput(val id: String) {
 }
 
 /** Seslendirilecek bir cümle (Swift SpokenLine). */
-data class SpokenLine(val english: String, val turkish: String, val speaker: String? = null, val newTurn: Boolean = false) {
+/** [hint]: Vays Siti: adı yazmayan satırda konuşanın sesinden (perdesinden) seçilen ses ([PitchTracker.voiceFor]). */
+data class SpokenLine(val english: String, val turkish: String, val speaker: String? = null, val newTurn: Boolean = false,
+                      val hint: DubbingVoice? = null) {
     companion object {
         /**
          * Gösterilen satırın cümleleri: konuşan adı İngilizceden alınır ("ARTHUR: …"), Türkçedeki ad atılır; tireyle
@@ -81,6 +83,7 @@ class VoiceCast(
             map[key]?.let { return it }
             return pick(NameGender.guess(speaker) ?: unknownFemale).also { map[key] = it }
         }
+        line.hint?.let { return it }
         if (line.newTurn) lastWasPartner = !lastWasPartner
         return if (lastWasPartner) partner else narrator
     }

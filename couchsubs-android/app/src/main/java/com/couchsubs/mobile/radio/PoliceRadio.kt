@@ -28,6 +28,9 @@ object PoliceRadio : NativeAudioListener {
     @Volatile private var matcher: RadioMatcher? = null
     @Volatile private var whisper = 0L
     private val guard = RadioRepeatGuard()
+    /** Vays Siti: konuşanın ses perdesi (dublaj sesi seçimi için); PS5 sesi açıkken sürekli beslenir. */
+    val pitch = com.couchsubs.mobile.core.PitchTracker()
+    @Volatile private var radioOn = false
 
     // Tanı bilgisi (Ayarlar'daki telsiz kutusunda canlı gösterilir).
     @Volatile private var state = "Kapalı"
@@ -58,9 +61,12 @@ object PoliceRadio : NativeAudioListener {
         val context = Services.appContext
         val on = Services.settings.policeRadio
         val model = RadioModel.ready(context)
-        val library = WhisperBridge.loaded
-        val wanted = on && model && library
+        val library = on && model && WhisperBridge.loaded
+        radioOn = on && model && library
+        // Dublaj açıkken de ses istenir: konuşanın sesi kalın mı ince mi, Türkçe ses ona göre seçilir.
+        val wanted = radioOn || Services.settings.dubbingEnabled
         state = when {
+            !on && wanted -> "Telsiz kapalı (PS5 sesi dublaj için alınıyor)"
             !on -> "Kapalı"
             !model -> "Model indirilmemiş"
             !library -> "Konuşma tanıma kütüphanesi yüklenemedi"
@@ -84,7 +90,6 @@ object PoliceRadio : NativeAudioListener {
     }
 
     override fun onAudioFrame(opus: ByteArray) {
-        if (!Services.settings.policeRadio) return
         packetCount++
         packets.offer(opus) // kuyruk doluysa (telefon yetişemedi) paket atılır
     }
@@ -114,7 +119,8 @@ object PoliceRadio : NativeAudioListener {
                 try {
                     decoder.decode(packet) { pcm, count ->
                         pcmCount += count / channels
-                        audio.push(pcm, count, channels, rate)?.let(::recognize)
+                        pitch.push(pcm, count, channels, rate)
+                        if (radioOn && Services.settings.policeRadio) audio.push(pcm, count, channels, rate)?.let(::recognize)
                     }
                 } catch (error: Exception) {
                     lastError = "çözme: ${error.javaClass.simpleName} ${error.message}"
@@ -158,6 +164,8 @@ object PoliceRadio : NativeAudioListener {
                     hitCount++
                     Log.i(TAG, "telsiz: ${hit.english} → ${hit.turkish} (${"%.2f".format(hit.score)})")
                     TranslationService.sendRadio(hit.turkish, radioDurationMs(hit.turkish))
+                    // Dublaj açıksa telsiz satırı da telsiz sesiyle okunur (konuşma sürüyorsa araya girmez).
+                    if (Services.settings.dubbingEnabled) Services.dubber.speakRadio(hit.turkish)
                 }
             } catch (error: Throwable) {
                 Log.w(TAG, "tanıma hatası", error)
