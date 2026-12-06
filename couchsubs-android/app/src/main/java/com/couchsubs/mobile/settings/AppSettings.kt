@@ -610,6 +610,11 @@ class AppSettings(context: Context) : AreaStore {
         get() = prefs.getBoolean("vaysSmartLayout", true)
         set(value) = prefs.edit().putBoolean("vaysSmartLayout", value).apply()
 
+    /** Vays Siti: TV'deki örtü zeminlerinin renk canlılığı (yüzde, 80–180; 100 = ölçüldüğü gibi). */
+    var tvColorBoost: Int
+        get() = prefs.getInt("tvColorBoost", 100).coerceIn(80, 180)
+        set(value) = prefs.edit().putInt("tvColorBoost", value.coerceIn(80, 180)).apply()
+
     var tvPictureScale: Int
         get() = prefs.getInt("tvPictureScale", 1000).coerceIn(900, 1100)
         set(value) = prefs.edit().putInt("tvPictureScale", value.coerceIn(900, 1100)).apply()
@@ -632,7 +637,7 @@ class AppSettings(context: Context) : AreaStore {
             bottomPercent = tvBottomPercent, background = tvBackground, backgroundShape = tvBackgroundShape, corners = corners, bold = bold, textColor = textColor,
             stackPrevious = stackPrevious, displayMode = tvDisplayMode, backgroundColor = backgroundColor, textHex = textHex,
             nameColorMode = nameColorMode, nameHex = nameHex, characterColors = characterColors, nameOnly = nameOnly, hdmiInput = hdmiInput,
-            pictureScale = tvPictureScale, smartLayout = smartLayout)
+            pictureScale = tvPictureScale, smartLayout = smartLayout, colorBoost = tvColorBoost)
 
     /**
      * TV'deki yazı boyu (Mac/iPhone style.fontSize; Ayarlar › Altyazı Görünümü › Yazı Boyutu 16–50 px kaydırıcısı bunu
@@ -840,7 +845,7 @@ class AppSettings(context: Context) : AreaStore {
         const val MAX_SUBTITLE_SCALE = 160
 
         /** Görünüm ayarlarının kayıt adları: biri değişince TV'ye yeni görünüm gider. */
-        val STYLE_KEYS = setOf("vaysSmartLayout", "tvPictureScale", "subtitleScale", "fontSize", "textColor", "textHex", "tvFontSize", "tvBackground", "backgroundColor",
+        val STYLE_KEYS = setOf("tvColorBoost", "vaysSmartLayout", "tvPictureScale", "subtitleScale", "fontSize", "textColor", "textHex", "tvFontSize", "tvBackground", "backgroundColor",
             "tvBackgroundShape", "corners", "bold", "stackPrevious", "tvDisplayMode", "tvPlacement", "tvBottomPercent", "nameColorMode", "nameHex",
             "characterColors", "nameOnly", "hdmiInput", "speakerColors")
 

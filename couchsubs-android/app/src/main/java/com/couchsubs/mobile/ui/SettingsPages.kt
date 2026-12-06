@@ -471,6 +471,11 @@ private fun PlacementTile() {
         var smart by remember { mutableStateOf(settings.smartLayout) }
         SwitchRow("Akıllı yerleşim", "Uzun Türkçeyi İngilizcenin yerine sığdırır, tuş simgelerinin üstüne taşırmaz, gerekirse kısa ad kullanır, kutu zeminini yumuşatır. Sorun olursa kapat: eski görünüme döner.",
             smart) { smart = it; settings.smartLayout = it }
+        // Vays Siti: TV, HDMI resmine renk canlandırma uygular ama katmana uygulamaz; örtü zemini soluk görünürse artırılır.
+        var colorBoost by remember { mutableStateOf(settings.tvColorBoost.toFloat()) }
+        SliderRow("TV renk canlılığı", "%" + colorBoost.toInt(), colorBoost,
+            { colorBoost = (Math.round(it / 5f) * 5).toFloat(); settings.tvColorBoost = colorBoost.toInt() }, valueRange = 80f..180f,
+            note = "Çeviri kutuları oyunun zemininden soluk ya da grimsi görünüyorsa artır (renkli bir menüye bakarak). PS5'te HDR açıksa fark daha büyüktür.")
         // Vays Siti: çeviriler İngilizcenin tam üstüne gelmiyorsa (kenarlara doğru kayıyorsa) TV resminin boyu ayarlanır.
         var pictureScale by remember { mutableStateOf(settings.tvPictureScale.toFloat()) }
         SliderRow("TV görüntü ölçeği", "%" + String.format(java.util.Locale.ROOT, "%.1f", pictureScale / 10f), pictureScale,

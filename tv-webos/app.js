@@ -1944,6 +1944,17 @@
   var PICTURE_SCALE = 1;
   // Vays Siti: akıllı yerleşim (telefondan `style.smart`; kapalıyken 1.0.8 davranışı).
   var SMART_LAYOUT = true;
+  // Vays Siti: örtü zemininin renk canlılığı (telefondan `style.colorBoost`/100). TV HDMI resmini canlandırır, katmanı değil.
+  var COLOR_BOOST = 1;
+
+  // #RRGGBB rengin doygunluğu k katına çıkar (açıklık korunur).
+  function boostColor(hex, k) {
+    if (typeof hex !== 'string' || !/^#[0-9a-fA-F]{6}$/.test(hex) || Math.abs(k - 1) < 0.01) return hex;
+    var r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
+    var gray = 0.299 * r + 0.587 * g + 0.114 * b;
+    function ch(v) { v = Math.round(gray + (v - gray) * k); v = Math.max(0, Math.min(255, v)); return (v < 16 ? '0' : '') + v.toString(16); }
+    return '#' + ch(r) + ch(g) + ch(b);
+  }
   // Akıllı yerleşimde etiketin yazısı bu orandan çok küçülmez; daha fazlası gerekirse kısa ad denenir.
   var SMART_MIN_FONT = 0.75;
   // Tuş komutlarının kısa Türkçesi: yalnız uzun ad İngilizcenin yerine sığmazsa kullanılır (anlaşılır kalanlar).
@@ -2747,16 +2758,16 @@
       el.style.top = place.top + 'px';
       el.style.width = place.width + 'px';
       el.style.height = place.height + 'px';
-      el.style.backgroundColor = mode === 'cover' ? source.bg : 'transparent';
+      el.style.backgroundColor = mode === 'cover' ? boostColor(source.bg, COLOR_BOOST) : 'transparent';
       if (mode === 'cover') {
         var feather = Math.max(2, Math.round(place.height * 0.3));
-        el.style.boxShadow = '0 0 ' + feather + 'px ' + Math.max(1, Math.round(place.height * 0.18)) + 'px ' + source.bg;
+        el.style.boxShadow = '0 0 ' + feather + 'px ' + Math.max(1, Math.round(place.height * 0.18)) + 'px ' + boostColor(source.bg, COLOR_BOOST);
       }
       if (mode === 'beside') el.style.textShadow = exactHalo(source.fg, place.fontSize);
       if (SMART_LAYOUT && mode === 'cover') el.style.borderRadius = Math.round(place.height * 0.18) + 'px';
       if (mode === 'cover' && phoneColor(source.bg2) && (source.bgDir === 'h' || source.bgDir === 'v')) {
-        var webkit = '-webkit-linear-gradient(' + (source.bgDir === 'h' ? 'left' : 'top') + ', ' + source.bg + ', ' + source.bg2 + ')';
-        var standard = 'linear-gradient(' + (source.bgDir === 'h' ? 'to right' : 'to bottom') + ', ' + source.bg + ', ' + source.bg2 + ')';
+        var webkit = '-webkit-linear-gradient(' + (source.bgDir === 'h' ? 'left' : 'top') + ', ' + boostColor(source.bg, COLOR_BOOST) + ', ' + boostColor(source.bg2, COLOR_BOOST) + ')';
+        var standard = 'linear-gradient(' + (source.bgDir === 'h' ? 'to right' : 'to bottom') + ', ' + boostColor(source.bg, COLOR_BOOST) + ', ' + boostColor(source.bg2, COLOR_BOOST) + ')';
         el.style.backgroundImage = webkit;
         el.style.backgroundImage = standard;
       }
@@ -3526,6 +3537,7 @@
     }
     if (PLACEMENTS[style.placement]) placement = style.placement;
     if (typeof style.smart === 'boolean') SMART_LAYOUT = style.smart;
+    if (typeof style.colorBoost === 'number' && style.colorBoost >= 80 && style.colorBoost <= 180) COLOR_BOOST = style.colorBoost / 100;
     if (typeof style.pictureScale === 'number' && style.pictureScale >= 900 && style.pictureScale <= 1100) PICTURE_SCALE = style.pictureScale / 1000;
     bandShape = style.backgroundShape === 'band';
     // "Ekran yazılarını altyazıdan ayır" (alanı göndermeyen eski bilgisayarda açık).

@@ -80,6 +80,8 @@ data class SubtitleStyle(
     val pictureScale: Int = 1000,
     /** Vays Siti: akıllı yerleşim (sığdırma, tuşa taşmama, kısa ad, yumuşak zemin); kapalıyken 1.0.8 davranışı. */
     val smartLayout: Boolean = true,
+    /** Vays Siti: örtü zeminlerinin renk canlılığı (yüzde, 80–180): TV'nin HDMI resmine uyguladığı renk işlemini karşılar. */
+    val colorBoost: Int = 100,
 ) {
     companion object {
         const val DEFAULT_BACKGROUND_COLOR = "#101014"
@@ -510,6 +512,7 @@ class SubtitleServer(
                 "wholeLine" to (style.nameColorMode == NameColorMode.LINE),
                 "pictureScale" to style.pictureScale.coerceIn(900, 1100),
                 "smart" to style.smartLayout,
+                "colorBoost" to style.colorBoost.coerceIn(80, 180),
             ) + listOfNotNull(
                 SubtitleStyle.hex(style.textHex)?.let { "textHex" to it },
                 style.hdmiInput?.takeIf { it in 1..4 }?.let { "hdmiInput" to it },
