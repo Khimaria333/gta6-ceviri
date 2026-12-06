@@ -28,6 +28,7 @@ import com.couchsubs.mobile.tv.InstalledTv
 import com.couchsubs.mobile.tv.LgSessionRenewalPolicy
 import com.couchsubs.mobile.tv.TvBrand
 import org.json.JSONObject
+import com.couchsubs.mobile.core.isClose
 import java.security.KeyStore
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
@@ -741,8 +742,13 @@ class AppSettings(context: Context) : AreaStore {
 
     /** Altyazının arandığı bölge (Ayarlar › Altyazı alanı; iPhone ile aynı hazır seçimler ve Özel). */
     var region: com.couchsubs.mobile.core.CropRegion
-        get() = com.couchsubs.mobile.core.cropRegionFrom(prefs.getString("region", null)?.let { runCatching { JSONObject(it) }.getOrNull() })
-            ?: com.couchsubs.mobile.core.CropRegion()
+        get() {
+            val bottom = com.couchsubs.mobile.core.AreaPreset.BOTTOM.region!!
+            val saved = com.couchsubs.mobile.core.cropRegionFrom(prefs.getString("region", null)?.let { runCatching { JSONObject(it) }.getOrNull() })
+                ?: return bottom
+            // Vays Siti: eski Alt bölge (dibi 0.97) yeni Alt bölgeye (görev satırını da kapsar) geçer.
+            return if (saved.isClose(com.couchsubs.mobile.core.CropRegion())) bottom else saved
+        }
         set(value) = prefs.edit().putString("region", value.toJson().toString()).apply()
 
     var areaPreset: com.couchsubs.mobile.core.AreaPreset

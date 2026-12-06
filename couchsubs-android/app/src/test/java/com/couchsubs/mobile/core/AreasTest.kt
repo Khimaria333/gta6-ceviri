@@ -15,7 +15,7 @@ import java.util.concurrent.TimeUnit
 class AreasTest {
     @Test
     fun presetsMatchTheirRegions() {
-        assertEquals(AreaPreset.BOTTOM, AreaPreset.matching(CropRegion()))
+        assertEquals(AreaPreset.BOTTOM, AreaPreset.matching(CropRegion(bottom = 0.99)))
         assertEquals(AreaPreset.TOP, AreaPreset.matching(CropRegion(top = 0.03, bottom = 0.38, left = 0.14, right = 0.86)))
         assertEquals(AreaPreset.FULL, AreaPreset.matching(CropRegion(0.0, 1.0, 0.0, 1.0)))
         assertEquals(AreaPreset.CUSTOM, AreaPreset.matching(CropRegion(top = 0.5)))
