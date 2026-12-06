@@ -476,6 +476,14 @@ private fun PlacementTile() {
         SliderRow("TV renk canlılığı", "%" + colorBoost.toInt(), colorBoost,
             { colorBoost = (Math.round(it / 5f) * 5).toFloat(); settings.tvColorBoost = colorBoost.toInt() }, valueRange = 80f..180f,
             note = "Çeviri kutuları oyunun zemininden soluk ya da grimsi görünüyorsa artır (renkli bir menüye bakarak). PS5'te HDR açıksa fark daha büyüktür.")
+        var videoLine by remember { mutableStateOf(com.couchsubs.mobile.remoteplay.VideoDiag.line()) }
+        androidx.compose.runtime.LaunchedEffect(Unit) {
+            while (true) {
+                videoLine = com.couchsubs.mobile.remoteplay.VideoDiag.line()
+                kotlinx.coroutines.delay(1000)
+            }
+        }
+        Caption(videoLine)
         // Vays Siti: çeviriler İngilizcenin tam üstüne gelmiyorsa (kenarlara doğru kayıyorsa) TV resminin boyu ayarlanır.
         var pictureScale by remember { mutableStateOf(settings.tvPictureScale.toFloat()) }
         SliderRow("TV görüntü ölçeği", "%" + String.format(java.util.Locale.ROOT, "%.1f", pictureScale / 10f), pictureScale,
@@ -1341,4 +1349,12 @@ private fun PoliceRadioTile() {
         }
         Caption(status)
     }
+    var videoLine by remember { mutableStateOf(com.couchsubs.mobile.remoteplay.VideoDiag.line()) }
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        while (true) {
+            videoLine = com.couchsubs.mobile.remoteplay.VideoDiag.line()
+            kotlinx.coroutines.delay(1000)
+        }
+    }
+    Caption(videoLine)
 }

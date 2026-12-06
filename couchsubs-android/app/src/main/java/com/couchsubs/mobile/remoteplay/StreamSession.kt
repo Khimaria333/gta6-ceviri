@@ -815,6 +815,7 @@ class StreamSession(
         val frames = NativeFrameListener { buffer, frameWidth, frameHeight, rowStride, colorFormat, chroma ->
             framesReceived++
             watchdog.picture(SystemClock.elapsedRealtime())
+            VideoDiag.update(frameWidth, frameHeight, colorFormat, chroma)
             if (!described) {
                 described = true
                 val text = "PS5: ilk kare ${frameWidth}x$frameHeight biçim 0x${Integer.toHexString(colorFormat)}"

@@ -434,6 +434,24 @@ static bool ensure_frame_buffer(CouchSubsVideoDecoder *decoder, JNIEnv *env, siz
 	return true;
 }
 
+/* Vays Siti: esnek biçimde renk düzleminin iç içe (NV12) mi düzlemsel (I420) mi olduğunu bir satırdan anlar: iç içede
+ * yan yana baytlar (U, V) birbirinden, iki adım ötedekilerden (U, U) daha çok farklıdır. Ayırt edilemezse (düz renkli
+ * sahne) iç içe sayılır; donanım çözücülerinin çoğu NV12 verir. */
+static bool looks_interleaved(const uint8_t *base, size_t plane, size_t end, size_t stride, size_t ch)
+{
+	size_t row = plane + stride * (ch / 2);
+	if(row + stride > end || stride < 64)
+		return true;
+	const uint8_t *r = base + row;
+	unsigned long same = 0, adjacent = 0;
+	for(size_t i = 0; i + 2 < stride; i += 2)
+	{
+		same += (unsigned long)abs((int)r[i] - (int)r[i + 2]);
+		adjacent += (unsigned long)abs((int)r[i] - (int)r[i + 1]);
+	}
+	return adjacent * 10 >= same * 13 || adjacent < stride / 4;
+}
+
 /* Renk düzlemlerini (U, V; yarım çözünürlük, sıkışık) kare arabelleğinde Y'nin ardına kopyalar. Yalnız düzeni kesin
  * bilinen biçimlerde (I420, NV12, NV21); diğerlerinde false döner, Java tarafı gri tonla sürer. Ekran yazısının
  * özgün renklerini (zemin, yazı) bulmak içindir; yazı tanıma yine yalnız parlaklıkla okur. */
@@ -468,11 +486,48 @@ static bool copy_chroma(CouchSubsVideoDecoder *decoder, const uint8_t *base, siz
 			}
 			return true;
 		}
+		case 0x32315659: /* YV12: önce V, sonra U; renk satırı 16'ya hizalı */
+		{
+			size_t cstride = ((stride / 2) + 15) & ~(size_t)15;
+			size_t v0 = plane;
+			size_t u0 = plane + cstride * (slice / 2);
+			if(u0 + (ct + ch - 1) * cstride + cl + cw > end)
+				return false;
+			for(size_t y = 0; y < ch; y++)
+			{
+				memcpy(dst_u + y * cw, base + u0 + (ct + y) * cstride + cl, cw);
+				memcpy(dst_v + y * cw, base + v0 + (ct + y) * cstride + cl, cw);
+			}
+			return true;
+		}
+		/* Vays Siti: Qualcomm (Snapdragon) çözücüsünün NV12'si: renk düzlemi 4096 bayta hizalı başlar. */
+		case 0x7FA30C04:
+			if((plane - start) % 4096 != 0)
+				plane = start + (((plane - start) + 4095) & ~(size_t)4095);
+			/* fall through */
 		case 21: /* NV12: UV iç içe */
 		case 39:
 		case 0x11: /* NV21: VU iç içe */
+		case COLOR_FORMAT_YUV420_FLEXIBLE: /* esnek ve 0x23: düzen satırdan anlaşılır (bkz. aşağı) */
+		case 0x23:
 		{
 			bool vu = f->color_format == 0x11;
+			bool flexible = f->color_format == COLOR_FORMAT_YUV420_FLEXIBLE || f->color_format == 0x23;
+			if(flexible && !looks_interleaved(base, plane, end, stride, ch))
+			{
+				/* Düzlemsel (I420): U düzlemi, ardından V düzlemi (satır adımı yarım). */
+				size_t cstride = stride / 2;
+				size_t u0 = plane;
+				size_t v0 = plane + cstride * (slice / 2);
+				if(v0 + (ct + ch - 1) * cstride + cl + cw > end)
+					return false;
+				for(size_t y = 0; y < ch; y++)
+				{
+					memcpy(dst_u + y * cw, base + u0 + (ct + y) * cstride + cl, cw);
+					memcpy(dst_v + y * cw, base + v0 + (ct + y) * cstride + cl, cw);
+				}
+				return true;
+			}
 			if(plane + (ct + ch - 1) * stride + 2 * (cl + cw) > end)
 				return false;
 			for(size_t y = 0; y < ch; y++)
