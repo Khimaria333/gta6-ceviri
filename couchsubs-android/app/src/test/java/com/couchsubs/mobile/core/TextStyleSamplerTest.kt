@@ -196,6 +196,6 @@ class TextStyleSamplerTest {
         assertEquals(MissionLine.STYLE, mission.styles!!.single()!!.surface)
         val item = RegionWatcher.renderBlocks(mission, mission.blocks!!, listOf("Polislerden kurtul"), listOf(false), emptyList()).single().second
         assertEquals("\u25BA Polislerden kurtul", item.translation)
-        assertEquals("#7A4E00", item.surface!!.background)
+        assertEquals("#16130A", item.surface!!.background)
     }
 }

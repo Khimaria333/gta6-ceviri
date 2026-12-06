@@ -26,7 +26,9 @@ enum class AreaPreset {
     /** Hazır seçimin bölgesi; [CUSTOM] için null (kayıtlı bölge kullanılır). */
     val region: CropRegion?
         get() = when (this) {
-            BOTTOM -> CropRegion()
+            // Vays Siti: GTA 6'nın görev satırı altyazının hemen altında, ekranın en dibinde: bölge onu da kapsar ki görev
+            // satırı ayrılıp kendi renginde çevrilsin ve altyazı onun üstüne kaysın (0.97'de satırın alt ucu kesiliyordu).
+            BOTTOM -> CropRegion(bottom = 0.99)
             TOP -> CropRegion(top = 0.03, bottom = 0.38, left = 0.14, right = 0.86)
             FULL -> CropRegion(top = 0.0, bottom = 1.0, left = 0.0, right = 1.0)
             CUSTOM -> null

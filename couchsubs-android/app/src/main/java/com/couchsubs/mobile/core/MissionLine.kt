@@ -27,7 +27,8 @@ class MissionLine {
          * Türkçesi altyazıyla ve öbür ekran yazılarıyla aynı görünüyor, hangisinin görev olduğu anlaşılmıyordu. TV ve
          * önizlemeler bu zemini öğenin yüzeyinden çizer (Mac/iPhone: MissionLine.style, Windows: MissionLine.Style).
          */
-        val STYLE = TextSurface("#7A4E00", "#FFFFFF")
+        // Vays Siti: koyu zemin üstünde GTA sarısı yazı; altyazının beyazından ayrı, görev olduğu ilk bakışta anlaşılır.
+        val STYLE = TextSurface("#16130A", "#FFC83D")
         /** Görev çevirisinin başındaki hedef imi (yaygın yazı tiplerinde bulunan dolu üçgen; emoji değildir). */
         const val MARKER = "\u25BA "
 
