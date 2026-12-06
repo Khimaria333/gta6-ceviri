@@ -96,7 +96,13 @@ class RadioMatcher(lines: List<Pair<String, String>>, private val minScore: Doub
 
         /** Paket: gzip JSON {format:1, lines:[[en, tr], ...]} (tools/packs/gta6_telsiz.py). */
         fun load(stream: java.io.InputStream): RadioMatcher {
-            val text = java.util.zip.GZIPInputStream(stream).bufferedReader(Charsets.UTF_8).use { it.readText() }
+            // Android paketlerken .gz uzantılı varlığı açıp düz JSON olarak koyabilir: ilk iki bayta bakılır.
+            val buffered = java.io.BufferedInputStream(stream)
+            buffered.mark(2)
+            val gzip = buffered.read() == 0x1f && buffered.read() == 0x8b
+            buffered.reset()
+            val source = if (gzip) java.util.zip.GZIPInputStream(buffered) else buffered
+            val text = source.bufferedReader(Charsets.UTF_8).use { it.readText() }
             val array = org.json.JSONObject(text).getJSONArray("lines")
             val lines = ArrayList<Pair<String, String>>(array.length())
             for (i in 0 until array.length()) {

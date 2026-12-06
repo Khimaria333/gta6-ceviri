@@ -134,7 +134,7 @@ object PoliceRadio : NativeAudioListener {
         if (!busy.compareAndSet(false, true)) return
         Thread({
             try {
-                val m = matcher ?: Services.appContext.assets.open("gta6-telsiz.json.gz").use { RadioMatcher.load(it) }.also { matcher = it }
+                val m = matcher ?: openPack().use { RadioMatcher.load(it) }.also { matcher = it }
                 if (whisper == 0L) whisper = WhisperBridge.open(RadioModel.file(Services.appContext).path)
                 if (whisper == 0L) { lastError = "model açılamadı (dosya bozuk olabilir: modeli silip yeniden indir)"; return@Thread }
                 val started = SystemClock.elapsedRealtime()
@@ -161,6 +161,12 @@ object PoliceRadio : NativeAudioListener {
                 busy.set(false)
             }
         }, "Vays Whisper").apply { isDaemon = true; priority = Thread.NORM_PRIORITY - 1 }.start()
+    }
+
+    /** Paket: Android .gz uzantısını kaldırıp açılmış koyabilir; iki ad da denenir. */
+    private fun openPack(): java.io.InputStream {
+        val assets = Services.appContext.assets
+        return try { assets.open("gta6-telsiz.json") } catch (_: java.io.IOException) { assets.open("gta6-telsiz.json.gz") }
     }
 
     private val THREADS = Runtime.getRuntime().availableProcessors().coerceIn(2, 4)

@@ -47,6 +47,11 @@ class RadioMatcherTest {
         assertNotNull(matcher.best("Officer down. Repeat, officer down."))
     }
 
+    @Test fun plainJsonPackLoadsToo() {
+        val json = java.util.zip.GZIPInputStream(File("src/main/assets/gta6-telsiz.json.gz").inputStream()).readBytes()
+        assertTrue(RadioMatcher.load(json.inputStream()).size > 3000)
+    }
+
     @Test fun repeatGuardShowsALineOnce() {
         val guard = RadioRepeatGuard(holdMs = 10_000)
         assertTrue(guard.allow("a", 0))
