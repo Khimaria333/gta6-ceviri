@@ -51,14 +51,20 @@ class PackSweep(private val known: (String) -> Boolean, private val clock: () ->
         fun glyphVariants(text: String): List<String> {
             val out = linkedSetOf(text.trim())
             var words = text.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
-            fun junk(word: String) = word.length <= 2 || word.none { it.isLetter() } ||
-                (word.length <= 3 && word.any { it.isDigit() } && word.any { it.isLetter() })
-            repeat(2) {
-                if (words.size > 1 && junk(words.last())) words = words.dropLast(1)
-                if (words.size > 1 && junk(words.first())) words = words.drop(1)
-                if (words.isNotEmpty()) out.add(words.joinToString(" "))
-            }
+            // Önce yalnız sondaki simge, sonra baştaki de: "3D View R3" → "3D View" (3D sözcüktür, atılmaz).
+            while (words.size > 1 && isGlyph(words.last())) words = words.dropLast(1)
+            out.add(words.joinToString(" "))
+            while (words.size > 1 && isGlyph(words.first())) words = words.drop(1)
+            out.add(words.joinToString(" "))
             return out.filter { letters(it) >= MIN_LETTERS }
+        }
+
+        private val PAD_BUTTONS = setOf("L1", "L2", "L3", "R1", "R2", "R3", "LB", "RB", "LT", "RT", "LS", "RS")
+
+        /** Kumanda simgesinin okunuşu: tuş adı (L3, R1), tek karakter (O, X, ©) ya da harfsiz parça (○, ⊗, □). */
+        fun isGlyph(word: String): Boolean {
+            val w = word.trim().trim('(', ')', '[', ']')
+            return w.isEmpty() || w.length == 1 || w.none { it.isLetter() } || w.uppercase() in PAD_BUTTONS
         }
     }
 
@@ -179,18 +185,18 @@ object GlyphTrim {
         val words = line.words ?: return line
         if (words.size < 2 || line.box == null) return line
         if (runCatching { known(line.text.trim()) }.getOrDefault(false)) return line
-        fun junk(word: String) = word.length <= 2 || word.none { it.isLetter() } ||
-            (word.length <= 3 && word.any { it.isDigit() } && word.any { it.isLetter() })
-        var start = 0
         var end = words.size
-        repeat(2) {
-            if (end - start > 1 && junk(words[end - 1].text)) end--
-            if (end - start > 1 && junk(words[start].text)) start++
+        while (end > 1 && PackSweep.isGlyph(words[end - 1].text)) end--
+        var start = 0
+        // Önce yalnız sondaki simge atılır; satır yine bulunmazsa baştaki de.
+        var text = words.subList(0, end).joinToString(" ") { it.text }
+        if (end == words.size || !runCatching { known(text) }.getOrDefault(false)) {
+            while (end - start > 1 && PackSweep.isGlyph(words[start].text)) start++
+            if (start == 0 && end == words.size) return line
+            text = words.subList(start, end).joinToString(" ") { it.text }
+            if (!runCatching { known(text) }.getOrDefault(false)) return line
         }
-        if (start == 0 && end == words.size) return line
         val kept = words.subList(start, end)
-        val text = kept.joinToString(" ") { it.text }
-        if (!runCatching { known(text) }.getOrDefault(false)) return line
         val box = kept.map { it.box }.reduce { a, b -> a.union(b) }
         val icons = line.icons?.filter { PackSweep.overlapShare(it.box, box) > 0.5 }?.takeIf { it.isNotEmpty() }
         return line.copy(text = text, box = box, words = kept, icons = icons)

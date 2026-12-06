@@ -2687,7 +2687,11 @@
   function fitDrawn(el, width, size) {
     for (var tries = 0; tries < 4; tries++) {
       var widest = 0;
-      for (var i = 0; i < el.children.length; i++) widest = Math.max(widest, el.children[i].scrollWidth);
+      for (var i = 0; i < el.children.length; i++) {
+        // Vays Siti: yumuşak zemin katmanı (smartGround) yazı değildir; kutudan bilerek taşar.
+        if (el.children[i].className === 'exact-ground') continue;
+        widest = Math.max(widest, el.children[i].scrollWidth);
+      }
       if (widest <= Math.ceil(width) + 0.5 || widest <= 0) return;
       size = Math.max(1, Math.floor(size * width / widest * 100) / 100 - tries * 0.5);
       el.style.fontSize = size + 'px';
