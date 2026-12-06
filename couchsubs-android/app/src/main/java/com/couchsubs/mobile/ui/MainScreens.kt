@@ -217,6 +217,7 @@ fun MainScreen(
                     }
                     AnimatedNote(status.error)
                     TvAppUpdateCard(onTvUpdate)
+                    AppUpdateCard()
                     // Perde: TV önizlemesi kahraman alan; altyazının nerede görüneceğini gösterir, dokununca hedef seçilir.
                     val targetLabel = targetName(settings)
                     val subtitlesLabel = stringResource(R.string.main_target)

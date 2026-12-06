@@ -3,4 +3,6 @@
 <!-- "Günlükleri paylaş": yalnız önbellekteki logs klasörü paylaşılır (ui/LogShareIntent.kt). -->
 <paths>
     <cache-path name="logs" path="logs/" />
+    <!-- Vays Siti: uygulama içinden güncelleme (indirilen APK). -->
+    <cache-path name="update" path="update/" />
 </paths>

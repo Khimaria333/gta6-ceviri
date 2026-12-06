@@ -1062,6 +1062,7 @@ private fun AppPage(onOpen: (SettingsPageId) -> Unit, actions: SettingsActions) 
     var sendingLog by remember { mutableStateOf(false) }
     var confirmSetupAgain by remember { mutableStateOf(false) }
     // Vays Siti: tek görünüm (koyu neon); görünüm seçici yok.
+    AppUpdateRow()
     // "Ekranı Karart" (#1584): görüntü ilk geldiğinde ekran kendiliğinden kararır (iPhone, Mac, Windows ile aynı).
     var dimOnStart by remember { mutableStateOf(settings.dimScreenOnStart) }
     Tile(Modifier.fillMaxWidth(), spacing = Tokens.Space.unit) {
