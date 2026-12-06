@@ -497,7 +497,7 @@ private fun AccountAvatar(badge: String, icon: ImageVector, on: Boolean) {
     Box(Modifier.size(44.dp).clearAndSetSemantics { }, contentAlignment = Alignment.Center) {
         if (on) {
             Box(Modifier.size(44.dp).border(1.5.dp, Tokens.Color.accent, CircleShape))
-            Box(Modifier.size(36.dp).background(Brush.linearGradient(listOf(Color(0xFFFFCB63), Tokens.Color.peach)), CircleShape),
+            Box(Modifier.size(36.dp).background(Brush.linearGradient(listOf(Color(0xFFFF6EBC), Color(0xFF8B3FD9))), CircleShape),
                 contentAlignment = Alignment.Center) {
                 Text(badge, style = Tokens.Type.label.copy(fontWeight = FontWeight.ExtraBold), color = Tokens.Color.onAccent)
             }

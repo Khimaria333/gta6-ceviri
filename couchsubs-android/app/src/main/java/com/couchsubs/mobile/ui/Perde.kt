@@ -457,7 +457,7 @@ fun Celebration(size: Dp = 64.dp) {
             }
         }
         Box(Modifier.size(size + 16.dp).background(soft, CircleShape))
-        Box(Modifier.size(size).background(Brush.linearGradient(listOf(Color(0xFFFFD27A), Color(0xFFF0A92C))), CircleShape),
+        Box(Modifier.size(size).background(Brush.linearGradient(listOf(Color(0xFFFF6EBC), Color(0xFF8B3FD9))), CircleShape),
             contentAlignment = Alignment.Center) {
             Icon(Icons.Filled.Check, null, tint = onAmber, modifier = Modifier.size(size * 0.5f).graphicsLayer {
                 scaleX = 0.3f + 0.7f * seat.value
@@ -598,7 +598,7 @@ fun PerdeScene() {
 
 /** Kapak paletleri (iPhone DSCoverArt.palettes ile aynı sıra): üst, alt, ışık, yazı. Son palet (gri) kapak yığınında kullanılmaz. */
 private val coverPalettes = listOf(
-    listOf(0xFFF49944, 0xFF992828, 0xFFFFD999, 0xFFFFF4E2),
+    listOf(0xFFFF2E97, 0xFF3A0F5C, 0xFFFF9DD0, 0xFFFFEFF8),
     listOf(0xFFE03E65, 0xFF3F123F, 0xFFFF9DB0, 0xFFFFECEF),
     listOf(0xFF346ED9, 0xFF0F1948, 0xFF97CAFF, 0xFFE6F2FF),
     listOf(0xFF23AEA6, 0xFF092F3B, 0xFF96F7E4, 0xFFE3FFF9),
@@ -767,18 +767,18 @@ enum class IconTone { PEACH, OLIVE, TEAL, PLUM, SKY, AMBER, GRAY, LIVE }
 @Composable
 fun IconTile(icon: ImageVector, tone: IconTone = IconTone.GRAY, size: Dp = 32.dp) {
     val (top, bottom) = when (tone) {
-        IconTone.PEACH -> Color(0xFFF4A27A) to Color(0xFFE07B4A)
-        IconTone.OLIVE -> Color(0xFFB4BE6A) to Color(0xFF8E9A45)
-        IconTone.TEAL -> Color(0xFF5CC2B7) to Color(0xFF3A9E94)
-        IconTone.PLUM -> Color(0xFFB892DC) to Color(0xFF9C6CC4)
-        IconTone.SKY -> Color(0xFF78AEE2) to Color(0xFF4F8FCB)
-        IconTone.AMBER -> Color(0xFFFFCB63) to Color(0xFFE9A52A)
-        IconTone.GRAY -> Color(0xFF8A8D96) to Color(0xFF5A5D66)
+        IconTone.PEACH -> Color(0xFFFF8AC8) to Color(0xFFE0247F)
+        IconTone.OLIVE -> Color(0xFF6FF2D2) to Color(0xFF16A98A)
+        IconTone.TEAL -> Color(0xFF5CE6FF) to Color(0xFF1E8FD9)
+        IconTone.PLUM -> Color(0xFFC98BFF) to Color(0xFF7B2FD6)
+        IconTone.SKY -> Color(0xFF7FD4FF) to Color(0xFF2F7BE0)
+        IconTone.AMBER -> Color(0xFFFF6EBC) to Color(0xFFB72BD6)
+        IconTone.GRAY -> Color(0xFF8F7AA3) to Color(0xFF4A3560)
         IconTone.LIVE -> Color(0xFFF28B6B) to Color(0xFFD9542F)
     }
     Box(Modifier.size(size).background(Brush.linearGradient(listOf(top, bottom)), RoundedCornerShape(size * 0.3f)).clearAndSetSemantics { },
         contentAlignment = Alignment.Center) {
-        Icon(icon, null, tint = if (tone == IconTone.AMBER) Color(0xFF1D1E22) else Color.White, modifier = Modifier.size(size * 0.55f))
+        Icon(icon, null, tint = Color.White, modifier = Modifier.size(size * 0.55f))
     }
 }
 

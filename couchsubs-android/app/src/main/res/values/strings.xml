@@ -937,7 +937,7 @@
     <string name="ss_devices">Cihazlar</string>
     <string name="ss_devices_hint">Konsol, TV, OBS</string>
     <string name="ss_app">Uygulama</string>
-    <string name="ss_app_hint">Tema, Gizlilik, Yardım</string>
+    <string name="ss_app_hint">Ekran, Bildirimler, Yardım</string>
     <string name="ss_advanced_note">Bekleme süreleri, okuma ve teknik ayarlar.</string>
     <string name="ss_notice_title">Ayarlar yenilendi</string>
     <string name="ss_notice_body">Her şey artık beş bölümde: Çeviri, Altyazı, Okuma, Cihazlar ve Uygulama. Teknik ayarlar Uygulama › Gelişmiş\'te.</string>
