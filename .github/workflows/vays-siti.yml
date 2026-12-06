@@ -37,6 +37,15 @@ jobs:
           gradle-version: 8.11.1
       - name: TV sayfası testleri
         run: node --test scripts/tv-discovery.test.js scripts/tv-android-overlay.test.js scripts/tv-android-background.test.js
+      - name: TV görsel test seti (fotoğraflardaki ekranlar)
+        run: |
+          python3 -m pip install --quiet playwright
+          python3 tools/tv-harness/run_all.py "$RUNNER_TEMP/tv-shots"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tv-goruntuleri
+          path: ${{ runner.temp }}/tv-shots
       - name: TV uygulaması testleri
         working-directory: tv-android
         run: gradle testSideloadReleaseUnitTest --no-daemon

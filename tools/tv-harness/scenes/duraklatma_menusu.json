@@ -1,0 +1,283 @@
+{
+ "backdrop": "linear-gradient(90deg,#2a3352 0,#2a3352 30%,#6a5aa0 31%)",
+ "icons": [
+  [
+   0.045,
+   0.27,
+   0.065,
+   0.305
+  ],
+  [
+   0.045,
+   0.34500000000000003,
+   0.065,
+   0.38
+  ],
+  [
+   0.045,
+   0.42000000000000004,
+   0.065,
+   0.45499999999999996
+  ],
+  [
+   0.045,
+   0.495,
+   0.065,
+   0.53
+  ],
+  [
+   0.045,
+   0.5700000000000001,
+   0.065,
+   0.605
+  ],
+  [
+   0.045,
+   0.645,
+   0.065,
+   0.6799999999999999
+  ]
+ ],
+ "items": [
+  {
+   "box": {
+    "left": 0.075,
+    "top": 0.275,
+    "right": 0.121,
+    "bottom": 0.3
+   },
+   "line": 0.025,
+   "text": "Harita",
+   "bg": "#2a3352",
+   "fg": "#ffffff",
+   "weight": 400,
+   "upper": false,
+   "align": "left",
+   "lineH": 0.025,
+   "cover": {
+    "left": 0.075,
+    "top": 0.275,
+    "right": 0.121,
+    "bottom": 0.3
+   },
+   "grow": {
+    "left": 0.075,
+    "top": 0.275,
+    "right": 0.28,
+    "bottom": 0.3
+   },
+   "surface": {
+    "background": "#2a3352",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "left",
+    "bold": false,
+    "condensed": true,
+    "upper": false
+   },
+   "group": 2
+  },
+  {
+   "box": {
+    "left": 0.075,
+    "top": 0.35000000000000003,
+    "right": 0.109,
+    "bottom": 0.375
+   },
+   "line": 0.025,
+   "text": "Oyun",
+   "bg": "#2a3352",
+   "fg": "#ffffff",
+   "weight": 400,
+   "upper": false,
+   "align": "left",
+   "lineH": 0.025,
+   "cover": {
+    "left": 0.075,
+    "top": 0.35000000000000003,
+    "right": 0.109,
+    "bottom": 0.375
+   },
+   "grow": {
+    "left": 0.075,
+    "top": 0.35000000000000003,
+    "right": 0.28,
+    "bottom": 0.375
+   },
+   "surface": {
+    "background": "#2a3352",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "left",
+    "bold": false,
+    "condensed": true,
+    "upper": false
+   },
+   "group": 2
+  },
+  {
+   "box": {
+    "left": 0.075,
+    "top": 0.42500000000000004,
+    "right": 0.121,
+    "bottom": 0.44999999999999996
+   },
+   "line": 0.025,
+   "text": "Dükkân",
+   "bg": "#2a3352",
+   "fg": "#ffffff",
+   "weight": 400,
+   "upper": false,
+   "align": "left",
+   "lineH": 0.025,
+   "cover": {
+    "left": 0.075,
+    "top": 0.42500000000000004,
+    "right": 0.121,
+    "bottom": 0.44999999999999996
+   },
+   "grow": {
+    "left": 0.075,
+    "top": 0.42500000000000004,
+    "right": 0.28,
+    "bottom": 0.44999999999999996
+   },
+   "surface": {
+    "background": "#2a3352",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "left",
+    "bold": false,
+    "condensed": true,
+    "upper": false
+   },
+   "group": 2
+  },
+  {
+   "box": {
+    "left": 0.075,
+    "top": 0.5,
+    "right": 0.121,
+    "bottom": 0.5249999999999999
+   },
+   "line": 0.025,
+   "text": "Yardım",
+   "bg": "#2a3352",
+   "fg": "#ffffff",
+   "weight": 400,
+   "upper": false,
+   "align": "left",
+   "lineH": 0.025,
+   "cover": {
+    "left": 0.075,
+    "top": 0.5,
+    "right": 0.121,
+    "bottom": 0.5249999999999999
+   },
+   "grow": {
+    "left": 0.075,
+    "top": 0.5,
+    "right": 0.28,
+    "bottom": 0.5249999999999999
+   },
+   "surface": {
+    "background": "#2a3352",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "left",
+    "bold": false,
+    "condensed": true,
+    "upper": false
+   },
+   "group": 2
+  },
+  {
+   "box": {
+    "left": 0.075,
+    "top": 0.575,
+    "right": 0.187,
+    "bottom": 0.6
+   },
+   "line": 0.025,
+   "text": "Fotoğraf Stüdyosu",
+   "bg": "#2a3352",
+   "fg": "#ffffff",
+   "weight": 400,
+   "upper": false,
+   "align": "left",
+   "lineH": 0.025,
+   "cover": {
+    "left": 0.075,
+    "top": 0.575,
+    "right": 0.187,
+    "bottom": 0.6
+   },
+   "grow": {
+    "left": 0.075,
+    "top": 0.575,
+    "right": 0.28,
+    "bottom": 0.6
+   },
+   "surface": {
+    "background": "#2a3352",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "left",
+    "bold": false,
+    "condensed": true,
+    "upper": false
+   },
+   "group": 2
+  },
+  {
+   "box": {
+    "left": 0.075,
+    "top": 0.65,
+    "right": 0.127,
+    "bottom": 0.675
+   },
+   "line": 0.025,
+   "text": "Ayarlar",
+   "bg": "#2a3352",
+   "fg": "#ffffff",
+   "weight": 400,
+   "upper": false,
+   "align": "left",
+   "lineH": 0.025,
+   "cover": {
+    "left": 0.075,
+    "top": 0.65,
+    "right": 0.127,
+    "bottom": 0.675
+   },
+   "grow": {
+    "left": 0.075,
+    "top": 0.65,
+    "right": 0.28,
+    "bottom": 0.675
+   },
+   "surface": {
+    "background": "#2a3352",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "left",
+    "bold": false,
+    "condensed": true,
+    "upper": false
+   },
+   "group": 2
+  }
+ ]
+}

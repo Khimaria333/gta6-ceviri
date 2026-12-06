@@ -1,0 +1,462 @@
+{
+ "backdrop": "linear-gradient(90deg,#9a6ad0,#b47ad8)",
+ "items": [
+  {
+   "box": {
+    "left": 0.02,
+    "top": 0.18,
+    "right": 0.22999999999999998,
+    "bottom": 0.205
+   },
+   "line": 0.025,
+   "text": "Yeniden kalibre edildi (%22)",
+   "bg": "#9e6dd1",
+   "fg": "#ffffff",
+   "weight": 400,
+   "upper": false,
+   "align": "left",
+   "lineH": 0.025,
+   "cover": {
+    "left": 0.02,
+    "top": 0.18,
+    "right": 0.22999999999999998,
+    "bottom": 0.205
+   },
+   "grow": {
+    "left": 0.02,
+    "top": 0.18,
+    "right": 0.45,
+    "bottom": 0.205
+   },
+   "surface": {
+    "background": "#9e6dd1",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "left",
+    "bold": false,
+    "condensed": true,
+    "upper": false
+   },
+   "group": 4,
+   "bg2": "#a370d3",
+   "bgDir": "h"
+  },
+  {
+   "box": {
+    "left": 0.02,
+    "top": 0.238,
+    "right": 0.18499999999999997,
+    "bottom": 0.263
+   },
+   "line": 0.025,
+   "text": "Geçmişin peşinde (%20)",
+   "bg": "#9e6dd1",
+   "fg": "#ffffff",
+   "weight": 400,
+   "upper": false,
+   "align": "left",
+   "lineH": 0.025,
+   "cover": {
+    "left": 0.02,
+    "top": 0.238,
+    "right": 0.18499999999999997,
+    "bottom": 0.263
+   },
+   "grow": {
+    "left": 0.02,
+    "top": 0.238,
+    "right": 0.45,
+    "bottom": 0.263
+   },
+   "surface": {
+    "background": "#9e6dd1",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "left",
+    "bold": false,
+    "condensed": true,
+    "upper": false
+   },
+   "group": 4,
+   "bg2": "#a370d3",
+   "bgDir": "h"
+  },
+  {
+   "box": {
+    "left": 0.02,
+    "top": 0.296,
+    "right": 0.18499999999999997,
+    "bottom": 0.321
+   },
+   "line": 0.025,
+   "text": "Bir hayat kurmak (%19)",
+   "bg": "#9e6dd1",
+   "fg": "#ffffff",
+   "weight": 400,
+   "upper": false,
+   "align": "left",
+   "lineH": 0.025,
+   "cover": {
+    "left": 0.02,
+    "top": 0.296,
+    "right": 0.18499999999999997,
+    "bottom": 0.321
+   },
+   "grow": {
+    "left": 0.02,
+    "top": 0.296,
+    "right": 0.45,
+    "bottom": 0.321
+   },
+   "surface": {
+    "background": "#9e6dd1",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "left",
+    "bold": false,
+    "condensed": true,
+    "upper": false
+   },
+   "group": 4,
+   "bg2": "#a370d3",
+   "bgDir": "h"
+  },
+  {
+   "box": {
+    "left": 0.02,
+    "top": 0.354,
+    "right": 0.13249999999999998,
+    "bottom": 0.379
+   },
+   "line": 0.025,
+   "text": "GÜN IŞIĞI (%17)",
+   "bg": "#9e6dd1",
+   "fg": "#ffffff",
+   "weight": 400,
+   "upper": false,
+   "align": "left",
+   "lineH": 0.025,
+   "cover": {
+    "left": 0.02,
+    "top": 0.354,
+    "right": 0.13249999999999998,
+    "bottom": 0.379
+   },
+   "grow": {
+    "left": 0.02,
+    "top": 0.354,
+    "right": 0.45,
+    "bottom": 0.379
+   },
+   "surface": {
+    "background": "#9e6dd1",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "left",
+    "bold": false,
+    "condensed": true,
+    "upper": false
+   },
+   "group": 4,
+   "bg2": "#a370d3",
+   "bgDir": "h"
+  },
+  {
+   "box": {
+    "left": 0.02,
+    "top": 0.41200000000000003,
+    "right": 0.08,
+    "bottom": 0.437
+   },
+   "line": 0.025,
+   "text": "Boş Yuva",
+   "bg": "#9e6dd1",
+   "fg": "#ffffff",
+   "weight": 400,
+   "upper": false,
+   "align": "left",
+   "lineH": 0.025,
+   "cover": {
+    "left": 0.02,
+    "top": 0.41200000000000003,
+    "right": 0.08,
+    "bottom": 0.437
+   },
+   "grow": {
+    "left": 0.02,
+    "top": 0.41200000000000003,
+    "right": 0.45,
+    "bottom": 0.437
+   },
+   "surface": {
+    "background": "#9e6dd1",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "left",
+    "bold": false,
+    "condensed": true,
+    "upper": false
+   },
+   "group": 4,
+   "bg2": "#a370d3",
+   "bgDir": "h"
+  },
+  {
+   "box": {
+    "left": 0.02,
+    "top": 0.47000000000000003,
+    "right": 0.08,
+    "bottom": 0.495
+   },
+   "line": 0.025,
+   "text": "Boş Yuva",
+   "bg": "#9e6dd1",
+   "fg": "#ffffff",
+   "weight": 400,
+   "upper": false,
+   "align": "left",
+   "lineH": 0.025,
+   "cover": {
+    "left": 0.02,
+    "top": 0.47000000000000003,
+    "right": 0.08,
+    "bottom": 0.495
+   },
+   "grow": {
+    "left": 0.02,
+    "top": 0.47000000000000003,
+    "right": 0.45,
+    "bottom": 0.495
+   },
+   "surface": {
+    "background": "#9e6dd1",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "left",
+    "bold": false,
+    "condensed": true,
+    "upper": false
+   },
+   "group": 4,
+   "bg2": "#a370d3",
+   "bgDir": "h"
+  },
+  {
+   "box": {
+    "left": 0.02,
+    "top": 0.528,
+    "right": 0.08,
+    "bottom": 0.553
+   },
+   "line": 0.025,
+   "text": "Boş Yuva",
+   "bg": "#9e6dd1",
+   "fg": "#ffffff",
+   "weight": 400,
+   "upper": false,
+   "align": "left",
+   "lineH": 0.025,
+   "cover": {
+    "left": 0.02,
+    "top": 0.528,
+    "right": 0.08,
+    "bottom": 0.553
+   },
+   "grow": {
+    "left": 0.02,
+    "top": 0.528,
+    "right": 0.45,
+    "bottom": 0.553
+   },
+   "surface": {
+    "background": "#9e6dd1",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "left",
+    "bold": false,
+    "condensed": true,
+    "upper": false
+   },
+   "group": 4,
+   "bg2": "#a370d3",
+   "bgDir": "h"
+  },
+  {
+   "box": {
+    "left": 0.02,
+    "top": 0.5860000000000001,
+    "right": 0.08,
+    "bottom": 0.611
+   },
+   "line": 0.025,
+   "text": "Boş Yuva",
+   "bg": "#9e6dd1",
+   "fg": "#ffffff",
+   "weight": 400,
+   "upper": false,
+   "align": "left",
+   "lineH": 0.025,
+   "cover": {
+    "left": 0.02,
+    "top": 0.5860000000000001,
+    "right": 0.08,
+    "bottom": 0.611
+   },
+   "grow": {
+    "left": 0.02,
+    "top": 0.5860000000000001,
+    "right": 0.45,
+    "bottom": 0.611
+   },
+   "surface": {
+    "background": "#9e6dd1",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "left",
+    "bold": false,
+    "condensed": true,
+    "upper": false
+   },
+   "group": 4,
+   "bg2": "#a370d3",
+   "bgDir": "h"
+  },
+  {
+   "box": {
+    "left": 0.02,
+    "top": 0.644,
+    "right": 0.08,
+    "bottom": 0.669
+   },
+   "line": 0.025,
+   "text": "Boş Yuva",
+   "bg": "#9e6dd1",
+   "fg": "#ffffff",
+   "weight": 400,
+   "upper": false,
+   "align": "left",
+   "lineH": 0.025,
+   "cover": {
+    "left": 0.02,
+    "top": 0.644,
+    "right": 0.08,
+    "bottom": 0.669
+   },
+   "grow": {
+    "left": 0.02,
+    "top": 0.644,
+    "right": 0.45,
+    "bottom": 0.669
+   },
+   "surface": {
+    "background": "#9e6dd1",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "left",
+    "bold": false,
+    "condensed": true,
+    "upper": false
+   },
+   "group": 4,
+   "bg2": "#a370d3",
+   "bgDir": "h"
+  },
+  {
+   "box": {
+    "left": 0.62,
+    "top": 0.18,
+    "right": 0.8,
+    "bottom": 0.205
+   },
+   "line": 0.025,
+   "text": "YENİDEN KALİBRE EDİLDİ (%22)",
+   "bg": "#b07ad8",
+   "fg": "#ffffff",
+   "weight": 700,
+   "upper": true,
+   "align": "left",
+   "lineH": 0.025,
+   "cover": {
+    "left": 0.62,
+    "top": 0.18,
+    "right": 0.8,
+    "bottom": 0.205
+   },
+   "grow": {
+    "left": 0.56,
+    "top": 0.18,
+    "right": 0.8600000000000001,
+    "bottom": 0.205
+   },
+   "surface": {
+    "background": "#b07ad8",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "left",
+    "bold": true,
+    "condensed": true,
+    "upper": true
+   }
+  },
+  {
+   "box": {
+    "left": 0.62,
+    "top": 0.6,
+    "right": 0.93,
+    "bottom": 0.68
+   },
+   "line": 0.04,
+   "text": "Cal, Donnie'nin ölümünden sonra bunalıma girmiştir. Jason ve Lucia hem kafasını dağıtmak hem de kaybettikleri dostlarını anmak için onu balığa çıkarır.",
+   "bg": "#5a4a6a",
+   "fg": "#ffffff",
+   "weight": 400,
+   "upper": false,
+   "align": "left",
+   "lineH": 0.04,
+   "cover": {
+    "left": 0.62,
+    "top": 0.6,
+    "right": 0.93,
+    "bottom": 0.68
+   },
+   "grow": {
+    "left": 0.62,
+    "top": 0.6,
+    "right": 0.95,
+    "bottom": 0.7
+   },
+   "surface": {
+    "background": "#5a4a6a",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "left",
+    "bold": false,
+    "condensed": true,
+    "upper": false
+   },
+   "rows": 2
+  }
+ ]
+}

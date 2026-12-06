@@ -1,0 +1,237 @@
+{
+ "backdrop": "#7fd6e8",
+ "icons": [
+  [
+   0.855,
+   0.66,
+   0.875,
+   0.695
+  ],
+  [
+   0.855,
+   0.7100000000000001,
+   0.875,
+   0.745
+  ],
+  [
+   0.855,
+   0.76,
+   0.875,
+   0.7949999999999999
+  ],
+  [
+   0.855,
+   0.81,
+   0.875,
+   0.845
+  ],
+  [
+   0.855,
+   0.8600000000000001,
+   0.875,
+   0.895
+  ]
+ ],
+ "items": [
+  {
+   "box": {
+    "left": 0.8,
+    "top": 0.665,
+    "right": 0.845,
+    "bottom": 0.69
+   },
+   "line": 0.025,
+   "text": "ORTALA",
+   "bg": "#5f9fb5",
+   "fg": "#ffffff",
+   "weight": 700,
+   "upper": true,
+   "align": "right",
+   "lineH": 0.025,
+   "cover": {
+    "left": 0.8,
+    "top": 0.665,
+    "right": 0.845,
+    "bottom": 0.69
+   },
+   "grow": {
+    "left": 0.68,
+    "top": 0.665,
+    "right": 0.85,
+    "bottom": 0.69
+   },
+   "surface": {
+    "background": "#5f9fb5",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "right",
+    "bold": true,
+    "condensed": true,
+    "upper": true
+   },
+   "group": 1
+  },
+  {
+   "box": {
+    "left": 0.785,
+    "top": 0.7150000000000001,
+    "right": 0.845,
+    "bottom": 0.74
+   },
+   "line": 0.025,
+   "text": "3B GÖRÜNÜM",
+   "bg": "#5f9fb5",
+   "fg": "#ffffff",
+   "weight": 700,
+   "upper": true,
+   "align": "right",
+   "lineH": 0.025,
+   "cover": {
+    "left": 0.785,
+    "top": 0.7150000000000001,
+    "right": 0.845,
+    "bottom": 0.74
+   },
+   "grow": {
+    "left": 0.665,
+    "top": 0.7150000000000001,
+    "right": 0.85,
+    "bottom": 0.74
+   },
+   "surface": {
+    "background": "#5f9fb5",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "right",
+    "bold": true,
+    "condensed": true,
+    "upper": true
+   },
+   "group": 1
+  },
+  {
+   "box": {
+    "left": 0.775,
+    "top": 0.765,
+    "right": 0.845,
+    "bottom": 0.7899999999999999
+   },
+   "line": 0.025,
+   "text": "İŞARET EKLE",
+   "bg": "#5f9fb5",
+   "fg": "#ffffff",
+   "weight": 700,
+   "upper": true,
+   "align": "right",
+   "lineH": 0.025,
+   "cover": {
+    "left": 0.775,
+    "top": 0.765,
+    "right": 0.845,
+    "bottom": 0.7899999999999999
+   },
+   "grow": {
+    "left": 0.655,
+    "top": 0.765,
+    "right": 0.85,
+    "bottom": 0.7899999999999999
+   },
+   "surface": {
+    "background": "#5f9fb5",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "right",
+    "bold": true,
+    "condensed": true,
+    "upper": true
+   },
+   "group": 1
+  },
+  {
+   "box": {
+    "left": 0.765,
+    "top": 0.8150000000000001,
+    "right": 0.845,
+    "bottom": 0.84
+   },
+   "line": 0.025,
+   "text": "HEDEF BELİRLE",
+   "bg": "#5f9fb5",
+   "fg": "#ffffff",
+   "weight": 700,
+   "upper": true,
+   "align": "right",
+   "lineH": 0.025,
+   "cover": {
+    "left": 0.765,
+    "top": 0.8150000000000001,
+    "right": 0.845,
+    "bottom": 0.84
+   },
+   "grow": {
+    "left": 0.645,
+    "top": 0.8150000000000001,
+    "right": 0.85,
+    "bottom": 0.84
+   },
+   "surface": {
+    "background": "#5f9fb5",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "right",
+    "bold": true,
+    "condensed": true,
+    "upper": true
+   },
+   "group": 1
+  },
+  {
+   "box": {
+    "left": 0.775,
+    "top": 0.865,
+    "right": 0.845,
+    "bottom": 0.8899999999999999
+   },
+   "line": 0.025,
+   "text": "MENÜYÜ KAPAT",
+   "bg": "#5f9fb5",
+   "fg": "#ffffff",
+   "weight": 700,
+   "upper": true,
+   "align": "right",
+   "lineH": 0.025,
+   "cover": {
+    "left": 0.775,
+    "top": 0.865,
+    "right": 0.845,
+    "bottom": 0.8899999999999999
+   },
+   "grow": {
+    "left": 0.655,
+    "top": 0.865,
+    "right": 0.85,
+    "bottom": 0.8899999999999999
+   },
+   "surface": {
+    "background": "#5f9fb5",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "right",
+    "bold": true,
+    "condensed": true,
+    "upper": true
+   },
+   "group": 1
+  }
+ ]
+}

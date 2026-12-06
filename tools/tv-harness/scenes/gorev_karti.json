@@ -1,0 +1,84 @@
+{
+ "backdrop": "#9ad7c2",
+ "items": [
+  {
+   "box": {
+    "left": 0.37,
+    "top": 0.215,
+    "right": 0.62,
+    "bottom": 0.245
+   },
+   "line": 0.03,
+   "text": "KYLE İÇİN KİMYASALLARI TOPLA",
+   "bg": "#2c2c30",
+   "fg": "#ffffff",
+   "weight": 700,
+   "upper": true,
+   "align": "left",
+   "lineH": 0.03,
+   "cover": {
+    "left": 0.37,
+    "top": 0.215,
+    "right": 0.62,
+    "bottom": 0.245
+   },
+   "grow": {
+    "left": 0.31,
+    "top": 0.215,
+    "right": 0.6799999999999999,
+    "bottom": 0.245
+   },
+   "surface": {
+    "background": "#2c2c30",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "left",
+    "bold": true,
+    "condensed": true,
+    "upper": true
+   }
+  },
+  {
+   "box": {
+    "left": 0.33,
+    "top": 0.265,
+    "right": 0.64,
+    "bottom": 0.345
+   },
+   "line": 0.04,
+   "text": "Kyle ekinlerine daha fazla ilaç hazırlamak için biraz kimyasala ihtiyacı olduğunu söyledi. Bahsettiği depoya git.",
+   "bg": "#3a3a3e",
+   "fg": "#ffffff",
+   "weight": 400,
+   "upper": false,
+   "align": "left",
+   "lineH": 0.04,
+   "cover": {
+    "left": 0.33,
+    "top": 0.265,
+    "right": 0.64,
+    "bottom": 0.345
+   },
+   "grow": {
+    "left": 0.33,
+    "top": 0.265,
+    "right": 0.665,
+    "bottom": 0.36
+   },
+   "surface": {
+    "background": "#3a3a3e",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "left",
+    "bold": false,
+    "condensed": true,
+    "upper": false
+   },
+   "rows": 2
+  }
+ ]
+}

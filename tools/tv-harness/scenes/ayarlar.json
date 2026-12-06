@@ -1,0 +1,525 @@
+{
+ "backdrop": "linear-gradient(90deg,#8f5fc0,#c48ad8)",
+ "items": [
+  {
+   "box": {
+    "left": 0.08,
+    "top": 0.15,
+    "right": 0.17,
+    "bottom": 0.175
+   },
+   "line": 0.025,
+   "text": "KONTROL ŞEMASI",
+   "bg": "#8a5cbc",
+   "fg": "#ffffff",
+   "weight": 700,
+   "upper": true,
+   "align": "left",
+   "lineH": 0.025,
+   "cover": {
+    "left": 0.08,
+    "top": 0.15,
+    "right": 0.17,
+    "bottom": 0.175
+   },
+   "grow": {
+    "left": 0.06,
+    "top": 0.15,
+    "right": 0.22000000000000003,
+    "bottom": 0.175
+   },
+   "surface": {
+    "background": "#8a5cbc",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "left",
+    "bold": true,
+    "condensed": true,
+    "upper": true
+   },
+   "group": 5
+  },
+  {
+   "box": {
+    "left": 0.19,
+    "top": 0.15,
+    "right": 0.24,
+    "bottom": 0.175
+   },
+   "line": 0.025,
+   "text": "OYNANIŞ",
+   "bg": "#8a5cbc",
+   "fg": "#ffffff",
+   "weight": 700,
+   "upper": true,
+   "align": "left",
+   "lineH": 0.025,
+   "cover": {
+    "left": 0.19,
+    "top": 0.15,
+    "right": 0.24,
+    "bottom": 0.175
+   },
+   "grow": {
+    "left": 0.17,
+    "top": 0.15,
+    "right": 0.29,
+    "bottom": 0.175
+   },
+   "surface": {
+    "background": "#8a5cbc",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "left",
+    "bold": true,
+    "condensed": true,
+    "upper": true
+   },
+   "group": 5
+  },
+  {
+   "box": {
+    "left": 0.255,
+    "top": 0.15,
+    "right": 0.305,
+    "bottom": 0.175
+   },
+   "line": 0.025,
+   "text": "GÖRÜNTÜ",
+   "bg": "#8a5cbc",
+   "fg": "#ffffff",
+   "weight": 700,
+   "upper": true,
+   "align": "left",
+   "lineH": 0.025,
+   "cover": {
+    "left": 0.255,
+    "top": 0.15,
+    "right": 0.305,
+    "bottom": 0.175
+   },
+   "grow": {
+    "left": 0.23500000000000001,
+    "top": 0.15,
+    "right": 0.355,
+    "bottom": 0.175
+   },
+   "surface": {
+    "background": "#8a5cbc",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "left",
+    "bold": true,
+    "condensed": true,
+    "upper": true
+   },
+   "group": 5
+  },
+  {
+   "box": {
+    "left": 0.32,
+    "top": 0.15,
+    "right": 0.36,
+    "bottom": 0.175
+   },
+   "line": 0.025,
+   "text": "KAMERA",
+   "bg": "#8a5cbc",
+   "fg": "#ffffff",
+   "weight": 700,
+   "upper": true,
+   "align": "left",
+   "lineH": 0.025,
+   "cover": {
+    "left": 0.32,
+    "top": 0.15,
+    "right": 0.36,
+    "bottom": 0.175
+   },
+   "grow": {
+    "left": 0.3,
+    "top": 0.15,
+    "right": 0.41,
+    "bottom": 0.175
+   },
+   "surface": {
+    "background": "#8a5cbc",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "left",
+    "bold": true,
+    "condensed": true,
+    "upper": true
+   },
+   "group": 5
+  },
+  {
+   "box": {
+    "left": 0.375,
+    "top": 0.15,
+    "right": 0.395,
+    "bottom": 0.175
+   },
+   "line": 0.025,
+   "text": "SES",
+   "bg": "#8a5cbc",
+   "fg": "#ffffff",
+   "weight": 700,
+   "upper": true,
+   "align": "left",
+   "lineH": 0.025,
+   "cover": {
+    "left": 0.375,
+    "top": 0.15,
+    "right": 0.395,
+    "bottom": 0.175
+   },
+   "grow": {
+    "left": 0.355,
+    "top": 0.15,
+    "right": 0.445,
+    "bottom": 0.175
+   },
+   "surface": {
+    "background": "#8a5cbc",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "left",
+    "bold": true,
+    "condensed": true,
+    "upper": true
+   },
+   "group": 5
+  },
+  {
+   "box": {
+    "left": 0.41,
+    "top": 0.15,
+    "right": 0.482,
+    "bottom": 0.175
+   },
+   "line": 0.025,
+   "text": "ERİŞİLEBİLİRLİK",
+   "bg": "#8a5cbc",
+   "fg": "#ffffff",
+   "weight": 700,
+   "upper": true,
+   "align": "left",
+   "lineH": 0.025,
+   "cover": {
+    "left": 0.41,
+    "top": 0.15,
+    "right": 0.482,
+    "bottom": 0.175
+   },
+   "grow": {
+    "left": 0.38999999999999996,
+    "top": 0.15,
+    "right": 0.532,
+    "bottom": 0.175
+   },
+   "surface": {
+    "background": "#8a5cbc",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "left",
+    "bold": true,
+    "condensed": true,
+    "upper": true
+   },
+   "group": 5
+  },
+  {
+   "box": {
+    "left": 0.46,
+    "top": 0.3,
+    "right": 0.53,
+    "bottom": 0.325
+   },
+   "line": 0.025,
+   "text": "HARİTA",
+   "bg": "#b07ad0",
+   "fg": "#ffffff",
+   "weight": 700,
+   "upper": true,
+   "align": "right",
+   "lineH": 0.025,
+   "cover": {
+    "left": 0.46,
+    "top": 0.3,
+    "right": 0.53,
+    "bottom": 0.325
+   },
+   "grow": {
+    "left": 0.4,
+    "top": 0.3,
+    "right": 0.535,
+    "bottom": 0.325
+   },
+   "surface": {
+    "background": "#b07ad0",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "right",
+    "bold": true,
+    "condensed": true,
+    "upper": true
+   },
+   "group": 6
+  },
+  {
+   "box": {
+    "left": 0.46,
+    "top": 0.365,
+    "right": 0.53,
+    "bottom": 0.39
+   },
+   "line": 0.025,
+   "text": "TEÇHİZAT",
+   "bg": "#b07ad0",
+   "fg": "#ffffff",
+   "weight": 700,
+   "upper": true,
+   "align": "right",
+   "lineH": 0.025,
+   "cover": {
+    "left": 0.46,
+    "top": 0.365,
+    "right": 0.53,
+    "bottom": 0.39
+   },
+   "grow": {
+    "left": 0.4,
+    "top": 0.365,
+    "right": 0.535,
+    "bottom": 0.39
+   },
+   "surface": {
+    "background": "#b07ad0",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "right",
+    "bold": true,
+    "condensed": true,
+    "upper": true
+   },
+   "group": 6
+  },
+  {
+   "box": {
+    "left": 0.46,
+    "top": 0.43,
+    "right": 0.53,
+    "bottom": 0.455
+   },
+   "line": 0.025,
+   "text": "NİŞAN AL / ETKİLEŞİME GEÇ",
+   "bg": "#b07ad0",
+   "fg": "#ffffff",
+   "weight": 700,
+   "upper": true,
+   "align": "right",
+   "lineH": 0.025,
+   "cover": {
+    "left": 0.46,
+    "top": 0.43,
+    "right": 0.53,
+    "bottom": 0.455
+   },
+   "grow": {
+    "left": 0.4,
+    "top": 0.43,
+    "right": 0.535,
+    "bottom": 0.455
+   },
+   "surface": {
+    "background": "#b07ad0",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "right",
+    "bold": true,
+    "condensed": true,
+    "upper": true
+   },
+   "group": 6
+  },
+  {
+   "box": {
+    "left": 0.46,
+    "top": 0.495,
+    "right": 0.53,
+    "bottom": 0.52
+   },
+   "line": 0.025,
+   "text": "SİLAH ÇARKI",
+   "bg": "#b07ad0",
+   "fg": "#ffffff",
+   "weight": 700,
+   "upper": true,
+   "align": "right",
+   "lineH": 0.025,
+   "cover": {
+    "left": 0.46,
+    "top": 0.495,
+    "right": 0.53,
+    "bottom": 0.52
+   },
+   "grow": {
+    "left": 0.4,
+    "top": 0.495,
+    "right": 0.535,
+    "bottom": 0.52
+   },
+   "surface": {
+    "background": "#b07ad0",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "right",
+    "bold": true,
+    "condensed": true,
+    "upper": true
+   },
+   "group": 6
+  },
+  {
+   "box": {
+    "left": 0.46,
+    "top": 0.56,
+    "right": 0.53,
+    "bottom": 0.585
+   },
+   "line": 0.025,
+   "text": "RADYO MENÜSÜ",
+   "bg": "#b07ad0",
+   "fg": "#ffffff",
+   "weight": 700,
+   "upper": true,
+   "align": "right",
+   "lineH": 0.025,
+   "cover": {
+    "left": 0.46,
+    "top": 0.56,
+    "right": 0.53,
+    "bottom": 0.585
+   },
+   "grow": {
+    "left": 0.4,
+    "top": 0.56,
+    "right": 0.535,
+    "bottom": 0.585
+   },
+   "surface": {
+    "background": "#b07ad0",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "right",
+    "bold": true,
+    "condensed": true,
+    "upper": true
+   },
+   "group": 6
+  },
+  {
+   "box": {
+    "left": 0.46,
+    "top": 0.625,
+    "right": 0.53,
+    "bottom": 0.65
+   },
+   "line": 0.025,
+   "text": "GÖREV HEDEFİ / MİNİ HARİTA",
+   "bg": "#b07ad0",
+   "fg": "#ffffff",
+   "weight": 700,
+   "upper": true,
+   "align": "right",
+   "lineH": 0.025,
+   "cover": {
+    "left": 0.46,
+    "top": 0.625,
+    "right": 0.53,
+    "bottom": 0.65
+   },
+   "grow": {
+    "left": 0.4,
+    "top": 0.625,
+    "right": 0.535,
+    "bottom": 0.65
+   },
+   "surface": {
+    "background": "#b07ad0",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "right",
+    "bold": true,
+    "condensed": true,
+    "upper": true
+   },
+   "group": 6
+  },
+  {
+   "box": {
+    "left": 0.46,
+    "top": 0.69,
+    "right": 0.53,
+    "bottom": 0.7150000000000001
+   },
+   "line": 0.025,
+   "text": "ORTAK MENÜSÜ",
+   "bg": "#b07ad0",
+   "fg": "#ffffff",
+   "weight": 700,
+   "upper": true,
+   "align": "right",
+   "lineH": 0.025,
+   "cover": {
+    "left": 0.46,
+    "top": 0.69,
+    "right": 0.53,
+    "bottom": 0.7150000000000001
+   },
+   "grow": {
+    "left": 0.4,
+    "top": 0.69,
+    "right": 0.535,
+    "bottom": 0.7150000000000001
+   },
+   "surface": {
+    "background": "#b07ad0",
+    "flat": true,
+    "foreground": "#ffffff"
+   },
+   "style": {
+    "align": "right",
+    "bold": true,
+    "condensed": true,
+    "upper": true
+   },
+   "group": 6
+  }
+ ]
+}

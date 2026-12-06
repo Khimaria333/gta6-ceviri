@@ -1953,7 +1953,8 @@
     'ÖNİZLEMEYİ DURAKLAT': 'DURAKLAT', 'TÜMÜNÜ GERİ YÜKLE': 'TÜMÜNÜ SIFIRLA', 'VARSAYILANA SIFIRLA': 'SIFIRLA',
     'RADYO MENÜSÜ': 'RADYO', 'ORTAK MENÜSÜ': 'ORTAK', 'KAPIYI ÇAL': 'ÇAL', 'YAKIN DÖVÜŞ': 'DÖVÜŞ', 'TEKRAR DENE': 'TEKRAR',
     'ETKİSİZ HALE GETİR': 'ETKİSİZ KIL', 'YARDIM TEKLİF ET': 'YARDIM ET', 'FOTOĞRAF ÇEK': 'ÇEK', 'ÜZERİNE YAZ': 'YAZ',
-    'DEVAM ET': 'DEVAM', 'KABUL ET': 'KABUL', 'ARKANA BAK': 'ARKAYA', '3D GÖRÜNÜM': '3B', '3B GÖRÜNÜM': '3B'
+    'DEVAM ET': 'DEVAM', 'KABUL ET': 'KABUL', 'ARKANA BAK': 'ARKAYA',
+    'ERİŞİLEBİLİRLİK': 'ERİŞİM', 'KONTROL ŞEMASI': 'KONTROLLER', 'BİSİKLET': 'BİSİKLET', 'SİLAH ÇARKI': 'SİLAHLAR'
   };
 
   function shortName(text) {
@@ -2002,13 +2003,16 @@
         var b = inputs[j];
         var overlapY = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
         if (overlapY < 0.4 * Math.min(a.bottom - a.top, b.bottom - b.top)) continue;
-        if (b.left >= a.right - 1) a.growRight = Math.max(a.right, Math.min(a.growRight, b.left - gap));
-        else if (b.right <= a.left + 1) a.growLeft = Math.min(a.left, Math.max(a.growLeft, b.right + gap));
+        // Aynı satırda iki komutun arasındaki boşlukta çoğunlukla tuş simgesi durur ("FOTOĞRAF STÜDYOSU ⊗ SEÇ"): yazı
+        // komşusuna değil, boşluğun ancak küçük bir payına uzayabilir.
+        if (b.left >= a.right - 1) a.growRight = Math.max(a.right, Math.min(a.growRight, a.right + Math.max(0, b.left - a.right) * 0.15));
+        else if (b.right <= a.left + 1) a.growLeft = Math.min(a.left, Math.max(a.growLeft, a.left - Math.max(0, a.left - b.right) * 0.15));
       }
-      // Komşu yoksa da en çok yarım satır taşar (yanındaki çizilmemiş tuş simgesi korunur).
-      var slack = (a.bottom - a.top) * 0.5;
-      a.growRight = Math.min(a.growRight, a.right + slack);
-      a.growLeft = Math.max(a.growLeft, a.left - slack);
+      // Yaslandığı kenarın ötesinde genellikle simge vardır (sağa yaslı ipucunun sağında tuş, sola yaslı menünün solunda
+      // simge): yazı o yöne uzamaz; öbür yöne en çok bir buçuk satır taşar.
+      var slack = (a.bottom - a.top) * 1.5;
+      if (a.align === 'right') a.growRight = a.right; else a.growRight = Math.min(a.growRight, a.right + slack);
+      if (a.align === 'left') a.growLeft = a.left; else a.growLeft = Math.max(a.growLeft, a.left - slack);
     }
   }
 
