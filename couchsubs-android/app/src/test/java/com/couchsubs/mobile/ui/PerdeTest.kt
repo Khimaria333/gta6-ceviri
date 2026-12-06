@@ -26,7 +26,7 @@ class PerdeTest {
         assertEquals(argb(colors.getJSONObject("background").getString("dark")), DesignTokens.Dark.background)
         assertEquals(argb(colors.getJSONObject("background").getString("light")), DesignTokens.Light.background)
         assertEquals(argb(colors.getJSONObject("amberSoft").getString("dark")), DesignTokens.Dark.amberSoft)
-        assertEquals(0x24F5B83DL, DesignTokens.Dark.amberSoft)
+        assertEquals(0x26FF2E97L, DesignTokens.Dark.amberSoft) // Vays Siti: neon pembe
         assertEquals(16f, DesignTokens.Space.screenEdgeIOS)
         assertEquals(1600, DesignTokens.Motion.livePulse)
     }
