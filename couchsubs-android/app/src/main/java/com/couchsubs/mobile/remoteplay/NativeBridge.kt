@@ -95,4 +95,6 @@ object NativeBridge {
     @JvmStatic external fun setAudioListener(listener: NativeAudioListener?)
     /** Vays Siti: sonraki oturum PS5 sesini de alsın mı (oturum başlarken okunur). */
     @JvmStatic external fun setAudioWanted(wanted: Boolean)
+    /** libchiaki'nin son kare özeti satırı ("Video in the last …"); okununca silinir, yeni satır yoksa null. */
+    @JvmStatic external fun sessionVideoStats(ptr: Long): String?
 }
