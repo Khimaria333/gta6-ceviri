@@ -92,7 +92,7 @@ class SubtitleServerTest {
         assertEquals("event: clear\ndata: {}\n\n", SubtitleServer.clearFrame())
         assertEquals(
             "event: style\ndata: {\"background\":90,\"backgroundColor\":\"#101014\",\"backgroundShape\":\"fit\",\"bold\":false,\"bottomPercent\":7,\"colorBoost\":100,\"corners\":\"round\",\"displayMode\":\"inApp\",\"fontSize\":46," +
-                "\"nameOnly\":false,\"overlayZoom\":\"auto\",\"pictureScale\":1000,\"placement\":\"cover\",\"setApart\":true,\"smart\":true,\"stackPrevious\":true,\"textColor\":\"white\",\"wholeLine\":false}\n\n",
+                "\"nameOnly\":false,\"overlayZoom\":\"auto\",\"pictureScale\":1000,\"placement\":\"cover\",\"setApart\":true,\"smart\":true,\"stackPrevious\":true,\"textColor\":\"white\",\"tightCover\":false,\"wholeLine\":false}\n\n",
             SubtitleServer.styleFrame(SubtitleStyle()),
         )
         assertTrue(SubtitleServer.styleFrame(SubtitleStyle(displayMode = TvDisplayMode.OVERLAY, textColor = SubtitleTextColor.YELLOW))
