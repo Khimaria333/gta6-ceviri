@@ -96,7 +96,7 @@ jobs:
           TV_KEYSTORE_PASSWORD: ${{ env.KEY_PASSWORD }}
           TV_KEY_ALIAS: vayssiti
         run: |
-          gradle assembleSideloadRelease -Pvays.versionCode=$VAYS_CODE -Pvays.versionName=0.9.135.$GITHUB_RUN_NUMBER --no-daemon
+          gradle assembleSideloadRelease -Pvays.versionCode=$VAYS_CODE -Pvays.versionName=0.9.148.$GITHUB_RUN_NUMBER --no-daemon
           mkdir -p ../dist
           cp app/build/outputs/apk/sideload/release/*.apk ../dist/VaysSiti-TV.apk
       - name: Telefon uygulaması

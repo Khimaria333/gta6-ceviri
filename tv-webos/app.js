@@ -3604,8 +3604,9 @@
   function screenBox(box, overlay) {
     // Vays Siti: "TV görüntü ölçeği" elle verildiyse (1'den farklı) o kullanılır; yoksa CouchSubs'un "TV görüntüyü
     // büyütüyor mu" ayarı.
-    if (Math.abs(PICTURE_SCALE - 1) >= 0.0005) {
-      var scale = PICTURE_SCALE;
+    var manual = typeof PICTURE_SCALE === 'number' ? PICTURE_SCALE : 1;
+    if (Math.abs(manual - 1) >= 0.0005) {
+      var scale = manual;
       var atScaled = function (value) { return Math.max(0, Math.min(1, 0.5 + (value - 0.5) * scale)); };
       return { left: atScaled(box.left), top: atScaled(box.top), right: atScaled(box.right), bottom: atScaled(box.bottom) };
     }
@@ -3620,7 +3621,8 @@
   // iniyordu.
   function coverBounds(box, overlay) {
     var zoomed = overlay ? screenBox(box, true) : box;
-    var raw = (overlay && overlayZoom === 'zoomed') || Math.abs(PICTURE_SCALE - 1) >= 0.0005 ? zoomed : box;
+    var manual = typeof PICTURE_SCALE === 'number' ? PICTURE_SCALE : 1;
+    var raw = (overlay && overlayZoom === 'zoomed') || Math.abs(manual - 1) >= 0.0005 ? zoomed : box;
     return {
       left: Math.min(raw.left, zoomed.left) - COVER_PAD_X,
       top: Math.min(raw.top, zoomed.top) - COVER_PAD_TOP,

@@ -20,7 +20,7 @@ android {
         targetSdk 35
         // Masaüstü uygulamaları beklenen TV sürümünü buradan alır (scripts/bundle-android-apk.sh, APK adı).
         versionCode((findProperty('vays.versionCode') ?: '138').toString().toInteger())
-        versionName((findProperty('vays.versionName') ?: '0.9.135').toString())
+        versionName((findProperty('vays.versionName') ?: '0.9.148').toString())
     }
     buildFeatures { buildConfig true }
     signingConfigs {
