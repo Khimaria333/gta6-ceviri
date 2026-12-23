@@ -30,7 +30,7 @@ internal fun collectLogText(app: Context): String {
     // Paket özeti güncel olsun (CS-23K2TN): yüklü paketler (önbellekten) ve inen paketlerin sürümleri.
     runCatching { com.couchsubs.mobile.Services.installedPacks(app) }
     runCatching { com.couchsubs.mobile.Services.packStore.installed() }
-    val header = "CouchSubs Android ${BuildConfig.VERSION_NAME} · Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}) · " +
+    val header = "Vays Siti Android ${BuildConfig.VERSION_NAME} · Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}) · " +
         "${Build.MANUFACTURER} ${Build.MODEL}" +
         // Ekran yazısı ayarları (#1391).
         (runCatching { "\n" + com.couchsubs.mobile.settings.SessionLogSummary.of(com.couchsubs.mobile.settings.AppSettings(app)) }
@@ -103,7 +103,7 @@ internal fun shareLogs(context: Context) {
         val uri = FileProvider.getUriForFile(app, "${app.packageName}.logs", file)
         val send = Intent(Intent.ACTION_SEND).setType("text/plain")
             .putExtra(Intent.EXTRA_STREAM, uri)
-            .putExtra(Intent.EXTRA_SUBJECT, "CouchSubs ${LogShare.FILE_NAME}")
+            .putExtra(Intent.EXTRA_SUBJECT, "Vays Siti ${LogShare.FILE_NAME}")
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         send.clipData = ClipData.newRawUri(LogShare.FILE_NAME, uri)
         Handler(Looper.getMainLooper()).post {

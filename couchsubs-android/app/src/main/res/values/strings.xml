@@ -46,7 +46,7 @@
     <string name="error_not_paired">Önce PSN girişi ve PS5 eşlemesi gerekiyor.</string>
     <string name="error_native">Bu cihazda Remote Play kütüphanesi yüklenemedi.</string>
     <string name="error_port">Altyazı sunucusu açılamadı (8787 kullanımda).</string>
-    <string name="server_port_busy">8787 bağlantı noktası başka bir uygulama tarafından kullanılıyor (TV sizi bulamayabilir); o uygulamayı kapatıp CouchSubs\'ı yeniden açın.</string>
+    <string name="server_port_busy">8787 bağlantı noktası başka bir uygulama tarafından kullanılıyor (TV sizi bulamayabilir); o uygulamayı kapatıp Vays Siti\'yi yeniden açın.</string>
     <string name="error_translation">Çeviri şu an yapılamıyor; yeniden deneniyor.</string>
     <string name="error_model">Ücretsiz çeviri modeli indirilemedi. Yeniden dene; sorun sürerse hata kaydını paylaş.</string>
     <string name="error_model_network">Çeviri modeli ağ hatası nedeniyle indirilemedi. Bağlantını ve DNS/VPN ayarlarını kontrol edip yeniden dene.</string>
@@ -476,7 +476,7 @@
     <string name="tvinstall_step4">4. TV\'yi yeniden başlat: kumandanın güç tuşunu TV kapanıp Samsung logosuyla yeniden açılana kadar (yaklaşık 5 saniye) bırakmadan basılı tut; TV kapanınca bırakırsan yalnız bekleme moduna geçer. Logo görünmezse TV\'nin fişini 30 saniye çek.</string>
     <string name="tvinstall_phone_ip_unknown">Telefonun adresi bulunamadı; Wi-Fi\'a bağlı mı?</string>
     <string name="tvinstall_signin_note">İlk kurulumda bir kez ücretsiz Samsung hesabıyla giriş istenir: Samsung uygulamayı yalnız senin TV\'ne özel sertifikayla kabul eder. Telefonun adresi değişirse Host PC IP adımı yinelenir.</string>
-    <string name="tvinstall_source_switch">CouchSubs TV uygulaması açıkken TV sürekli HDMI 1\'e ya da başka bir kaynağa geçiyorsa TV\'de Ayarlar › Tüm Ayarlar › Bağlantı › Harici Cihaz Yöneticisi altında Anynet+ (HDMI-CEC) ve Otomatik Kaynak Değiştirme\'yi kapatın.</string>
+    <string name="tvinstall_source_switch">Vays Siti TV uygulaması açıkken TV sürekli HDMI 1\'e ya da başka bir kaynağa geçiyorsa TV\'de Ayarlar › Tüm Ayarlar › Bağlantı › Harici Cihaz Yöneticisi altında Anynet+ (HDMI-CEC) ve Otomatik Kaynak Değiştirme\'yi kapatın.</string>
     <string name="tvinstall_button">Kur ve aç</string>
     <string name="tvinstall_retry">Tekrar dene</string>
     <string name="tvinstall_step_connecting">TV\'ye bağlanılıyor…</string>
