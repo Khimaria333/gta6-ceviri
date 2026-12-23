@@ -60,9 +60,9 @@ android {
         versionCode((findProperty('couchsubs.versionCode') ?: '37').toString().toInteger())
         versionName((findProperty('couchsubs.versionName') ?: '0.1.0-beta.37').toString())
         ndk { abiFilters(*abis) }
-        buildConfigField 'String', 'PACKS_URL', "\"${secret('packs.url', 'https://couchsubs-packs.enmera.workers.dev')}\""
+        buildConfigField 'String', 'PACKS_URL', "\"${secret('packs.url', '')}\""
         // Yedek adres: workers.dev'e ulaşamayan ağlar için (DNS/reklam engelleyici/operatör, #583). Aynı Worker.
-        buildConfigField 'String', 'PACKS_FALLBACK_URL', "\"${secret('packs.fallbackUrl', 'https://couchsubs-packs.enmeraapps.com')}\""
+        buildConfigField 'String', 'PACKS_FALLBACK_URL', "\"${secret('packs.fallbackUrl', '')}\""
         // Paket isteklerinin imza sırrı (server/packs, PackSigning): secrets.properties `packs.app.secret` ya da ortamdaki
         // PACKS_APP_SECRET (CI sırrı). Depoda değil; boşsa paket indirme kapalı.
         buildConfigField 'String', 'PACKS_APP_SECRET', "\"${packsAppSecret}\""
@@ -258,8 +258,6 @@ tasks.register('tvReleasePackages') {
     def token = System.getenv('GITHUB_TOKEN')
     // Sürümdeki ad → uygulamadaki ad.
     // LG paketi (.ipk) de masaüstünün kurduğuyla aynıdır (ares-package çıktısı); adı sürümü taşır.
-    def wanted = [[pattern: ~/CouchSubs-androidtv\.apk/, file: 'couchsubs-androidtv.apk'],
-                  [pattern: ~/com\.couchsubs\.tv_[0-9.]+_all\.ipk/, file: 'couchsubs-lg.ipk']]
     def localTvApk = findProperty('vays.tvApk')?.toString()
     doLast {
         // Vays Siti: TV uygulaması aynı iş akışında kaynaktan derlenir ve buraya konur (indirme yok).
@@ -272,57 +270,9 @@ tasks.register('tvReleasePackages') {
             logger.lifecycle("TV paketi: ${localTvApk}")
             return
         }
-        def fetch = { String url, boolean api ->
-            def connection = new URL(url).openConnection()
-            connection.connectTimeout = 15000
-            connection.readTimeout = 60000
-            connection.setRequestProperty('User-Agent', 'couchsubs-android-build')
-            if (api) connection.setRequestProperty('Accept', 'application/vnd.github+json')
-            if (api && token) connection.setRequestProperty('Authorization', "Bearer ${token}")
-            connection.inputStream.withStream { it.bytes }
-        }
-        try {
-            def release = new groovy.json.JsonSlurper().parse(fetch('https://api.github.com/repos/yorulmazsinan/couchsubs/releases/latest', true))
-            def sums = release.assets.find { it.name == 'SHA256SUMS.txt' }
-            if (!sums) throw new GradleException("${release.tag_name}: SHA256SUMS.txt yok")
-            def lines = new String(fetch(sums.browser_download_url, false), 'UTF-8').readLines()
-            def properties = ["release=${release.tag_name}"]
-            // İki paket de indirilip denetlenmeden önbellek değiştirilmez: biri başarısızsa önceki eksiksiz sürüm kalır.
-            def verified = [:]
-            wanted.each { item ->
-                def asset = release.assets.find { it.name ==~ item.pattern }
-                if (!asset) throw new GradleException("${release.tag_name}: ${item.pattern} yok")
-                def bytes = fetch(asset.browser_download_url, false)
-                def digest = java.security.MessageDigest.getInstance('SHA-256').digest(bytes).encodeHex().toString()
-                if (!lines.any { it.trim() == "${digest}  ${asset.name}".toString() }) throw new GradleException("${asset.name}: SHA-256 tutmuyor")
-                verified[item.file] = bytes
-                properties << "${item.file}=${asset.name}".toString()
-            }
-            outDir.mkdirs()
-            verified.each { name, bytes -> new File(outDir, name).bytes = bytes }
-            new File(outDir, 'tv-packages.properties').text = properties.join('\n') + '\n'
-            logger.lifecycle("TV paketleri: ${release.tag_name} (${wanted*.file.join(', ')})")
-            // Telefon TV'deki eski uygulamayı bu paketlerle günceller: depodaki TV uygulaması sürümdekinden yeniyse
-            // (henüz sürüm çıkmadı) uyarılır; bir sonraki sürümden sonra derlenen telefon uygulaması yenisini taşır.
-            def lgMatch = (properties.find { it.startsWith('couchsubs-lg.ipk=') } ?: '') =~ /_([0-9.]+)_all\.ipk/
-            def released = lgMatch.find() ? lgMatch.group(1) : null
-            def source = new groovy.json.JsonSlurper().parse(sourceInfo).version?.toString()
-            def parts = { String v -> v.tokenize('.').collect { it.isInteger() ? it.toInteger() : 0 } }
-            def newer = { String a, String b ->
-                def x = parts(a), y = parts(b)
-                for (int i = 0; i < Math.max(x.size(), y.size()); i++) {
-                    def l = i < x.size() ? x[i] : 0, r = i < y.size() ? y[i] : 0
-                    if (l != r) return l > r
-                }
-                false
-            }
-            if (released && source && newer(source, released))
-                logger.warn("TV uygulaması depoda ${source}, son sürümde ${released}: telefon şimdilik ${released} kurar.")
-        } catch (Exception error) {
-            if (required) throw new GradleException("TV paketleri indirilemedi: ${error.message}", error)
-            if (new File(outDir, 'tv-packages.properties').exists()) logger.warn("TV paketleri yenilenemedi, önceki indirilen kullanılıyor: ${error.message}")
-            else logger.warn("TV paketleri indirilemedi, telefondan Android TV kurulumu bu derlemede çalışmaz: ${error.message}")
-        }
+        // Vays Siti: TV uygulaması yalnız depodaki tv-android'den derlenir (-Pvays.tvApk); CouchSubs'tan hiçbir şey indirilmez.
+        if (required) throw new GradleException('TV paketi yok: -Pvays.tvApk=<VaysSiti-TV.apk> ver (CI bunu kendisi yapar).')
+        logger.warn('TV paketi verilmedi: bu derlemede telefondan Android TV kurulumu çalışmaz.')
     }
 }
 preBuild.dependsOn 'copyCouchSubsAssets', 'copyCouchSubsPacks', 'samsungTvPackage', 'tvReleasePackages'

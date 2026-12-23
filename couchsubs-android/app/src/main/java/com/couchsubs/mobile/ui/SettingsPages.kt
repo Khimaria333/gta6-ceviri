@@ -1059,7 +1059,6 @@ private fun AppPage(onOpen: (SettingsPageId) -> Unit, actions: SettingsActions) 
     var pool by remember { mutableStateOf(settings.sharePool) }
     var usage by remember { mutableStateOf(settings.usageData) }
     var showAbout by remember { mutableStateOf(false) }
-    var sendingLog by remember { mutableStateOf(false) }
     var confirmSetupAgain by remember { mutableStateOf(false) }
     // Vays Siti: tek görünüm (koyu neon); görünüm seçici yok.
     AppUpdateRow()
@@ -1111,7 +1110,6 @@ private fun AppPage(onOpen: (SettingsPageId) -> Unit, actions: SettingsActions) 
         SettingsLinkRow(stringResource(R.string.set_advanced), stringResource(R.string.ss_advanced_note)) { onOpen(SettingsPageId.ADVANCED) }
     }
     if (showAbout) AboutDialog { showAbout = false }
-    if (sendingLog) LogSendDialog { sendingLog = false }
     if (confirmSetupAgain) androidx.compose.material3.AlertDialog(
         onDismissRequest = { confirmSetupAgain = false },
         title = { Text(stringResource(R.string.ss_setup_again_q)) },

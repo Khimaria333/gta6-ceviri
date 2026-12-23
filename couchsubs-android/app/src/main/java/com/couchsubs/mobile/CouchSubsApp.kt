@@ -19,7 +19,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import java.io.File
 
-/** Uygulama açılınca: Firebase ve Meta (varsa) ve paket yenilemesi. Hesap ve reklam SDK'sı yok (yalnız kendi ürünlerimizin tanıtımı, bkz. promo); uygulama ve paketler ücretsiz. */
+/** Uygulama açılınca: yerel paketler ve servisler. Vays Siti: hesap, reklam, tanıtım ve dışarıya veri gönderme yok. */
 class CouchSubsApp : Application() {
     override fun onCreate() {
         super.onCreate()
@@ -34,7 +34,7 @@ object Services {
         private set
     lateinit var packStore: PackStore
         private set
-    /** Paket sunucusu: workers.dev, ulaşılamazsa yedek adres (couchsubs-packs.enmeraapps.com); çalışan adres hatırlanır. */
+    /** Paket sunucusu: Vays Siti'de adres yok (paketler uygulamayla gelir); indirme kapalı. */
     private val packServer by lazy {
         HttpPackServer(listOf(BuildConfig.PACKS_URL, BuildConfig.PACKS_FALLBACK_URL), secret = PackSigning.secretOrNull(BuildConfig.PACKS_APP_SECRET))
     }

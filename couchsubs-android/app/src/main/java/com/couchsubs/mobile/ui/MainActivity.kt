@@ -33,8 +33,6 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.couchsubs.mobile.Services
 import com.couchsubs.mobile.account.Telemetry
-import com.couchsubs.mobile.promo.PromoController
-import com.couchsubs.mobile.promo.PromoPolicy
 import com.couchsubs.mobile.service.LiveState
 import com.couchsubs.mobile.service.TranslationService
 import com.couchsubs.mobile.settings.SubtitleTarget
@@ -100,12 +98,6 @@ class MainActivity : ComponentActivity() {
         Tokens.appearance = settings.appearance
         Tokens.transitionAnimations = settings.transitionAnimations
         applySystemBars(Tokens.dark)
-        // Tanıtım popup'ı: uygulama ön plana her geldiğinde (soğuk açılışta hemen, sonra en çok günde bir) promo.json'a
-        // arka planda bakılır; ağ hatası sessizdir. Kurulum ya da ilk tur bitmediyse bu açılışta hazırlanmaz.
-        lifecycle.addObserver(androidx.lifecycle.LifecycleEventObserver { _, event ->
-            if (event == androidx.lifecycle.Lifecycle.Event.ON_START)
-                Unit // Vays Siti: tanıtım/reklam yok
-        })
         setContent {
             CouchSubsTheme(forceDark = inPip) {
                 // Görünüm değişince durum ve gezinme çubuğu simgeleri de zemine uyar (koyu zeminde açık, açık zeminde koyu).
@@ -129,7 +121,7 @@ class MainActivity : ComponentActivity() {
                 fun AppPage(active: PhoneTab?, content: @Composable () -> Unit) {
                     CompositionLocalProvider(
                         LocalTabBar provides TabBarState(active ?: tab, ::select),
-                        LocalAdBand provides PromoPolicy.adBandVisible(appPage = true, translating = status.running, demo = status.demo),
+                        LocalAdBand provides false, // Vays Siti: reklam bandı yok
                         content = content,
                     )
                 }

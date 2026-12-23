@@ -107,7 +107,6 @@ private enum class TourStep(val title: Int, val body: Int, val radius: Dp) {
 }
 
 /** Tanıtım popup'ı açıkken ana ekranın bulanıklığı. */
-private val PROMO_BLUR = 16.dp
 
 /** Boşta ↔ çeviri ekranı geçişinin süresi (ms). */
 private const val MOTION_MS = 250
@@ -170,16 +169,6 @@ fun MainScreen(
     }
     val tabMarker: (PhoneTab) -> Modifier = { tab -> if (tab == PhoneTab.SETTINGS) mark(TourStep.PROFILE) else Modifier }
 
-    // Kendi ürünlerimizin tanıtımı (promo.json): yalnız boştaki ana ekranda, girişten 10 sn sonra; oturum, deneme,
-    // kurulum ve tur sırasında asla. Açıkken ana ekran bulanıklaşır (Android 12+; altında yalnız karartma).
-    val promo by com.couchsubs.mobile.promo.PromoController.ready.collectAsState()
-    val promoShown = promo?.let { ready ->
-        val moment = com.couchsubs.mobile.promo.PromoMoment(onHome = onHome, sessionActive = status.running, demo = status.demo,
-            onboarding = Routes.next() != Routes.MAIN, tour = tour != null && !status.demo,
-            inAppMs = System.currentTimeMillis() - com.couchsubs.mobile.promo.PromoController.foregroundAtMs)
-        val record = com.couchsubs.mobile.promo.PromoController.record(context)
-        ready.takeIf { com.couchsubs.mobile.promo.PromoPolicy.shouldShow(it.popup, record, System.currentTimeMillis(), moment) }
-    }
     // Paket karosundaki kapak yığını: kurulu paketlerin ilk üçü, yoksa uygulamayla gelen ilk üç oyun (iPhone ile aynı).
     var coverTitles by remember { mutableStateOf(listOf("Grand Theft Auto VI")) }
     LaunchedEffect(Unit) {
@@ -191,7 +180,7 @@ fun MainScreen(
         if (shelf.isNotEmpty()) coverTitles = shelf.map { it.title }
     }
     Box(Modifier.fillMaxSize()) {
-        Box(Modifier.fillMaxSize().then(if (promoShown != null) Modifier.blur(PROMO_BLUR) else Modifier)) {
+        Box(Modifier.fillMaxSize()) {
             // Başlatınca ve durdurunca boşta ve çeviri ekranları solarak yer değiştirir.
             CompositionLocalProvider(LocalTabMarker provides tabMarker) {
             AnimatedContent(status.running, transitionSpec = { fadeIn(tween(MOTION_MS)) togetherWith fadeOut(tween(MOTION_MS)) },
@@ -290,7 +279,6 @@ fun MainScreen(
                 })
             }
         }
-        promoShown?.let { ready -> PromoOverlay(ready) { com.couchsubs.mobile.promo.PromoController.dismissed(context, ready.popup) } }
     }
 }
 

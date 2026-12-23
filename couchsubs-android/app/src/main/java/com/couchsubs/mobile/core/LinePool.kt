@@ -43,7 +43,8 @@ class LinePool(
         }
 
         const val ENABLED_BY_DEFAULT = true
-        const val DEFAULT_ENDPOINT = "https://couchsubs-pool.enmera.workers.dev/v1/lines"
+        // Vays Siti: ortak havuz yok; hiçbir sunucuya gönderilmez (TranslationService'te kapalı).
+        const val DEFAULT_ENDPOINT = "http://127.0.0.1:9/kapali"
         const val BATCH_SIZE = 200
         const val MAX_QUEUE = 5000
         const val MAX_LENGTH = 300
