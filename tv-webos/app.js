@@ -6,7 +6,7 @@
   'use strict';
 
   // TV uygulamasının sürümü: appinfo.json, tv-tizen/config.xml ve tv-android/app/build.gradle ile aynı tutulur.
-  var APP_VERSION = '0.9.135';
+  var APP_VERSION = '0.9.136';
   var t = window.t;
   var config = window.COUCHSUBS_CONFIG || {};
   var platform = window.COUCHSUBS_PLATFORM;
@@ -2810,14 +2810,20 @@
     placeItems(host, items);
     clearTimeout(screenTimer);
     screenTimer = setTimeout(hideScreen, duration || 20000);
+    // Ekran yazısı da ek alanlar gibi çakışma çözücüden geçer: hem kendisi altyazıdan/ek alanlardan uzağa kayar
+    // hem de kısmen örtüştüğü alan kaydırılır (hideRegion ile aynı; eskiden yalnız gizleme yapılıyordu).
     resolveLayers();
+    avoidRegions();
   }
 
   function hideScreen() {
     clearTimeout(screenTimer);
     $('screen').className = 'hidden';
     $('screen').innerHTML = '';
+    // Ekranın altında gizlenen ek alan yeniden görünür: altyazıdan kaçmak için kayması gerekir (hideRegions ile aynı;
+    // eskiden yalnız gizleme çözülüyor, kutu bir sonraki altyazı olayına dek altyazının üstünde kalıyordu).
     resolveLayers();
+    avoidRegions();
   }
 
   // --- Ek alanlar ---
