@@ -2320,6 +2320,9 @@ class RegionWatcher(
                 unwanted -> "kapalı tür (${kind(area, candidate, map)})"
                 else -> null
             }
+            // Kutunun yeri de (CS-J2BUG2): görev hedefi mi, haritanın kartı mı, yer adı mı günlükten ayrılsın.
+            val rejectedBox = candidate.box?.takeIf { rejected?.startsWith("kapalı tür") == true }
+                ?.let { "kutu ${MissionCard.boxText(it)}" }
             if (rejected != null) {
                 if (candidate.key.isEmpty()) {
                     // Okunan satırların hangi süzgeçte atıldığı (#1774): DropLog'un dakika ve tekrar sınırına takılmaz; aynı
@@ -2331,7 +2334,7 @@ class RegionWatcher(
                     }
                 } else {
                     drops.note("RegionWatcher", "${area.name}: otomatik alan çevrilmedi, $rejected${if (area.menu) ", menü" else ""}",
-                        IconText.plain(candidate.paragraphs.joinToString(" ")), onLog)
+                        IconText.plain(candidate.paragraphs.joinToString(" ")), onLog, rejectedBox)
                 }
                 noteRejected(candidate, area)
                 val repeated = candidate.key.isNotEmpty() && state.lastRead == candidate.key
